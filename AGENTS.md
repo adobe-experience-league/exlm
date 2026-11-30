@@ -93,6 +93,7 @@ When changing structure or selectors, check **existing pages** and the [pull req
 Agents should know these exist before “simplifying” the architecture:
 
 - **Coveo / Atomic Search** — e.g. `initiateCoveoAtomicSearch` and the `atomic-search` block.
+- **Faceted search** — before modifying faceted search, read [Faceted-search block configuration](docs/faceted-search.md).
 - **Feature flags** — `scripts/utils/feature-flag-utils.js` (and usages from `scripts.js`).
 - **Locales and paths** — `getPathDetails()` and related helpers in `scripts/scripts.js` account for both EDS-style paths (`/en/...`) and AEM content paths (`/content/...`). Do not break language or path parsing when changing routing or links.
 
