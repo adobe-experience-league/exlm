@@ -430,14 +430,9 @@
     margin: 20px auto !important;
   }
 
+  /* Wrapper spans the centered search section; PL width/margins live in premium-learning-search.css. */
   .atomic-search .atomic-search-premium-search-wrapper:has(.premium-learning-search) {
     width: 100%;
-  }
-
-  .atomic-search .premium-learning-search.premium-learning-search-atomic-search {
-    width: 100%;
-    max-width: min(90vw, var(--premium-learning-search-max-width, 1200px));
-    margin-inline: auto;
   }
 }
 
