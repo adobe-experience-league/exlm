@@ -174,11 +174,9 @@ atomic-search-layout.no-results:has(.all-facets-hidden)
     font-size: var(--spectrum-font-size-300);
   }
 
+  /* Width/centering live on the block (above); only collapse mobile bottom margin here. */
   .premium-learning-search.premium-learning-search-atomic-search .browse-cards-block-content {
     margin-bottom: 0;
-    max-width: min(90vw, var(--premium-learning-search-max-width, 1200px));
-    margin-inline: auto;
-    justify-content: center;
   }
 }
 
