@@ -20,7 +20,7 @@ import {
   normalizeContentTypeFilterValue,
 } from './components/atomic-search-utils.js';
 import { isMobile } from '../header/header-utils.js';
-import { COVEO_SEARCH_CUSTOM_EVENTS } from '../../scripts/search/search-utils.js';
+import { COVEO_SEARCH_CUSTOM_EVENTS, isHeaderContentTypeFilter } from '../../scripts/search/search-utils.js';
 import createAtomicSkeleton from './components/atomic-search-skeleton.js';
 import atomicSearchBoxHandler from './components/atomic-search-box.js';
 import atomicResultPageHandler from './components/atomic-search-results-per-page.js';
@@ -32,42 +32,50 @@ import { COVEO_EXCLUDE_STALE_UPCOMING_AQ } from '../../scripts/browse-card/brows
 let placeholders = {};
 
 /**
- * Some search entry points (e.g. the community platform's native search box) send Coveo's raw
- * "Parent;Parent|Child" indexing notation, which is never a valid filter — sanitize it here too.
+ * Sanitize f-el_contenttype in the hash before Atomic reads it:
+ * - Coveo "Parent;Parent|Child" indexing notation → last segment (normalizeContentTypeFilterValue)
+ * - Localized / bogus "All" values (e.g. Todos) and other non-types → drop (EXLM-6418)
  */
 function normalizeContentTypeHash() {
   const hash = window.location.hash.slice(1);
   if (!hash) return;
 
   let changed = false;
-  const updatedSegments = hash.split('&').map((segment) => {
+  const updatedSegments = hash.split('&').flatMap((segment) => {
     const eqIndex = segment.indexOf('=');
-    if (eqIndex === -1) return segment;
+    if (eqIndex === -1) return [segment];
     const key = segment.slice(0, eqIndex);
     const rawValue = segment.slice(eqIndex + 1);
-    if (key !== 'f-el_contenttype' || !rawValue) return segment;
+    if (key !== 'f-el_contenttype' || !rawValue) return [segment];
 
-    const normalizedValue = rawValue
+    const normalizedItems = rawValue
       .split(',')
       .map((item) => {
         try {
-          return encodeURIComponent(normalizeContentTypeFilterValue(decodeURIComponent(item)));
+          return normalizeContentTypeFilterValue(decodeURIComponent(item));
         } catch {
-          // Malformed percent-encoding in an externally-constructed URL — leave this value as-is
-          // rather than let decorate() throw and take down the whole block's render.
-          return item;
+          // Malformed percent-encoding — still try to salvage a plausible type from the raw token.
+          return normalizeContentTypeFilterValue(item);
         }
       })
-      .join(',');
+      .filter((item) => item && isHeaderContentTypeFilter(item))
+      .map((item) => encodeURIComponent(item));
 
-    if (normalizedValue === rawValue) return segment;
+    if (normalizedItems.length === 0) {
+      changed = true;
+      return [];
+    }
+
+    const normalizedValue = normalizedItems.join(',');
+    if (normalizedValue === rawValue) return [segment];
     changed = true;
-    return `${key}=${normalizedValue}`;
+    return [`${key}=${normalizedValue}`];
   });
 
   if (!changed) return;
   const newHash = updatedSegments.join('&');
-  window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}#${newHash}`);
+  const hashSuffix = newHash ? `#${newHash}` : '';
+  window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}${hashSuffix}`);
 }
 
 export default function decorate(block) {
