@@ -567,17 +567,20 @@ export function handleComponentClick(e) {
 
 /**
  * Pushes a video event straight to the data layer.
- * Finite numeric durations retain their units and precision; unavailable durations are omitted.
+ * Finite numeric durations retain their units and precision; other values retain the existing fallback.
  * @param {Video} video
  * @param {string} event
  */
 function pushVideoEventToDataLayer(video, event = 'videoPlay') {
   const { title, description, url, milestone } = video;
 
-  const videoDuration =
+  const originalDuration = video.duration || '';
+  const numericDuration =
     typeof video.duration === 'number' || (typeof video.duration === 'string' && video.duration.trim() !== '')
       ? Number(video.duration)
       : undefined;
+  const videoDuration =
+    Number.isFinite(numericDuration) && originalDuration !== '' ? numericDuration : originalDuration;
   const videoSolution = video.solution || solution || '';
   const videoFullSolution = video.fullSolution || fullSolution || '';
   const videoId = video.id || '';
@@ -590,7 +593,7 @@ function pushVideoEventToDataLayer(video, event = 'videoPlay') {
       title,
       description,
       url,
-      ...(Number.isFinite(videoDuration) && { duration: videoDuration }),
+      duration: videoDuration,
       solution: videoSolution,
       fullSolution: videoFullSolution,
       ...(milestone !== undefined && { milestone }),
@@ -1078,7 +1081,7 @@ export async function pushCourseCompletionEvent(courseId, currentCourses) {
       role: courseMeta?.role || '',
       level: courseMeta?.level || '',
       finishTime,
-      ...(Number.isFinite(courseDuration) && { duration: courseDuration }),
+      duration: courseDuration,
     },
   });
 }
