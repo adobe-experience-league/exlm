@@ -1,4 +1,12 @@
-# Faceted-search block configuration
+# Faceted Search Utility: Integration and Configuration
+
+Faceted search is a shared utility, not a standalone EDS block. Content-listing blocks initialize it through
+`createFacetedSearch(block, config)` to provide search, filtering, sorting, and result rendering.
+
+## Add faceted search to a new block
+
+Events, Perspectives, Playlists, and Courses use the shared `createFacetedSearch` utility. To create a similar block,
+call `createFacetedSearch` during block initialization and pass the block element and its configuration.
 
 Blocks can call `createFacetedSearch` from `scripts/faceted-search/faceted-search.js` with a content type and optional
 feature flags:
