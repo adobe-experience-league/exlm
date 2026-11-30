@@ -20,7 +20,7 @@ import {
   normalizeContentTypeFilterValue,
 } from './components/atomic-search-utils.js';
 import { isMobile } from '../header/header-utils.js';
-import { COVEO_SEARCH_CUSTOM_EVENTS, isHeaderContentTypeFilter } from '../../scripts/search/search-utils.js';
+import { COVEO_SEARCH_CUSTOM_EVENTS, isKnownCoveoContentTypeFilter } from '../../scripts/search/search-utils.js';
 import createAtomicSkeleton from './components/atomic-search-skeleton.js';
 import atomicSearchBoxHandler from './components/atomic-search-box.js';
 import atomicResultPageHandler from './components/atomic-search-results-per-page.js';
@@ -58,7 +58,7 @@ function normalizeContentTypeHash() {
           return normalizeContentTypeFilterValue(item);
         }
       })
-      .filter((item) => item && isHeaderContentTypeFilter(item))
+      .filter((item) => item && isKnownCoveoContentTypeFilter(item))
       .map((item) => encodeURIComponent(item));
 
     if (normalizedItems.length === 0) {

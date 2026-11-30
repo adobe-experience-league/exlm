@@ -26,14 +26,47 @@ const HEADER_CONTENT_TYPE_FILTERS = new Set([
 ]);
 
 /**
- * Whether a content-type filter value is a real header/Coveo type (not localized "All").
+ * Coveo index / Atomic facet parents beyond the header option list (EXLM-6418 hash self-heal).
+ * Keep deep-linked filters that Atomic can show; still reject localized "All" (Todos, etc.).
+ * Includes CONTENT_TYPES mapping keys not offered in header search + bare Article.
+ */
+const HASH_CONTENT_TYPE_FILTERS = new Set([
+  ...HEADER_CONTENT_TYPE_FILTERS,
+  'article',
+  'upcoming-event',
+  'instructor-led-training',
+  'video-clip',
+  'blogs',
+  'discussions',
+  'ideas',
+  'questions',
+]);
+
+function contentTypePrimary(value) {
+  if (typeof value !== 'string') return '';
+  return value.split('|')[0].trim().toLowerCase();
+}
+
+/**
+ * Whether a content-type filter value is a real header option Value (not localized "All").
+ * Used by header → search redirect only.
  * @param {string} value - e.g. "Course", "Event|Upcoming Event", "Todos"
  * @returns {boolean}
  */
 export function isHeaderContentTypeFilter(value) {
-  if (typeof value !== 'string') return false;
-  const primary = value.split('|')[0].trim().toLowerCase();
+  const primary = contentTypePrimary(value);
   return primary !== '' && HEADER_CONTENT_TYPE_FILTERS.has(primary);
+}
+
+/**
+ * Whether a hash `f-el_contenttype` value is a known Coveo/Atomic type (not localized "All").
+ * Broader than the header list so deep links like Article / video-clip survive reload.
+ * @param {string} value
+ * @returns {boolean}
+ */
+export function isKnownCoveoContentTypeFilter(value) {
+  const primary = contentTypePrimary(value);
+  return primary !== '' && HASH_CONTENT_TYPE_FILTERS.has(primary);
 }
 
 export const getUserData = (key) => {
