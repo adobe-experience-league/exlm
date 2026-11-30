@@ -64,6 +64,7 @@
 
 .premium-learning-search.premium-learning-search-atomic-search .browse-cards-block-content {
   min-height: 300px;
+  justify-content: center;
 }
 
 .premium-learning-search.premium-learning-search-atomic-search .browse-cards-block-content,
@@ -74,6 +75,7 @@
 .premium-learning-search.browse-cards-block.premium-learning-search-atomic-search {
   min-height: auto;
   padding-bottom: 32px;
+  margin-left: 0;
 }
 
 .premium-learning-search-block-cta a::before {
@@ -174,6 +176,13 @@ atomic-search-layout.no-results:has(.all-facets-hidden)
     margin-bottom: 0;
     max-width: min(90vw, var(--premium-learning-search-max-width));
     margin-inline: auto;
+    justify-content: center;
+  }
+
+  /* Keep docked PL page-centered; do not inherit browse-section margin-left: 2px. */
+  .atomic-search-premium-search-wrapper > .premium-learning-search.premium-learning-search-atomic-search {
+    margin-left: auto;
+    margin-right: auto;
   }
 }
 

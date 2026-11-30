@@ -399,6 +399,9 @@
     font-size: var(--spectrum-font-size-200);
   }
 
+  /* PL docks in section=search, which Atomic places in the results column and (at 1024+)
+     styles with #atomic-search-layout-* { justify-self:start; width:80% }. Span the full
+     layout and center so the PL header + cards are page-centered (EXLM-6417). */
   .atomic-search
     atomic-layout-section[section='search']:has(.atomic-search-premium-search-wrapper .premium-learning-search) {
     width: 100% !important;
@@ -408,8 +411,10 @@
   .atomic-search
     atomic-search-interface:not(.atomic-search-interface-no-results, .atomic-search-interface-error)
     atomic-layout-section[section='search']:has(.atomic-search-premium-search-wrapper .premium-learning-search) {
-    grid-column: 1 / -1;
-    margin: 0 auto;
+    grid-column: 1 / -1 !important;
+    justify-self: center !important;
+    margin-inline: auto !important;
+    margin-bottom: 8px;
   }
 
   .atomic-search
@@ -423,6 +428,16 @@
     atomic-layout-section[section='search']:has(.atomic-search-premium-search-wrapper .premium-learning-search)
     .atomic-search-box-wrapper {
     margin: 20px auto !important;
+  }
+
+  .atomic-search .atomic-search-premium-search-wrapper:has(.premium-learning-search) {
+    width: 100%;
+  }
+
+  .atomic-search .premium-learning-search.premium-learning-search-atomic-search {
+    width: 100%;
+    max-width: min(90vw, var(--premium-learning-search-max-width, 1200px));
+    margin-inline: auto;
   }
 }
 
