@@ -3,8 +3,6 @@ import { getLanguageCode, getPathDetails, getConfig, matchesAnyTheme } from '../
 import { pushTopNavSearchEvent } from '../analytics/lib-analytics.js';
 import { isHeaderContentTypeFilter } from './search-utils.js';
 
-export { isHeaderContentTypeFilter } from './search-utils.js';
-
 const { communityHost } = getConfig();
 const isCommunityDomain = window.location.origin.includes(communityHost);
 
