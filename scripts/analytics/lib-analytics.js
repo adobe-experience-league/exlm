@@ -573,13 +573,14 @@ export function handleComponentClick(e) {
 function pushVideoEventToDataLayer(video, event = 'videoPlay') {
   const { title, description, url, milestone } = video;
 
-  const originalDuration = video.duration || '';
+  const rawDuration = video.duration;
   const numericDuration =
-    typeof video.duration === 'number' || (typeof video.duration === 'string' && video.duration.trim() !== '')
-      ? Number(video.duration)
-      : undefined;
-  const videoDuration =
-    Number.isFinite(numericDuration) && originalDuration !== '' ? numericDuration : originalDuration;
+    typeof rawDuration === 'string' && rawDuration.trim() !== '' ? Number(rawDuration) : rawDuration;
+  // Zero and non-finite numeric values use the empty-string fallback after conversion.
+  let videoDuration = rawDuration || '';
+  if (typeof numericDuration === 'number') {
+    videoDuration = Number.isFinite(numericDuration) && numericDuration !== 0 ? numericDuration : '';
+  }
   const videoSolution = video.solution || solution || '';
   const videoFullSolution = video.fullSolution || fullSolution || '';
   const videoId = video.id || '';
