@@ -399,9 +399,8 @@
     font-size: var(--spectrum-font-size-200);
   }
 
-  /* PL docks in section=search, which Atomic places in the results column and (at 1024+)
-     styles with #atomic-search-layout-* { justify-self:start; width:80% }. Span the full
-     layout and center so the PL header + cards are page-centered (EXLM-6417). */
+  /* PL docks in section=search. Atomic's #atomic-search-layout-* sets justify-self:start and
+     width:80% on that section — those two need !important. grid-column / margin-inline do not. */
   .atomic-search
     atomic-layout-section[section='search']:has(.atomic-search-premium-search-wrapper .premium-learning-search) {
     width: 100% !important;
@@ -411,9 +410,9 @@
   .atomic-search
     atomic-search-interface:not(.atomic-search-interface-no-results, .atomic-search-interface-error)
     atomic-layout-section[section='search']:has(.atomic-search-premium-search-wrapper .premium-learning-search) {
-    grid-column: 1 / -1 !important;
+    grid-column: 1 / -1;
     justify-self: center !important;
-    margin-inline: auto !important;
+    margin-inline: auto;
     margin-bottom: 8px;
   }
 
