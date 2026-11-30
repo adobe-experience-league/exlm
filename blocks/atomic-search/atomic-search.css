@@ -399,8 +399,10 @@
     font-size: var(--spectrum-font-size-200);
   }
 
-  /* PL docks in section=search. Atomic's #atomic-search-layout-* sets justify-self:start and
-     width:80% on that section — those two need !important. grid-column / margin-inline do not. */
+  /* PL docks in section=search. Atomic's #atomic-search-layout-* sets width:80% + justify-self:start.
+     Override both with !important so the section spans/centers in the page grid; PL's own
+     max-width + margin-inline then center the cards. Do not also set margin-inline on the
+     section — auto margins would absorb free space and make justify-self a no-op (EXLM-6417). */
   .atomic-search
     atomic-layout-section[section='search']:has(.atomic-search-premium-search-wrapper .premium-learning-search) {
     width: 100% !important;
@@ -412,7 +414,6 @@
     atomic-layout-section[section='search']:has(.atomic-search-premium-search-wrapper .premium-learning-search) {
     grid-column: 1 / -1;
     justify-self: center !important;
-    margin-inline: auto;
     margin-bottom: 8px;
   }
 
