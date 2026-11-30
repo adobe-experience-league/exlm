@@ -54,8 +54,8 @@ function normalizeContentTypeHash() {
         try {
           return normalizeContentTypeFilterValue(decodeURIComponent(item));
         } catch {
-          // Malformed percent-encoding — still try to salvage a plausible type from the raw token.
-          return normalizeContentTypeFilterValue(item);
+          // Malformed percent-encoding — drop the token; do not re-normalize or re-encode junk.
+          return '';
         }
       })
       .filter((item) => item && isKnownCoveoContentTypeFilter(item))
