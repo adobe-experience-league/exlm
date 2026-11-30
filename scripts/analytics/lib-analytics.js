@@ -576,12 +576,12 @@ function pushVideoEventToDataLayer(video, event = 'videoPlay') {
   const rawDuration = video.duration;
   const parsedDuration =
     typeof rawDuration === 'string' && rawDuration.trim() !== '' ? Number(rawDuration) : rawDuration;
-  const numericDuration =
+  const normalizedDuration =
     typeof rawDuration === 'string' && Number.isNaN(parsedDuration) ? rawDuration : parsedDuration;
-  // Zero and non-finite numeric values use the empty-string fallback after conversion.
+  // Numeric strings are coerced; zero/non-finite numbers emit ''; nonnumeric strings pass through unchanged.
   let videoDuration = rawDuration || '';
-  if (typeof numericDuration === 'number') {
-    videoDuration = Number.isFinite(numericDuration) && numericDuration !== 0 ? numericDuration : '';
+  if (typeof normalizedDuration === 'number') {
+    videoDuration = Number.isFinite(normalizedDuration) && normalizedDuration !== 0 ? normalizedDuration : '';
   }
   const videoSolution = video.solution || solution || '';
   const videoFullSolution = video.fullSolution || fullSolution || '';
