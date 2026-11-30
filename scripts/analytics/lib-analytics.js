@@ -567,7 +567,6 @@ export function handleComponentClick(e) {
 
 /**
  * Pushes a video event straight to the data layer.
- * Finite numeric durations retain their units and precision; other values retain the existing fallback.
  * @param {Video} video
  * @param {string} event
  */
