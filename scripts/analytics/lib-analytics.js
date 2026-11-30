@@ -574,8 +574,10 @@ function pushVideoEventToDataLayer(video, event = 'videoPlay') {
   const { title, description, url, milestone } = video;
 
   const rawDuration = video.duration;
-  const numericDuration =
+  const parsedDuration =
     typeof rawDuration === 'string' && rawDuration.trim() !== '' ? Number(rawDuration) : rawDuration;
+  const numericDuration =
+    typeof rawDuration === 'string' && Number.isNaN(parsedDuration) ? rawDuration : parsedDuration;
   // Zero and non-finite numeric values use the empty-string fallback after conversion.
   let videoDuration = rawDuration || '';
   if (typeof numericDuration === 'number') {
