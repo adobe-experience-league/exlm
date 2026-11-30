@@ -1,10 +1,15 @@
+import { moveInstrumentation } from '../../scripts/utils/ue-utils.js';
+
 const HEADING_SELECTOR = 'h1, h2, h3, h4, h5, h6';
 
 function getHeading(cell, fallbackTag) {
   let heading = cell?.querySelector(HEADING_SELECTOR);
   if (!heading || heading.tagName.toLowerCase() === 'h1') {
-    heading = document.createElement(fallbackTag);
-    heading.textContent = cell?.textContent.trim() || '';
+    const fallback = document.createElement(fallbackTag);
+    fallback.textContent = cell?.textContent.trim() || '';
+    // keep Universal Editor instrumentation from the replaced markup
+    if (cell) [cell, ...cell.querySelectorAll('*')].forEach((el) => moveInstrumentation(el, fallback));
+    heading = fallback;
   }
   return heading;
 }
