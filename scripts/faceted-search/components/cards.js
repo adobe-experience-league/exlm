@@ -5,6 +5,13 @@ import isFeatureEnabled from '../../utils/feature-flag-utils.js';
 import { groupUpcomingThenOnDemand, shouldGroupEvents } from './sort-control.js';
 import { filterCourseCardsByStatus } from './filters.js';
 
+let browseCardPromise;
+// Share the first import promise: concurrent playlist cards otherwise hit uninitialized dependencies in older WebKit.
+const loadBrowseCard = () => {
+  browseCardPromise ||= import('../../browse-card/browse-card.js');
+  return browseCardPromise;
+};
+
 export function createResults({ resultsPrefix = 'fs', labels = {}, createLoading, onClear, classes = {} }) {
   const body = htmlToElement(`
     <div class="fs-results-body">
@@ -112,7 +119,7 @@ function hasModuleCount(card) {
 async function enrichModuleCount(wrapper, card) {
   const [{ getCurrentCourseMeta }, { buildCard }] = await Promise.all([
     import('../../courses/course-utils.js'),
-    import('../../browse-card/browse-card.js'),
+    loadBrowseCard(),
   ]);
   const courseMeta = await getCurrentCourseMeta(card.viewLink);
   if (!wrapper.isConnected || !Array.isArray(courseMeta?.modules) || hasModuleCount(card)) return;
@@ -171,7 +178,7 @@ export function createCourseCardHandlers({ signedIn, originLevel2, pageSize }) {
       return cards;
     },
     async renderItem(wrapper, card) {
-      const { buildCard } = await import('../../browse-card/browse-card.js');
+      const { buildCard } = await loadBrowseCard();
       await buildCard(wrapper, card);
       const status = card.meta?.courseInfo?.courseStatus;
       if (status) wrapper.setAttribute('data-course-status', status);
@@ -318,7 +325,7 @@ export function createCourseStatusView(placeholders) {
 
 export async function renderPlaylistCard(wrapper, item, placeholders = {}) {
   const [{ buildCard }, { CONTENT_TYPES }] = await Promise.all([
-    import('../../browse-card/browse-card.js'),
+    loadBrowseCard(),
     import('../../data-service/coveo/coveo-exl-pipeline-constants.js'),
   ]);
   const { title = '', description = '', image = '', path = '', solution = '', role = '', id = '' } = item;
@@ -355,7 +362,7 @@ export async function renderPlaylistCard(wrapper, item, placeholders = {}) {
 }
 
 export async function renderCards(items, resultsPrefix, renderItem, context = {}) {
-  const paint = renderItem || (await import('../../browse-card/browse-card.js')).buildCard;
+  const paint = renderItem || (await loadBrowseCard()).buildCard;
   const fragment = document.createDocumentFragment();
   await Promise.all(
     items.map(async (item, index) => {
