@@ -83,9 +83,16 @@ async function fetchToc(tocID) {
  * @returns {string} product name from metadata
  */
 function getProductName() {
-  const productNames = [getMetadata('product'), getMetadata('product_v2'), getMetadata('solution')];
-  const productName = productNames.find((name) => name?.trim());
-  return productName ? productName.split(',')[0].trim() : '';
+  return (
+    [
+      ...(getMetadata('usetq') === 'true' ? [getMetadata('product')] : []),
+      getMetadata('product_v2'),
+      getMetadata('solution'),
+    ]
+      .find((name) => name?.trim())
+      ?.split(',')[0]
+      .trim() || ''
+  );
 }
 
 // The TOC additional UI elements
