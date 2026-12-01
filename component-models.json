@@ -9748,15 +9748,19 @@
         "name": "heading",
         "value": "",
         "label": "Heading",
-        "description": "Optional heading above search, for example Browse all courses."
+        "description": "Sets the headline for Upcoming events."
       },
       {
         "component": "select",
         "valueType": "string",
         "name": "headingType",
-        "value": "h2",
+        "value": "h3",
         "label": "Heading Type",
         "options": [
+          {
+            "name": "H1",
+            "value": "h1"
+          },
           {
             "name": "H2",
             "value": "h2"
@@ -9778,6 +9782,14 @@
             "value": "h6"
           }
         ]
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "filterLabel",
+        "value": "",
+        "label": "Filter Label",
+        "description": "Sets the text for Products filter label in dropdown."
       }
     ]
   },

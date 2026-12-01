@@ -36,9 +36,10 @@ shared sidebar/mobile filter layout and pagination controls. Existing repeated `
 parameters remain supported; `page` also supports shareable pagination and Back/Forward navigation.
 
 The `perspective` preset (EXLM-6250) uses Coveo Headless with AQ scoped to Perspective, Product/Role/Author Type
-filters, newest-first sort, and pagination — no list/grid switcher. Course presets land with EXLM-5958. Unsupported
-content types throw an explicit error. The lower-level configuration API remains available for custom sources and
-renderers.
+filters, newest-first sort, and pagination — no list/grid switcher. The `course` preset exists in the shared shell
+config but is held off the Dec 2 release (EXLM-5958); `/en/courses` stays on the pre-shell `browse-courses` REST
+block. Unsupported content types throw an explicit error. The lower-level configuration API remains available for
+custom sources and renderers.
 
 Within faceted search, `components/cards.js` owns both card preparation/rendering and the result grid's loading, empty and
 error states. It loads the browse-card painter and view switcher only when needed. `components/sort-control.js` contains
