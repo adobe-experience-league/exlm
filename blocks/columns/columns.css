@@ -25,6 +25,10 @@
   width: 100%;
 }
 
+.columns picture img {
+  display: block;
+}
+
 .columns .button-container a.button {
   max-width: 100%;
   white-space: normal;
