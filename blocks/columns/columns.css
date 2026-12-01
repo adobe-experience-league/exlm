@@ -232,7 +232,7 @@
 }
 
 .columns > div > div > p:last-child,
-.columns > div > div [data-aue-type^='richtext'] > p:last-child,
+.columns > div > div > [data-aue-type^='richtext'] > p:last-child,
 .columns.b-alt-row .cell-content > p:last-child,
 .columns.b-alt-row .cell-content > [data-aue-type^='richtext'] > p:last-child {
   margin-bottom: 0;
