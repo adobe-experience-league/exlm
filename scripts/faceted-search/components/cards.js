@@ -1,12 +1,16 @@
 import { loadCSS } from '../../lib-franklin.js';
 import { createTag, htmlToElement } from '../../scripts.js';
-// Older WebKit can expose dynamically imported renderers before their async dependencies initialize.
-import { buildCard } from '../../browse-card/browse-card.js';
-import { CONTENT_TYPES } from '../../data-service/coveo/coveo-exl-pipeline-constants.js';
 import BrowseCardShimmer from '../../browse-card/browse-card-shimmer.js';
 import isFeatureEnabled from '../../utils/feature-flag-utils.js';
 import { groupUpcomingThenOnDemand, shouldGroupEvents } from './sort-control.js';
 import { filterCourseCardsByStatus } from './filters.js';
+
+let browseCardPromise;
+// Share the first import promise: concurrent playlist cards otherwise hit uninitialized dependencies in older WebKit.
+const loadBrowseCard = () => {
+  browseCardPromise ||= import('../../browse-card/browse-card.js');
+  return browseCardPromise;
+};
 
 export function createResults({ resultsPrefix = 'fs', labels = {}, createLoading, onClear, classes = {} }) {
   const body = htmlToElement(`
@@ -100,9 +104,10 @@ export async function prepareCardItems(results, state, { type, dataFormat = 'cov
     throw new Error(`Unsupported card data format: ${dataFormat}`);
   }
   if (type !== 'events') return cards;
-  const { normalizeUpcomingEventModel, normalizeOnDemandEventModel } = await import(
-    '../../browse-card/browse-cards-delegate.js'
-  );
+  const [{ normalizeUpcomingEventModel, normalizeOnDemandEventModel }, { CONTENT_TYPES }] = await Promise.all([
+    import('../../browse-card/browse-cards-delegate.js'),
+    import('../../data-service/coveo/coveo-exl-pipeline-constants.js'),
+  ]);
   const normalized = cards.map((model) => normalizeOnDemandEventModel(normalizeUpcomingEventModel(model)));
   return shouldGroupEvents(state, CONTENT_TYPES) ? groupUpcomingThenOnDemand(normalized, CONTENT_TYPES) : normalized;
 }
@@ -112,7 +117,10 @@ function hasModuleCount(card) {
 }
 
 async function enrichModuleCount(wrapper, card) {
-  const { getCurrentCourseMeta } = await import('../../courses/course-utils.js');
+  const [{ getCurrentCourseMeta }, { buildCard }] = await Promise.all([
+    import('../../courses/course-utils.js'),
+    loadBrowseCard(),
+  ]);
   const courseMeta = await getCurrentCourseMeta(card.viewLink);
   if (!wrapper.isConnected || !Array.isArray(courseMeta?.modules) || hasModuleCount(card)) return;
 
@@ -170,6 +178,7 @@ export function createCourseCardHandlers({ signedIn, originLevel2, pageSize }) {
       return cards;
     },
     async renderItem(wrapper, card) {
+      const { buildCard } = await loadBrowseCard();
       await buildCard(wrapper, card);
       const status = card.meta?.courseInfo?.courseStatus;
       if (status) wrapper.setAttribute('data-course-status', status);
@@ -315,6 +324,10 @@ export function createCourseStatusView(placeholders) {
 }
 
 export async function renderPlaylistCard(wrapper, item, placeholders = {}) {
+  const [{ buildCard }, { CONTENT_TYPES }] = await Promise.all([
+    loadBrowseCard(),
+    import('../../data-service/coveo/coveo-exl-pipeline-constants.js'),
+  ]);
   const { title = '', description = '', image = '', path = '', solution = '', role = '', id = '' } = item;
   const summary = description.length > 150 ? `${description.slice(0, 150)}...` : description;
   const product = solution
@@ -349,7 +362,7 @@ export async function renderPlaylistCard(wrapper, item, placeholders = {}) {
 }
 
 export async function renderCards(items, resultsPrefix, renderItem, context = {}) {
-  const paint = renderItem || buildCard;
+  const paint = renderItem || (await loadBrowseCard()).buildCard;
   const fragment = document.createDocumentFragment();
   await Promise.all(
     items.map(async (item, index) => {
