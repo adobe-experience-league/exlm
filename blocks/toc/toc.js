@@ -80,19 +80,15 @@ async function fetchToc(tocID) {
 }
 
 /**
+ * Only prefer product when usetq is exactly 'true', indicating V2 tags are applied.
+ * Otherwise ignore product; in either case, fall back to product_v2, then solution.
  * @returns {string} product name from metadata
  */
 function getProductName() {
-  return (
-    [
-      ...(getMetadata('usetq') === 'true' ? [getMetadata('product')] : []),
-      getMetadata('product_v2'),
-      getMetadata('solution'),
-    ]
-      .find((name) => name?.trim())
-      ?.split(',')[0]
-      .trim() || ''
-  );
+  const useTq = getMetadata('usetq') === 'true';
+  const candidates = [useTq ? getMetadata('product') : '', getMetadata('product_v2'), getMetadata('solution')];
+  const productName = candidates.find((name) => name?.trim());
+  return productName ? productName.split(',')[0].trim() : '';
 }
 
 // The TOC additional UI elements
