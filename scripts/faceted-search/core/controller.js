@@ -96,6 +96,7 @@ export default async function createFacetedSearch(block, config) {
   if (sort) shell.controls.append(sort.el);
   if (pagination) results.body.append(pagination.el);
   shell.results.append(results.body);
+  block.classList.add('fs-hub');
   block.replaceChildren(shell.layout);
 
   function updateSort(state, action, snapshot) {
