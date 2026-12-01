@@ -20,9 +20,6 @@ main .events-search-container {
 
 main .events-search {
   --fs-results-margin: 16px 0 40px;
-
-  border-top: 1px solid var(--footer-border-color);
-  border-bottom: 1px solid var(--footer-border-color);
 }
 
 /* With no results the filter header and the mobile toggle are hidden (existing events behaviour) */

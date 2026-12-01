@@ -1,4 +1,18 @@
 /* ---------- Layout ---------- */
+
+/*
+ * Hub chrome shared by events-search, browse-courses, playlist-browse,
+ * and perspectives-search. Keep on the block root (not .fs-layout) so the
+ * rule spans full block width instead of the max-width content grid.
+ */
+main .events-search,
+main .browse-courses,
+main .playlist-browse,
+main .perspectives-search {
+  border-top: 1px solid var(--footer-border-color, #d5d5d5);
+  border-bottom: 1px solid var(--footer-border-color, #d5d5d5);
+}
+
 .fs-layout {
   --fs-card-columns: 1;
 
