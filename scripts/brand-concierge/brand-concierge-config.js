@@ -1,3 +1,5 @@
+import isFeatureEnabled from '../utils/feature-flag-utils.js';
+
 /**
  * Reads a resolved CSS custom property from ExL's root styles.
  * @param {string} name
@@ -252,6 +254,16 @@ const SHEET_BASE_PATH = window.hlx.codeBasePath;
 const LOCALES = {
   en: { language: 'en-US' },
   es: { language: 'es-ES' },
+  ...(isFeatureEnabled('isAllLangBCEnabled') && {
+    fr: { language: 'fr-FR' },
+    de: { language: 'de-DE' },
+    it: { language: 'it-IT' },
+    'pt-br': { language: 'pt-BR' },
+    ko: { language: 'ko-KR' },
+    ja: { language: 'ja-JP' },
+    'zh-hans': { language: 'zh-CN' },
+    'zh-hant': { language: 'zh-TW' },
+  }),
 };
 
 export const SUPPORTED_LOCALES = new Set(Object.keys(LOCALES));
