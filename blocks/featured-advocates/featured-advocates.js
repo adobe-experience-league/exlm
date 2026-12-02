@@ -55,7 +55,7 @@ function buildAdvocatePanel(champion, total, placeholders, glassyEffect) {
 }
 
 export default async function decorate(block) {
-  // Fail-open: ignore authored advocate picks (multi on or off). Keep glassy only.
+  // Stopgap: ignore authored advocate picks (multi on or off). Keep glassy only.
   const { glassyEffect } = readAuthoredFields(block);
   block.textContent = '';
 
