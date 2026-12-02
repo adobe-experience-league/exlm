@@ -1,10 +1,6 @@
 import { getPathDetails, fetchLanguagePlaceholders } from '../../scripts/scripts.js';
 import { decorateIcons } from '../../scripts/lib-franklin.js';
-import {
-  getFeaturedChampions,
-  getRotatedChampions,
-  getDesignationColor,
-} from '../../scripts/utils/champion-utils.js';
+import { getFeaturedChampions, getRotatedChampions, getDesignationColor } from '../../scripts/utils/champion-utils.js';
 import {
   applyChampionSectionTheme,
   appendMoreFromSection,
