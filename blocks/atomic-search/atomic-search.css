@@ -399,6 +399,10 @@
     font-size: var(--spectrum-font-size-200);
   }
 
+  /* PL docks in section=search. Atomic's #atomic-search-layout-* sets width:80% + justify-self:start.
+     Override both with !important so the section spans/centers in the page grid; PL's own
+     max-width + margin-inline then center the cards. Do not also set margin-inline on the
+     section — auto margins would absorb free space and make justify-self a no-op (EXLM-6417). */
   .atomic-search
     atomic-layout-section[section='search']:has(.atomic-search-premium-search-wrapper .premium-learning-search) {
     width: 100% !important;
@@ -409,7 +413,8 @@
     atomic-search-interface:not(.atomic-search-interface-no-results, .atomic-search-interface-error)
     atomic-layout-section[section='search']:has(.atomic-search-premium-search-wrapper .premium-learning-search) {
     grid-column: 1 / -1;
-    margin: 0 auto;
+    justify-self: center !important;
+    margin-bottom: 8px;
   }
 
   .atomic-search
@@ -423,6 +428,11 @@
     atomic-layout-section[section='search']:has(.atomic-search-premium-search-wrapper .premium-learning-search)
     .atomic-search-box-wrapper {
     margin: 20px auto !important;
+  }
+
+  /* Wrapper spans the centered search section; PL width/margins live in premium-learning-search.css. */
+  .atomic-search .atomic-search-premium-search-wrapper:has(.premium-learning-search) {
+    width: 100%;
   }
 }
 
