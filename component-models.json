@@ -1696,6 +1696,7 @@
         "valueType": "string",
         "name": "contentTypes",
         "label": "Filter by Content Type",
+        "multi": false,
         "description": "Select the content type(s).",
         "options": [
           {
@@ -1968,6 +1969,7 @@
         "name": "contentType",
         "value": "premium-learning-course",
         "label": "Content Type",
+        "multi": false,
         "description": "Select which premium learning content type(s) to display",
         "required": true,
         "options": [
@@ -2058,6 +2060,7 @@
         "name": "contentType",
         "value": "premium-learning-cohort",
         "label": "Learning Type",
+        "multi": false,
         "description": "Select which premium learning learning type(s) to display",
         "required": true,
         "options": [
@@ -2166,6 +2169,7 @@
         "name": "contentType",
         "value": "premium-learning-cohort",
         "label": "Learning Type",
+        "multi": false,
         "description": "Select which premium learning learning type(s) to display",
         "required": true,
         "options": [
@@ -4183,6 +4187,7 @@
         "valueType": "string",
         "name": "contentTypes",
         "label": "Filter by Content Type",
+        "multi": false,
         "description": "Select the content type(s).",
         "options": [
           {
@@ -4344,6 +4349,7 @@
         "valueType": "string",
         "name": "contentTypes",
         "label": "Content type(s)",
+        "multi": false,
         "description": "Select the content type(s).",
         "options": [
           {
@@ -5042,6 +5048,7 @@
         "valueType": "string",
         "name": "solutions",
         "label": "Solution(s)",
+        "multi": false,
         "description": "All are included if no selection is made",
         "options": [
           {
@@ -5119,6 +5126,7 @@
         "valueType": "string",
         "name": "roles",
         "label": "Role(s)",
+        "multi": false,
         "description": "All are included if no selection is made",
         "options": [
           {
@@ -5248,6 +5256,7 @@
         "valueType": "string",
         "name": "contentTypes",
         "label": "Filter by Content Type",
+        "multi": false,
         "description": "Select the content type(s).",
         "options": [
           {
@@ -5297,6 +5306,7 @@
         "name": "sortByDate",
         "label": "Filter by Date",
         "valueType": "string",
+        "multi": false,
         "options": [
           {
             "name": "Within one month",
@@ -6305,6 +6315,7 @@
         "valueType": "string",
         "name": "social network",
         "label": "Select Social Network",
+        "multi": false,
         "description": "Select Social Network",
         "options": [
           {
@@ -10417,6 +10428,7 @@
         "name": "contentType",
         "value": "premium-learning-course",
         "label": "Learning Type",
+        "multi": false,
         "description": "Select which premium learning learning type(s) to display",
         "required": true,
         "options": [
