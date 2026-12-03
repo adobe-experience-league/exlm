@@ -10237,6 +10237,52 @@
     ]
   },
   {
+    "id": "person",
+    "fields": [
+      {
+        "component": "reference",
+        "valueType": "string",
+        "name": "image",
+        "label": "Photo",
+        "description": "Sets the person's photo. It is shown as a circle, so use a square image with the face centred.",
+        "multi": false
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "imageAlt",
+        "value": "",
+        "label": "Photo Description",
+        "description": "A descriptive text of the photo, used by screen readers."
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "personName",
+        "value": "",
+        "label": "Name",
+        "description": "Sets the person's name.",
+        "required": true
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "personRole",
+        "value": "",
+        "label": "Role",
+        "description": "Sets the person's job title. Shown below the name."
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "personCompany",
+        "value": "",
+        "label": "Company or Team",
+        "description": "Sets the person's company or team. Shown below the role."
+      }
+    ]
+  },
+  {
     "id": "grid-card",
     "fields": [
       {

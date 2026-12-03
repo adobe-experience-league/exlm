@@ -1,0 +1,62 @@
+.people-grid {
+  .people-grid-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--spectrum-spacing-600) var(--spectrum-spacing-400);
+  }
+
+  .people-grid-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin: 0;
+  }
+
+  .people-grid-photo {
+    width: 100%;
+    max-width: 256px;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    overflow: hidden;
+    margin-bottom: var(--spectrum-spacing-500);
+
+    picture,
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  .people-grid-name {
+    margin: 0 0 var(--spectrum-spacing-100);
+    font-size: var(--spectrum-font-size-600);
+    font-weight: var(--font-weight-medium);
+    line-height: 125%;
+    color: var(--text-color);
+  }
+
+  .people-grid-caption {
+    margin: 0;
+    font-size: var(--spectrum-font-size-300);
+    line-height: 145%;
+    color: var(--spectrum-gray-700);
+  }
+}
+
+@media only screen and (min-width: 600px) {
+  .people-grid .people-grid-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media only screen and (min-width: 900px) {
+  .people-grid .people-grid-list {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
