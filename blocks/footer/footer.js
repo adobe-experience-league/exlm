@@ -139,9 +139,13 @@ function decorateCopyrightsMenu(footer) {
   }
   copyRightWrapper.innerHTML = copyRightWrapper.innerHTML.replaceAll(/\s\/\s/g, '<span class="footer-slash">/</span>');
   if (copyRightWrapper?.firstChild instanceof Text) {
+    const copyrightText = copyRightWrapper.firstChild.textContent.replace(
+      /\b\d{4}\b(?!\s*[-\u2013\u2014]\s*\d{4}\b)/,
+      new Date().getFullYear(),
+    );
     copyRightWrapper.innerHTML = copyRightWrapper.innerHTML.replace(
       copyRightWrapper.firstChild.textContent,
-      `<span class="footer-copyrights-text">${copyRightWrapper.firstChild.textContent}</span>`,
+      `<span class="footer-copyrights-text">${copyrightText}</span>`,
     );
   }
 
