@@ -21,6 +21,10 @@
   align-items: center;
 }
 
+.columns.table-text-alignment-top :is(h2, h3, h4, h5, h6) {
+  margin-top: 0;
+}
+
 .columns img {
   width: 100%;
 }
