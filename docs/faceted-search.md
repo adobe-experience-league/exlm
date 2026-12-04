@@ -34,10 +34,14 @@ Playlist keyword search is always enabled; filters, pagination, sorting and view
 matches titles and descriptions and persists in the `q` query parameter. It now uses the
 shared sidebar/mobile filter layout and pagination controls. Existing repeated `solution`, `role` and `level` query
 parameters remain supported; `page` also supports shareable pagination and Back/Forward navigation.
+On desktop (1024px and wider), Role and Experience Level options show an info icon between the label and count
+when their localized description is available. Descriptions appear on hover or keyboard focus; Escape dismisses
+the tooltip. Existing `filterRole*Description` and `filterExpLevel*Description` placeholders supply the text.
 
 The `perspective` preset (EXLM-6250) uses Coveo Headless with AQ scoped to Perspective, Product/Role/Author Type
 filters, newest-first sort, and pagination — no list/grid switcher. Course presets land with EXLM-5958. Unsupported
-content types throw an explicit error. The lower-level configuration API remains available for custom sources and
+content types throw an explicit error. On desktop, Role and Author Type options also show their descriptions via info icons. The lower-level
+configuration API remains available for custom sources and
 renderers.
 
 Within faceted search, `components/cards.js` owns both card preparation/rendering and the result grid's loading, empty and
