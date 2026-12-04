@@ -1,4 +1,15 @@
 /* ---------- Layout ---------- */
+
+/*
+ * Hub chrome for every block that mounts createFacetedSearch (adds .fs-hub).
+ * Keep on the block root (not .fs-layout) so the rule spans full block width
+ * instead of the max-width content grid.
+ */
+main .fs-hub {
+  border-top: 1px solid var(--footer-border-color);
+  border-bottom: 1px solid var(--footer-border-color);
+}
+
 .fs-layout {
   --fs-card-columns: 1;
 

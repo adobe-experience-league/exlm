@@ -25,6 +25,16 @@
   width: 100%;
 }
 
+.columns picture img {
+  display: block;
+}
+
+.columns .button-container a.button {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
 .columns.block.b-alt-row > div {
   display: block;
   margin-bottom: 10px;
@@ -225,6 +235,8 @@
   box-sizing: border-box;
 }
 
+.columns > div > div > p:last-child,
+.columns > div > div > [data-aue-type^='richtext'] > p:last-child,
 .columns.b-alt-row .cell-content > p:last-child,
 .columns.b-alt-row .cell-content > [data-aue-type^='richtext'] > p:last-child {
   margin-bottom: 0;
