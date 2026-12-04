@@ -137,6 +137,7 @@
       "slides",
       "quiz-scorecard",
       "grid-cards",
+      "feature-card-rail",
       "playlist-embed",
       "premium-learning-profile-badges"
     ]
@@ -589,6 +590,10 @@
   {
     "id": "people-grid",
     "components": ["person"]
+  },
+  {
+    "id": "feature-card-rail",
+    "components": ["feature-rail-card"]
   },
   {
     "id": "icon-block",

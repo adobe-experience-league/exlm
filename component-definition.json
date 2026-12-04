@@ -1469,6 +1469,55 @@
           }
         },
         {
+          "title": "Feature Card Rail",
+          "id": "feature-card-rail",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/franklin/components/block/v1/block",
+                "template": {
+                  "name": "Feature Card Rail",
+                  "model": "feature-card-rail",
+                  "filter": "feature-card-rail",
+                  "title": "Explore our offerings",
+                  "titleType": "h2",
+                  "description": "Find the tools and resources for your next project.",
+                  "item1": {
+                    "sling:resourceType": "core/franklin/components/block/v1/block/item",
+                    "name": "Feature Card",
+                    "model": "feature-rail-card",
+                    "label": "Category",
+                    "cardTitle": "Card title",
+                    "cardTitleType": "h3",
+                    "description": "Card description",
+                    "appearance": "standard"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "title": "Feature Rail Card",
+          "id": "feature-rail-card",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/franklin/components/block/v1/block/item",
+                "template": {
+                  "name": "Feature Card",
+                  "model": "feature-rail-card",
+                  "label": "Category",
+                  "cardTitle": "Card title",
+                  "cardTitleType": "h3",
+                  "description": "Card description",
+                  "appearance": "standard"
+                }
+              }
+            }
+          }
+        },
+        {
           "title": "People Grid",
           "id": "people-grid",
           "plugins": {

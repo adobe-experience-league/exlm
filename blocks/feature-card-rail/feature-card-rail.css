@@ -1,0 +1,151 @@
+.feature-card-rail .feature-card-rail-header {
+  text-align: center;
+  margin: 0 auto 32px;
+  max-width: 760px;
+}
+
+.feature-card-rail .feature-card-rail-title :is(h1, h2, h3, h4, h5, h6) {
+  margin: 0 0 8px;
+  font-size: clamp(32px, 4vw, 48px);
+  line-height: 1.05;
+  color: #000;
+}
+
+.feature-card-rail .feature-card-rail-description {
+  font-size: 18px;
+  line-height: 1.35;
+}
+
+.feature-card-rail .feature-card-rail-items {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  padding-bottom: 8px;
+}
+
+.feature-card-rail .feature-card-rail-items:focus-visible {
+  outline: 2px solid currentcolor;
+  outline-offset: 3px;
+}
+
+.feature-card-rail .feature-card-rail-card {
+  flex: 0 0 min(264px, 80vw);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #f2f2f2;
+  color: #000;
+  scroll-snap-align: start;
+}
+
+.feature-card-rail .feature-card-rail-card.featured {
+  flex-basis: min(446px, 85vw);
+  background: #000;
+  color: #fff;
+}
+
+.feature-card-rail .feature-card-rail-card-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 64px;
+  padding: 16px 22px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.feature-card-rail .feature-card-rail-icon {
+  flex: 0 0 22px;
+}
+
+.feature-card-rail .feature-card-rail-icon img {
+  display: block;
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+}
+
+.feature-card-rail .feature-card-rail-image {
+  height: 355px;
+  overflow: hidden;
+  border-radius: 14px;
+}
+
+.feature-card-rail .feature-card-rail-image picture,
+.feature-card-rail .feature-card-rail-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.feature-card-rail .feature-card-rail-image img {
+  object-fit: cover;
+}
+
+.feature-card-rail .feature-card-rail-card.featured .feature-card-rail-image img {
+  object-fit: contain;
+}
+
+.feature-card-rail .feature-card-rail-content {
+  position: relative;
+  flex: 1;
+  padding: 26px 56px 22px 22px;
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+.feature-card-rail .feature-card-rail-card-title :is(h1, h2, h3, h4, h5, h6, p) {
+  margin: 0 0 4px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: inherit;
+}
+
+.feature-card-rail .feature-card-rail-card-description {
+  color: #666;
+}
+
+.feature-card-rail .featured .feature-card-rail-card-description {
+  color: #b8b8b8;
+}
+
+.feature-card-rail .feature-card-rail-link a {
+  position: absolute;
+  right: 22px;
+  bottom: 24px;
+  display: grid;
+  width: 24px;
+  height: 24px;
+  place-items: center;
+  border-radius: 50%;
+  background: currentcolor;
+  font-size: 0;
+  color: inherit;
+}
+
+.feature-card-rail .feature-card-rail-link a::after {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-top: 2px solid #fff;
+  border-right: 2px solid #fff;
+  transform: translateX(-1px) rotate(45deg);
+}
+
+.feature-card-rail .featured .feature-card-rail-link a::after {
+  border-color: #000;
+}
+
+.feature-card-rail .feature-card-rail-link a:focus-visible {
+  outline: 2px solid #1473e6;
+  outline-offset: 3px;
+}
+
+.feature-card-rail .feature-card-rail-appearance {
+  display: none;
+}
