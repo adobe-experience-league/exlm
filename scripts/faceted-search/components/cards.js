@@ -3,7 +3,7 @@ import { createTag, htmlToElement } from '../../scripts.js';
 import BrowseCardShimmer from '../../browse-card/browse-card-shimmer.js';
 import isFeatureEnabled from '../../utils/feature-flag-utils.js';
 import { groupUpcomingThenOnDemand, shouldGroupEvents } from './sort-control.js';
-import { filterCourseCardsByStatus } from './filters.js';
+import { createFilterGroup, createFilterOptions, filterCourseCardsByStatus } from './filters.js';
 
 let browseCardPromise;
 // Share the first import promise: concurrent playlist cards otherwise hit uninitialized dependencies in older WebKit.
@@ -234,21 +234,27 @@ export function createCourseStatusView(placeholders) {
   const selectedStatuses = new Set();
   return async (viewOptions) => {
     const { controls, store, results, ui, labels } = viewOptions;
-    const [{ default: Dropdown }, { COURSE_STATUS }] = await Promise.all([
-      import('../../dropdown/dropdown.js'),
-      import('../../browse-card/browse-cards-constants.js'),
-    ]);
+    const { COURSE_STATUS } = await import('../../browse-card/browse-cards-constants.js');
     const cardView = await createCardView(viewOptions);
     const label = placeholders.filterCourseStatusLabel || 'Status';
-    const container = createTag('div', { class: 'browse-courses-status' });
-    controls.prepend(container);
+    const instanceId = `course-status-${crypto.randomUUID()}`;
+    const container = createFilterGroup({ id: 'course_status', name: label }, `${instanceId}-options`);
+    container.classList.add('browse-courses-status');
+    if (ui.filtersEl.isConnected) ui.filtersEl.querySelector('.fs-filter-groups').append(container);
+    else controls.prepend(container);
 
-    let dropdown = null;
     let optionsKey = '';
     let coveoTotal = null;
     const items = () => [...results.grid.querySelectorAll('.browse-courses-card-item')];
 
     function applyStatus() {
+      container.querySelectorAll('input[type="checkbox"]').forEach((checkbox) => {
+        checkbox.checked = selectedStatuses.has(checkbox.value);
+        checkbox.closest('.fs-filter-option').classList.toggle('checked', checkbox.checked);
+      });
+      container.querySelector('.fs-filter-group-count').textContent = selectedStatuses.size
+        ? `(${selectedStatuses.size})`
+        : '';
       const cardsInGrid = items();
       const visible = new Set(filterCourseCardsByStatus(cardsInGrid, selectedStatuses));
       cardsInGrid.forEach((card) => {
@@ -266,7 +272,6 @@ export function createCourseStatusView(placeholders) {
 
     function resetStatus() {
       selectedStatuses.clear();
-      dropdown?.reset();
       applyStatus();
     }
 
@@ -288,20 +293,21 @@ export function createCourseStatusView(placeholders) {
       const key = options.map(({ value }) => value).join();
       if (key === optionsKey) return;
       optionsKey = key;
-      dropdown?.remove();
-      dropdown = null;
-      if (!options.length) return;
-      dropdown = new Dropdown(container, label, options, 'multi-select', 'status-dropdown');
-      dropdown.updateDropdownValues(Object.fromEntries([...selectedStatuses].map((value) => [value, true])));
-      dropdown.handleOnChange((selected) => {
-        selectedStatuses.clear();
-        String(selected || '')
-          .split(',')
-          .filter(Boolean)
-          .forEach((value) => selectedStatuses.add(value));
-        applyStatus();
-      });
+      container
+        .querySelector('.fs-filter-options')
+        .replaceChildren(createFilterOptions(options, selectedStatuses, instanceId));
+      container.hidden = !options.length;
     }
+
+    container.addEventListener('change', (event) => {
+      const checkbox = event.target.closest('input[type="checkbox"]');
+      if (!checkbox) return;
+      // Status is profile-specific, not a shared store/Coveo facet.
+      event.stopPropagation();
+      if (checkbox.checked) selectedStatuses.add(checkbox.value);
+      else selectedStatuses.delete(checkbox.value);
+      applyStatus();
+    });
 
     const unsubscribe = store.subscribe((_state, action) => {
       if (action === 'clear') resetStatus();
@@ -315,7 +321,6 @@ export function createCourseStatusView(placeholders) {
       },
       destroy() {
         unsubscribe();
-        dropdown?.remove();
         container.remove();
         cardView.destroy?.();
       },

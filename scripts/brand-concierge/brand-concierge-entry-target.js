@@ -12,6 +12,7 @@ export const BC_ENTRY_EXPERIENCES = {
 const VALID_EXPERIENCES = new Set(Object.values(BC_ENTRY_EXPERIENCES));
 const DEFAULT_EXPERIENCE = BC_ENTRY_EXPERIENCES.FLOATING_ASK_BUTTON;
 const DESKTOP_MQ = '(min-width: 1200px)';
+const BOTTOM_BAR_MQ = '(min-width: 600px)';
 const DEFAULT_WAIT_MS = 5000;
 
 let rawExperience = null;
@@ -50,13 +51,20 @@ function isDesktopViewport() {
   return window.matchMedia(DESKTOP_MQ).matches;
 }
 
+function isExperienceSupported(experience) {
+  return experience === BC_ENTRY_EXPERIENCES.BOTTOM_ASK_BAR
+    ? window.matchMedia(BOTTOM_BAR_MQ).matches
+    : isDesktopViewport();
+}
+
 /**
- * Resolves the entry experience for the current viewport (mobile always control FAB).
+ * Bottom dock is available from 600px; header Ask remains desktop-only.
+ * Unsupported viewports retain the control FAB.
  * @returns {string}
  */
 export function resolveBcEntryExperience() {
   const candidate = VALID_EXPERIENCES.has(rawExperience) ? rawExperience : DEFAULT_EXPERIENCE;
-  if (!isDesktopViewport()) return DEFAULT_EXPERIENCE;
+  if (!isExperienceSupported(candidate)) return DEFAULT_EXPERIENCE;
   return candidate;
 }
 
@@ -73,7 +81,7 @@ export function getResolvedExperience() {
  */
 export function applyBcEntryChrome(experience = resolveBcEntryExperience()) {
   const resolved = VALID_EXPERIENCES.has(experience) ? experience : DEFAULT_EXPERIENCE;
-  let effective = isDesktopViewport() ? resolved : DEFAULT_EXPERIENCE;
+  let effective = isExperienceSupported(resolved) ? resolved : DEFAULT_EXPERIENCE;
   // Keep the control FAB until the dock is in the DOM (Alloy load / late Target).
   if (effective === BC_ENTRY_EXPERIENCES.BOTTOM_ASK_BAR && !document.getElementById('bc-bottom-ask-bar')) {
     effective = DEFAULT_EXPERIENCE;
@@ -124,7 +132,7 @@ function onBcEntryReady(event) {
 function onViewportChange() {
   applyBcEntryChrome();
   // Late mount for Mode B: Target may have assigned bottom-ask-bar while viewport was
-  // <1200px (FAB only); crossing desktop must create the bar or CSS hides FAB with no entry.
+  // <600px (FAB only); crossing the dock breakpoint must create a usable entry.
   onExperienceApplied?.(resolveBcEntryExperience());
 }
 
@@ -141,6 +149,7 @@ function attachViewportListener() {
   if (viewportListenerAttached) return;
   viewportListenerAttached = true;
   window.matchMedia(DESKTOP_MQ).addEventListener('change', onViewportChange);
+  window.matchMedia(BOTTOM_BAR_MQ).addEventListener('change', onViewportChange);
 }
 
 /**

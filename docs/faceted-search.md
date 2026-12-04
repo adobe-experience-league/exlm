@@ -40,6 +40,12 @@ filters, newest-first sort, and pagination — no list/grid switcher. Course pre
 content types throw an explicit error. The lower-level configuration API remains available for custom sources and
 renderers.
 
+For signed-in users, the `course` preset places a Status accordion with multi-select checkboxes below Product and Level
+in the Filters panel, including the collapsible mobile panel. It uses the same group and checkbox rendering as the other
+filters. Status filters the loaded, profile-enriched course cards locally;
+it is not a Coveo facet and does not add active-filter tags or URL state. Clear filters resets the Status selection.
+When `filters` is `false`, Status remains in the results toolbar.
+
 Within faceted search, `components/cards.js` owns both card preparation/rendering and the result grid's loading, empty and
 error states. It loads the browse-card painter and view switcher only when needed. `components/sort-control.js` contains
 sorting controls, event sort rules and event grouping; `components/filters.js` contains filter UI and facet-value
