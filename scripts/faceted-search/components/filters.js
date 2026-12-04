@@ -91,20 +91,45 @@ function createDescriptionTooltip(label, description, id) {
   const info = createTag('button', {
     type: 'button',
     class: 'fs-filter-description-info',
-    'aria-label': label,
+    'aria-label': `${label} info`,
     'aria-describedby': id,
   });
   info.append(createTag('span', { class: 'icon icon-info', 'aria-hidden': 'true' }));
   const text = createTag('span', { class: 'fs-filter-description-text', id, role: 'tooltip' });
   text.textContent = description;
-  info.addEventListener('keydown', (e) => {
+  let isHovered = false;
+  let isFocused = false;
+  const handleEscape = (e) => {
     if (e.key === 'Escape') {
       tooltip.classList.add('is-dismissed');
       e.stopPropagation();
     }
+  };
+  const updateEscapeListener = () => {
+    if (isHovered || isFocused) {
+      document.addEventListener('keydown', handleEscape);
+    } else {
+      document.removeEventListener('keydown', handleEscape);
+    }
+  };
+  tooltip.addEventListener('mouseenter', () => {
+    isHovered = true;
+    tooltip.classList.remove('is-dismissed');
+    updateEscapeListener();
   });
-  tooltip.addEventListener('mouseenter', () => tooltip.classList.remove('is-dismissed'));
-  info.addEventListener('focus', () => tooltip.classList.remove('is-dismissed'));
+  tooltip.addEventListener('mouseleave', () => {
+    isHovered = false;
+    updateEscapeListener();
+  });
+  info.addEventListener('focus', () => {
+    isFocused = true;
+    tooltip.classList.remove('is-dismissed');
+    updateEscapeListener();
+  });
+  info.addEventListener('blur', () => {
+    isFocused = false;
+    updateEscapeListener();
+  });
   tooltip.append(info, text);
   return tooltip;
 }
@@ -240,9 +265,11 @@ export default function createFacetedSearchUI({
       lbl.append(document.createTextNode(label));
       let content = lbl;
       if (group.descriptionTooltip && item.description?.trim()) {
+        const descriptionId = `${id}-description`;
+        cb.setAttribute('aria-describedby', descriptionId);
         content = createTag('span', { class: `${c('filter-option-label')} ${c('filter-option-description')}` });
         lbl.classList.remove(c('filter-option-label'));
-        content.append(lbl, createDescriptionTooltip(label, item.description, `${id}-description`));
+        content.append(lbl, createDescriptionTooltip(label, item.description, descriptionId));
       }
       if (typeof item.count === 'number') {
         const count = createTag(content === lbl ? 'span' : 'label', {
