@@ -1,3 +1,5 @@
+import { getExlmConfig } from '../utils/exlm-config-utils.js';
+
 /**
  * Reads a resolved CSS custom property from ExL's root styles.
  * @param {string} name
@@ -249,12 +251,55 @@ function normalizeContentKey(key) {
 
 const SHEET_BASE_PATH = window.hlx.codeBasePath;
 
-const LOCALES = {
-  en: { language: 'en-US' },
-  es: { language: 'es-ES' },
-};
+let locales = {};
+let localesPromise;
 
-export const SUPPORTED_LOCALES = new Set(Object.keys(LOCALES));
+export const SUPPORTED_LOCALES = new Set();
+
+function getLocaleKey(lang) {
+  const normalized = (lang || 'en').toLowerCase().replace('_', '-');
+  if (locales[normalized]) return normalized;
+
+  const configuredLocale = Object.entries(locales).find(([, locale]) => locale.language.toLowerCase() === normalized);
+  return configuredLocale?.[0] || normalized.split('-')[0];
+}
+
+async function loadLocales() {
+  if (!localesPromise) {
+    localesPromise = (async () => {
+      const rawLocales = await getExlmConfig('bcLocales');
+      if (!rawLocales) {
+        // eslint-disable-next-line no-console
+        console.warn('[BC] ExL config is missing the bcLocales value');
+        return {};
+      }
+
+      let configuredLocales;
+      try {
+        configuredLocales = rawLocales.split(',').map((entry) => {
+          const pair = entry.split(':').map((part) => part.trim());
+          if (pair.length !== 2 || !pair[0] || !pair[1]) {
+            throw new Error(`Invalid locale entry '${entry}'`);
+          }
+          return [pair[0].toLowerCase(), { language: pair[1] }];
+        });
+      } catch (err) {
+        // eslint-disable-next-line no-console
+        console.warn('[BC] ExL config bcLocales must be comma-separated locale:language pairs', err?.message || err);
+        return {};
+      }
+
+      locales = Object.fromEntries(configuredLocales.filter(([, value]) => typeof value.language === 'string'));
+      Object.entries(locales).forEach(([key, locale]) => {
+        SUPPORTED_LOCALES.add(key);
+        SUPPORTED_LOCALES.add(locale.language.toLowerCase());
+      });
+      return locales;
+    })();
+  }
+
+  return localesPromise;
+}
 
 const brandConciergeSheetRequests = new Map();
 
@@ -495,7 +540,7 @@ function buildBrandConciergeConfig(english, locale, pageLangKey) {
     arrays: mergeLocaleArrays(english.arrays, locale.arrays),
     metadata: {
       ...brandConciergeConfig.metadata,
-      language: LOCALES[pageLangKey]?.language || brandConciergeConfig.metadata.language,
+      language: locales[pageLangKey]?.language || brandConciergeConfig.metadata.language,
     },
   };
 }
@@ -507,7 +552,8 @@ function buildBrandConciergeConfig(english, locale, pageLangKey) {
  * @returns {Promise<object|null>}
  */
 export async function loadBrandConciergeConfig(lang) {
-  const key = (lang || 'en').toLowerCase().split('-')[0];
+  await loadLocales();
+  const key = getLocaleKey(lang);
 
   let english;
 
@@ -569,8 +615,8 @@ export async function loadBrandConciergeConfig(lang) {
  * @returns {string}
  */
 export function getBrandConciergeDatastreamId(lang, fallback) {
-  const key = (lang || 'en').toLowerCase().split('-')[0];
-  return LOCALES[key]?.datastreamId ?? fallback;
+  const key = getLocaleKey(lang);
+  return locales[key]?.datastreamId ?? fallback;
 }
 
 export default brandConciergeConfig;
