@@ -86,7 +86,7 @@ export function filterCourseCardsByStatus(cards, selectedStatuses) {
   return cards.filter((card) => !selectedStatuses.size || selectedStatuses.has(card.dataset.courseStatus));
 }
 
-function createDescriptionTooltip(label, description, id) {
+function createDescriptionTooltip(label, description, id, signal) {
   const tooltip = createTag('span', { class: 'fs-filter-description-tooltip' });
   const info = createTag('button', {
     type: 'button',
@@ -100,14 +100,18 @@ function createDescriptionTooltip(label, description, id) {
   let isHovered = false;
   let isFocused = false;
   const handleEscape = (e) => {
-    if (e.key === 'Escape') {
-      tooltip.classList.add('is-dismissed');
-      e.stopPropagation();
+    if (e.key !== 'Escape') return;
+    if (!tooltip.isConnected) {
+      document.removeEventListener('keydown', handleEscape);
+      return;
     }
+    if ((!isHovered && !isFocused) || tooltip.classList.contains('is-dismissed')) return;
+    tooltip.classList.add('is-dismissed');
+    e.stopPropagation();
   };
   const updateEscapeListener = () => {
     if (isHovered || isFocused) {
-      document.addEventListener('keydown', handleEscape);
+      document.addEventListener('keydown', handleEscape, { signal });
     } else {
       document.removeEventListener('keydown', handleEscape);
     }
@@ -146,6 +150,7 @@ export default function createFacetedSearchUI({
   const instanceId = `fs-${crypto.randomUUID()}`;
   const itemsByGroup = new Map(groups.map((g) => [g.id, []]));
   const groupEls = new Map();
+  const renderControllers = new Map();
 
   /* ---------- filters column ---------- */
   const filtersEl = htmlToElement(`
@@ -250,6 +255,7 @@ export default function createFacetedSearchUI({
     if (!container) return;
     const selected = new Set(store.get().filters[groupId]);
     const group = groups.find(({ id }) => id === groupId);
+    const renderController = new AbortController();
     const list = createTag('div', { class: c('filter-options-list') });
     itemsByGroup.get(groupId).forEach((item, i) => {
       const id = `${instanceId}-${groupId}-${i}-${String(item.value).replace(/[^a-zA-Z0-9_-]/g, '-')}`;
@@ -269,7 +275,7 @@ export default function createFacetedSearchUI({
         cb.setAttribute('aria-describedby', descriptionId);
         content = createTag('span', { class: `${c('filter-option-label')} ${c('filter-option-description')}` });
         lbl.classList.remove(c('filter-option-label'));
-        content.append(lbl, createDescriptionTooltip(label, item.description, descriptionId));
+        content.append(lbl, createDescriptionTooltip(label, item.description, descriptionId, renderController.signal));
       }
       if (typeof item.count === 'number') {
         const count = createTag(content === lbl ? 'span' : 'label', {
@@ -283,6 +289,8 @@ export default function createFacetedSearchUI({
       row.append(cb, content);
       list.append(row);
     });
+    renderControllers.get(groupId)?.abort();
+    renderControllers.set(groupId, renderController);
     container.replaceChildren(list);
     if (group.descriptionTooltip) decorateIcons(container);
     groupEl.hidden = !itemsByGroup.get(groupId).length;
@@ -378,6 +386,8 @@ export default function createFacetedSearchUI({
     destroy() {
       unsubscribe();
       refreshListeners.clear();
+      renderControllers.forEach((controller) => controller.abort());
+      renderControllers.clear();
       searchBar?.destroy();
     },
   };
