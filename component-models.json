@@ -8785,7 +8785,7 @@
         "name": "list",
         "value": "<ul><li>All:All</li><li>Certification:Certification</li><li>Community:Community</li><li>Courses:Course</li><li>Documentation:Documentation</li><li>Events:Event</li><li>Perspectives:Perspective</li><li>Playlists:Playlist</li><li>Troubleshooting:Troubleshooting</li><li>Tutorials:Tutorial</li></ul>",
         "label": "Seach Dropdown list",
-        "description": "a list of items shown in the search dropdown"
+        "description": "Items shown in the header search dropdown (Label:Value). Keep Values in sync with HEADER_CONTENT_TYPE_FILTERS in scripts/search/search-utils.js (EXLM-6418). Localizing All's Value (e.g. Todos) must not add a Coveo type."
       }
     ]
   },
