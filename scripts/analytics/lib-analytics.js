@@ -394,7 +394,7 @@ export function pushComponentClick(data) {
       linkTitle: data.linkTitle || '',
       linkType: data.linkType || '',
       solution: data.solution || '',
-      position: data.position || '',
+      position: String(data.position ?? ''),
     },
   });
 }
@@ -573,7 +573,16 @@ export function handleComponentClick(e) {
 function pushVideoEventToDataLayer(video, event = 'videoPlay') {
   const { title, description, url, milestone } = video;
 
-  const videoDuration = video.duration || '';
+  const rawDuration = video.duration;
+  const parsedDuration =
+    typeof rawDuration === 'string' && rawDuration.trim() !== '' ? Number(rawDuration) : rawDuration;
+  const normalizedDuration =
+    typeof rawDuration === 'string' && Number.isNaN(parsedDuration) ? rawDuration : parsedDuration;
+  // Numeric strings are coerced; zero/non-finite numbers emit ''; nonnumeric strings pass through unchanged.
+  let videoDuration = rawDuration || '';
+  if (typeof normalizedDuration === 'number') {
+    videoDuration = Number.isFinite(normalizedDuration) && normalizedDuration !== 0 ? normalizedDuration : '';
+  }
   const videoSolution = video.solution || solution || '';
   const videoFullSolution = video.fullSolution || fullSolution || '';
   const videoId = video.id || '';
@@ -1171,7 +1180,7 @@ export function pushCourseStartEvent(courseData) {
  * @param {string} [cardData.viewLink] - The destination URL or domain the card points to.
  * @param {string} [cardData.title] - The display title of the card.
  * @param {string} cardHeader - The header or category associated with the card (used as `linkType`).
- * @param {number} cardPosition - The index or position of the card within the list/grid.
+ * @param {number|string} [cardPosition] - The card position, emitted as a string or empty string when absent.
  * @param {string} [source] - The origin context of the event (e.g., `'docs'`, `'browse-card'`). Conditionally added to `link.source` when provided.
  */
 export function pushBrowseCardClickEvent(eventName, cardData, cardHeader, cardPosition, source) {
@@ -1181,6 +1190,7 @@ export function pushBrowseCardClickEvent(eventName, cardData, cardHeader, cardPo
     remove: 'browseCardRemoveBookmark',
   };
   const finalEventName = eventNameMap[eventName] || eventName;
+  const position = String(cardPosition ?? '');
   window.adobeDataLayer = window.adobeDataLayer || [];
   const product = cardData?.product;
   const cardFullSolution = Array.isArray(product) ? product.join(',') : product || '';
@@ -1207,7 +1217,7 @@ export function pushBrowseCardClickEvent(eventName, cardData, cardHeader, cardPo
       linkTitle: cardData?.title || '',
       linkLocation: 'body',
       linkType: hasViewSwitcher && viewType ? `${viewType} | ${cardHeader}` : cardHeader,
-      position: cardPosition,
+      position,
     },
   };
 
@@ -1247,7 +1257,7 @@ export function pushBrowseCardClickEvent(eventName, cardData, cardHeader, cardPo
       contentType: cardData?.contentType?.toLowerCase().trim() || '',
       solution: cardSolution || '',
       fullSolution: cardFullSolution || '',
-      position: cardPosition,
+      position,
     };
 
     if (sectionID) {

@@ -5,7 +5,7 @@ Faceted search is a shared utility, not a standalone EDS block. Content-listing 
 
 ## Add faceted search to a new block
 
-Events, Perspectives, and Playlists use the shared `createFacetedSearch` utility. To create a similar block,
+Events, Perspectives, Playlists, and Courses use the shared `createFacetedSearch` utility. To create a similar block,
 call `createFacetedSearch` during block initialization and pass the block element and its configuration.
 
 Blocks can call `createFacetedSearch` from `scripts/faceted-search/faceted-search.js` with a content type and optional
@@ -39,9 +39,10 @@ when their localized description is available. Descriptions appear on hover or k
 the tooltip. Existing `filterRole*Description` and `filterExpLevel*Description` placeholders supply the text.
 
 The `perspective` preset (EXLM-6250) uses Coveo Headless with AQ scoped to Perspective, Product/Role/Author Type
-filters, newest-first sort, and pagination — no list/grid switcher. Unsupported content types throw an explicit
-error. On desktop, Role and Author Type options also show their descriptions via info icons. The lower-level
-configuration API remains available for custom sources and renderers.
+filters, newest-first sort, and pagination — no list/grid switcher. Course presets land with EXLM-5958. Unsupported
+content types throw an explicit error. On desktop, Role and Author Type options also show their descriptions via info icons. The lower-level
+configuration API remains available for custom sources and
+renderers.
 
 Within faceted search, `components/cards.js` owns both card preparation/rendering and the result grid's loading, empty and
 error states. It loads the browse-card painter and view switcher only when needed. `components/sort-control.js` contains
