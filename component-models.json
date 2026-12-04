@@ -10319,6 +10319,157 @@
     ]
   },
   {
+    "id": "horizontal-cards",
+    "fields": [
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "eyebrow",
+        "value": "",
+        "label": "Eyebrow",
+        "description": "Sets the small pre-title above the title."
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "title",
+        "value": "",
+        "label": "Title",
+        "description": "Sets the main title of the horizontal cards."
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "titleType",
+        "value": "h2",
+        "label": "Title Type",
+        "options": [
+          {
+            "name": "H2",
+            "value": "h2"
+          },
+          {
+            "name": "H3",
+            "value": "h3"
+          },
+          {
+            "name": "H4",
+            "value": "h4"
+          },
+          {
+            "name": "H5",
+            "value": "h5"
+          },
+          {
+            "name": "H6",
+            "value": "h6"
+          }
+        ]
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "description",
+        "value": "",
+        "label": "Description",
+        "description": "Sets the description for the horizontal cards."
+      },
+      {
+        "component": "multiselect",
+        "name": "classes",
+        "value": "",
+        "label": "Style",
+        "description": "Sets the style variant of the horizontal cards.",
+        "valueType": "string",
+        "options": [
+          {
+            "name": "Card Variant",
+            "children": [
+              {
+                "name": "Video (play badge)",
+                "value": "video"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "horizontal-card",
+    "fields": [
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "cardTitle",
+        "value": "",
+        "label": "Title",
+        "description": "Sets the title for the card. Please limit the content to 2 lines."
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "cardTitleType",
+        "value": "h3",
+        "label": "Card Title Type",
+        "options": [
+          {
+            "name": "H2",
+            "value": "h2"
+          },
+          {
+            "name": "H3",
+            "value": "h3"
+          },
+          {
+            "name": "H4",
+            "value": "h4"
+          },
+          {
+            "name": "H5",
+            "value": "h5"
+          },
+          {
+            "name": "H6",
+            "value": "h6"
+          }
+        ]
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "cardDescription",
+        "value": "",
+        "label": "Description",
+        "description": "Sets the description for the card. Please limit the content to 3 lines."
+      },
+      {
+        "component": "reference",
+        "valueType": "string",
+        "name": "fileReference",
+        "label": "Image",
+        "description": "Sets the image for the card.",
+        "multi": false
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "fileReferenceAlt",
+        "value": "",
+        "label": "Image Alt Text",
+        "description": "A descriptive text of the image."
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "cardByline",
+        "value": "",
+        "label": "Byline",
+        "description": "Optional byline shown below the description, e.g. \"By Jane Doe\"."
+      }
+    ]
+  },
+  {
     "id": "sticky-nav",
     "fields": []
   },

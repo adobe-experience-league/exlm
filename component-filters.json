@@ -137,6 +137,7 @@
       "slides",
       "quiz-scorecard",
       "grid-cards",
+      "horizontal-cards",
       "playlist-embed",
       "premium-learning-profile-badges"
     ]
@@ -584,6 +585,10 @@
   {
     "id": "grid-cards",
     "components": ["grid-card"]
+  },
+  {
+    "id": "horizontal-cards",
+    "components": ["horizontal-card"]
   },
   {
     "id": "icon-block",
