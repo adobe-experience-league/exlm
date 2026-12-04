@@ -1,6 +1,5 @@
 import { getExlmConfig } from '../utils/exlm-config-utils.js';
 
-
 /**
  * Reads a resolved CSS custom property from ExL's root styles.
  * @param {string} name
