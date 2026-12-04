@@ -239,7 +239,7 @@ main .fs-hub {
 
 .fs-layout .fs-filter-description-tooltip {
   display: inline-flex;
-  position: relative;
+  position: absolute;
   line-height: 0;
 }
 
@@ -278,6 +278,10 @@ main .fs-hub {
 }
 
 @media (min-width: 1024px) {
+  .fs-layout .fs-filter-description-tooltip {
+    position: relative;
+  }
+
   .fs-layout .fs-filter-description-info {
     display: inline-flex;
   }
