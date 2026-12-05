@@ -19,6 +19,10 @@ main .browse-courses .browse-courses-results-grid > .browse-courses-card-item[hi
   display: none;
 }
 
+main .browse-courses .browse-courses-status .fs-filter-options-list {
+  align-content: start;
+}
+
 @media (min-width: 600px) {
   .section.browse-courses-container {
     padding-bottom: 30px;
