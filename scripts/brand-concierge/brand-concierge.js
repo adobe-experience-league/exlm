@@ -1,6 +1,6 @@
 // eslint-disable-next-line import/no-cycle
 import { getConfig, getPathDetails } from '../scripts.js';
-import { loadScript, decorateIcon } from '../lib-franklin.js';
+import { loadScript, decorateIcon, getMetadata } from '../lib-franklin.js';
 import { openDrawer } from '../dialog/dialog.js';
 import {
   loadBrandConciergeConfig,
@@ -861,6 +861,21 @@ function handleBrandConciergeClientEvent(event) {
   scheduleScrollAfterSuggestion(mount);
 }
 
+// Spike only: BACOM's context shape is not yet verified with the direct BC service.
+function addPageContext({ xdm }) {
+  Object.assign(xdm, {
+    surfaceContext: {
+      ...xdm.surfaceContext,
+      surfaceData: {
+        ...xdm.surfaceContext?.surfaceData,
+        url: window.location.href,
+        pageTitle: getMetadata('og:title') || document.title,
+        pageDescription: getMetadata('og:description') || getMetadata('description'),
+      },
+    },
+  });
+}
+
 function getBootstrapOptions() {
   // UI strings are rendered by ExL, not by the third-party BC SDK.
   const { stickySession = false, ui: _ui, ...stylingConfigurations } = activeConfig;
@@ -871,6 +886,9 @@ function getBootstrapOptions() {
     selector: MOUNT_SELECTOR,
     stickySession,
     onEvent: handleBrandConciergeClientEvent,
+    ...(isDev && new URLSearchParams(window.location.search).get('bc-page-context') === 'on'
+      ? { onBeforeEventSend: addPageContext }
+      : {}),
   };
 }
 
