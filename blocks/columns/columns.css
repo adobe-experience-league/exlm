@@ -109,7 +109,7 @@
 
   .columns.block.b-alt-row > div > div,
   .columns.block.b-alt-row > div > div > div[data-aue-type^='richtext'] {
-    display: flex;
+    display: block;
     flex: 1;
     margin-bottom: 0;
     border: none;
