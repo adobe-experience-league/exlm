@@ -129,6 +129,13 @@ npm run test:visual:generate:block -- accordion  # regenerate one block spec
 npm run test:visual:report
 ```
 
+For a focused behavior check that doesn't use screenshot baselines, run the
+at-a-glance link compatibility spec:
+
+```sh
+npm run test:visual:block -- tools/visual-tests/at-a-glance.spec.js
+```
+
 `tools/visual-tests/playwright.config.ts` points `testDir` at its own directory, skips booting `aem up` itself when `DOCKER=true` (the container reaches the host's `aem up` instead), and writes reports/results/snapshots under `tools/visual-tests/`.
 
 The compose file mounts `blocks/`, `test-results/`, and `playwright-report/` back onto the host so generated baselines/reports survive after the `--rm` container exits, and adds `host.docker.internal` so the container can reach the `aem up` dev server running on the host. `tools/visual-tests/docker-entrypoint.sh` proxies container ports 3000/3001 to `host.docker.internal`, since the Sidekick Library hardcodes `localhost` URLs that would otherwise resolve inside the container instead of the host.
