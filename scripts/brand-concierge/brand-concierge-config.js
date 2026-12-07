@@ -1,5 +1,3 @@
-import { getExlmConfig } from '../utils/exlm-config-utils.js';
-
 /**
  * Reads a resolved CSS custom property from ExL's root styles.
  * @param {string} name
@@ -250,13 +248,17 @@ function normalizeContentKey(key) {
 }
 
 const SHEET_BASE_PATH = window.hlx.codeBasePath;
+const baseUrl = `${window.hlx.codeBasePath}/config.json`;
 
 let locales = {};
 let localesPromise;
+let edsConfigLoaded = false;
 
 export const SUPPORTED_LOCALES = new Set();
 
 function getLocaleKey(lang) {
+  if (!edsConfigLoaded) return 'en';
+
   const normalized = (lang || 'en').toLowerCase().replace('_', '-');
   if (locales[normalized]) return normalized;
 
@@ -264,32 +266,53 @@ function getLocaleKey(lang) {
   return configuredLocale?.[0] || normalized.split('-')[0];
 }
 
+function applyEnglishLocaleFallback() {
+  locales = {
+    en: { language: 'en' },
+  };
+  edsConfigLoaded = false;
+  SUPPORTED_LOCALES.clear();
+  SUPPORTED_LOCALES.add('en');
+  return locales;
+}
+
+async function fetchEdsConfig() {
+  const response = await fetch(baseUrl, {
+    signal: AbortSignal.timeout(5000),
+  });
+  if (!response.ok) {
+    throw new Error(`EDS config request failed: ${response.status}`);
+  }
+
+  const config = await response.json();
+  const configuredLocales = config?.public?.brandConcierge?.locales;
+  if (!configuredLocales || typeof configuredLocales !== 'object' || Array.isArray(configuredLocales)) {
+    throw new Error('EDS config is missing public.brandConcierge.locales');
+  }
+  if (!configuredLocales.en || typeof configuredLocales.en.language !== 'string') {
+    throw new Error('EDS config must define the English locale');
+  }
+  return configuredLocales;
+}
+
 async function loadLocales() {
   if (!localesPromise) {
     localesPromise = (async () => {
-      const rawLocales = await getExlmConfig('bcLocales');
-      if (!rawLocales) {
-        // eslint-disable-next-line no-console
-        console.warn('[BC] ExL config is missing the bcLocales value');
-        return {};
-      }
-
-      let configuredLocales;
       try {
-        configuredLocales = rawLocales.split(',').map((entry) => {
-          const pair = entry.split(':').map((part) => part.trim());
-          if (pair.length !== 2 || !pair[0] || !pair[1]) {
-            throw new Error(`Invalid locale entry '${entry}'`);
+        locales = await fetchEdsConfig();
+        Object.entries(locales).forEach(([key, locale]) => {
+          if (!key || !locale || typeof locale.language !== 'string' || !locale.language.trim()) {
+            throw new Error(`Invalid EDS locale configuration for '${key}'`);
           }
-          return [pair[0].toLowerCase(), { language: pair[1] }];
         });
+        edsConfigLoaded = true;
       } catch (err) {
         // eslint-disable-next-line no-console
-        console.warn('[BC] ExL config bcLocales must be comma-separated locale:language pairs', err?.message || err);
-        return {};
+        console.warn('[BC] EDS config failed to load; using English locale configuration', err?.message || err);
+        return applyEnglishLocaleFallback();
       }
 
-      locales = Object.fromEntries(configuredLocales.filter(([, value]) => typeof value.language === 'string'));
+      SUPPORTED_LOCALES.clear();
       Object.entries(locales).forEach(([key, locale]) => {
         SUPPORTED_LOCALES.add(key);
         SUPPORTED_LOCALES.add(locale.language.toLowerCase());
