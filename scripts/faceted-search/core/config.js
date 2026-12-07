@@ -382,7 +382,7 @@ async function createCourseConfig({ placeholders, filters, sort, viewSwitcher, p
     getFacetItems: (group, values, state) => getCourseFacetItems(group, values, state, placeholders),
     cards: { type: 'course', viewSwitcher },
     ...cardHandlers,
-    ...(signedIn && { createView: createCourseStatusView(placeholders) }),
+    ...(signedIn && filters && { createView: createCourseStatusView(placeholders) }),
     afterRender(context) {
       cardHandlers.afterRender();
       remapFilters(context);
