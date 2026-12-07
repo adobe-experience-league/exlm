@@ -86,6 +86,58 @@ export function filterCourseCardsByStatus(cards, selectedStatuses) {
   return cards.filter((card) => !selectedStatuses.size || selectedStatuses.has(card.dataset.courseStatus));
 }
 
+export function createFilterGroup(group, regionId, expandedByDefault = false) {
+  const groupEl = htmlToElement(`
+    <div class="fs-filter-group">
+      <button class="fs-filter-group-header" type="button">
+        <span class="fs-filter-group-title"></span>
+        <span class="fs-filter-group-count"></span>
+        <span class="icon icon-chevron"></span>
+      </button>
+      <div class="fs-filter-options"></div>
+    </div>`);
+  groupEl.classList.toggle('is-expanded', expandedByDefault);
+  groupEl.dataset.filterType = group.id;
+  const header = groupEl.querySelector('.fs-filter-group-header');
+  header.setAttribute('aria-expanded', String(expandedByDefault));
+  header.setAttribute('aria-controls', regionId);
+  header.addEventListener('click', () => {
+    const open = groupEl.classList.toggle('is-expanded');
+    header.setAttribute('aria-expanded', String(open));
+  });
+  groupEl.querySelector('.fs-filter-group-title').textContent = group.name;
+  groupEl.querySelector('.fs-filter-options').id = regionId;
+  groupEl.hidden = true;
+  decorateIcons(groupEl);
+  return groupEl;
+}
+
+export function createFilterOptions(items, selected, idPrefix) {
+  const list = createTag('div', { class: 'fs-filter-options-list' });
+  items.forEach((item, i) => {
+    const id = `${idPrefix}-${i}-${String(item.value).replace(/[^a-zA-Z0-9_-]/g, '-')}`;
+    const label = item.title || item.value;
+    const row = createTag('div', { class: `fs-filter-option${selected.has(item.value) ? ' checked' : ''}` });
+    const cb = document.createElement('input');
+    cb.type = 'checkbox';
+    cb.id = id;
+    cb.value = item.value;
+    cb.checked = selected.has(item.value);
+    cb.setAttribute('data-label', label);
+    const lbl = createTag('label', { class: 'fs-filter-option-label', for: id });
+    lbl.append(document.createTextNode(label));
+    if (typeof item.count === 'number') {
+      const count = createTag('span', { class: 'fs-filter-option-count' });
+      count.textContent = ` (${item.count})`;
+      lbl.append(count);
+    }
+    if (item.description) lbl.title = item.description;
+    row.append(cb, lbl);
+    list.append(row);
+  });
+  return list;
+}
+
 export default function createFacetedSearchUI({
   store,
   groups,
@@ -115,27 +167,10 @@ export default function createFacetedSearchUI({
 
   groups.forEach((group, i) => {
     const regionId = `${instanceId}-${group.id}-options-${i}`;
-    const groupEl = htmlToElement(`
-      <div class="fs-filter-group">
-        <button class="fs-filter-group-header" type="button">
-          <span class="fs-filter-group-title"></span>
-          <span class="fs-filter-group-count"></span>
-          <span class="icon icon-chevron"></span>
-        </button>
-        <div class="fs-filter-options"></div>
-      </div>`);
-    groupEl.classList.toggle('is-expanded', expandedByDefault);
-    groupEl.dataset.filterType = group.id;
-    const header = groupEl.querySelector('.fs-filter-group-header');
-    header.setAttribute('aria-expanded', String(expandedByDefault));
-    header.setAttribute('aria-controls', regionId);
-    groupEl.querySelector('.fs-filter-group-title').textContent = group.name;
-    groupEl.querySelector('.fs-filter-options').id = regionId;
-    groupEl.hidden = true; // shown once it has items
+    const groupEl = createFilterGroup(group, regionId, expandedByDefault);
     groupEls.set(group.id, groupEl);
     groupsRoot.append(groupEl);
   });
-  decorateIcons(groupsRoot);
 
   /* ---------- keyword ---------- */
   let keywordEl = null;
@@ -201,28 +236,7 @@ export default function createFacetedSearchUI({
     const container = groupEl?.querySelector(`.${c('filter-options')}`);
     if (!container) return;
     const selected = new Set(store.get().filters[groupId]);
-    const list = createTag('div', { class: c('filter-options-list') });
-    itemsByGroup.get(groupId).forEach((item, i) => {
-      const id = `${instanceId}-${groupId}-${i}-${String(item.value).replace(/[^a-zA-Z0-9_-]/g, '-')}`;
-      const label = item.title || item.value;
-      const row = createTag('div', { class: `${c('filter-option')}${selected.has(item.value) ? ' checked' : ''}` });
-      const cb = document.createElement('input');
-      cb.type = 'checkbox';
-      cb.id = id;
-      cb.value = item.value;
-      cb.checked = selected.has(item.value);
-      cb.setAttribute('data-label', label);
-      const lbl = createTag('label', { class: c('filter-option-label'), for: id });
-      lbl.append(document.createTextNode(label));
-      if (typeof item.count === 'number') {
-        const count = createTag('span', { class: c('filter-option-count') });
-        count.textContent = ` (${item.count})`;
-        lbl.append(count);
-      }
-      if (item.description) lbl.title = item.description;
-      row.append(cb, lbl);
-      list.append(row);
-    });
+    const list = createFilterOptions(itemsByGroup.get(groupId), selected, `${instanceId}-${groupId}`);
     container.replaceChildren(list);
     groupEl.hidden = !itemsByGroup.get(groupId).length;
   }
@@ -267,13 +281,6 @@ export default function createFacetedSearchUI({
   }
 
   /* ---------- events ---------- */
-  filtersEl.addEventListener('click', (e) => {
-    const header = e.target.closest(`.${c('filter-group-header')}`);
-    if (!header) return;
-    const open = header.closest(`.${c('filter-group')}`).classList.toggle('is-expanded');
-    header.setAttribute('aria-expanded', String(open));
-  });
-
   filtersEl.addEventListener('change', (e) => {
     const cb = e.target.closest('input[type="checkbox"]');
     const groupId = cb?.closest(`.${c('filter-group')}`)?.dataset.filterType;
