@@ -1528,13 +1528,20 @@
         "valueType": "string",
         "name": "classes",
         "label": "Style Type",
-        "description": "Choose one option per group. Select a background color to highlight the first row or column. For accessibility, white text applies only on Adobe red. Row colors take precedence unless Column is selected.",
+        "description": "Choose one option per group. Table Text Alignment removes H2–H6 top margins only; padding and Align to middle are unchanged. Deselect Align to top to restore Default. Select a background color to highlight the first row or column. For accessibility, white text applies only on Adobe red. Row colors take precedence unless Column is selected.",
         "options": [
           {
             "name": "Style Options",
             "children": [
               { "name": "Border w/ alternating rows", "value": "b-alt-row" },
               { "name": "Align to middle", "value": "align-middle" }
+            ]
+          },
+          {
+            "name": "Title Spacing",
+            "children": [
+              { "name": "Default", "value": "table-text-alignment-default" },
+              { "name": "Align titles to top", "value": "table-text-alignment-top" }
             ]
           },
           {
