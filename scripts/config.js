@@ -1,6 +1,6 @@
 let edsConfigRequest;
 
-export default function getEdsConfig() {
+export default function fetchSiteConfig() {
   if (window.hlx.edsConfig) return Promise.resolve(window.hlx.edsConfig);
 
   if (!edsConfigRequest) {

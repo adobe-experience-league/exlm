@@ -1,4 +1,4 @@
-import getEdsConfig from '../utils/eds-config-utils.js';
+import fetchSiteConfig from '../config.js';
 
 /**
  * Reads a resolved CSS custom property from ExL's root styles.
@@ -278,7 +278,7 @@ function applyEnglishLocaleFallback() {
 }
 
 async function fetchEdsConfig() {
-  const config = await getEdsConfig();
+  const config = await fetchSiteConfig();
   const configuredLocales = config?.public?.brandConcierge?.locales;
   if (!configuredLocales || typeof configuredLocales !== 'object' || Array.isArray(configuredLocales)) {
     throw new Error('EDS config is missing public.brandConcierge.locales');
