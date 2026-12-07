@@ -113,4 +113,532 @@ test.describe('columns Visual Tests', () => {
       screenshotName: 'columns-2-Large.png',
     });
   });
+
+  test('columns (padding-comparison-balanced) visual test at Mobile viewport', async ({ page }) => {
+    await runBlockVisualTest(page, {
+      blockSlug: BLOCK_SLUG,
+      url: '/tools/sidekick/library.html?plugin=blocks&path=/tools/sidekick/blocks/columns&index=3&vtest=true',
+      viewport: { width: 320, height: 568 },
+      screenshotName: 'columns-3-Mobile.png',
+    });
+  });
+
+  test('columns (padding-comparison-balanced) visual test at Tablet viewport', async ({ page }) => {
+    await runBlockVisualTest(page, {
+      blockSlug: BLOCK_SLUG,
+      url: '/tools/sidekick/library.html?plugin=blocks&path=/tools/sidekick/blocks/columns&index=3&vtest=true',
+      viewport: { width: 768, height: 1024 },
+      screenshotName: 'columns-3-Tablet.png',
+    });
+  });
+
+  test('columns (padding-comparison-balanced) visual test at Desktop viewport', async ({ page }) => {
+    await runBlockVisualTest(page, {
+      blockSlug: BLOCK_SLUG,
+      url: '/tools/sidekick/library.html?plugin=blocks&path=/tools/sidekick/blocks/columns&index=3&vtest=true',
+      viewport: { width: 1024, height: 768 },
+      screenshotName: 'columns-3-Desktop.png',
+    });
+  });
+
+  test('columns (padding-comparison-balanced) visual test at Large viewport', async ({ page }) => {
+    await runBlockVisualTest(page, {
+      blockSlug: BLOCK_SLUG,
+      url: '/tools/sidekick/library.html?plugin=blocks&path=/tools/sidekick/blocks/columns&index=3&vtest=true',
+      viewport: { width: 1440, height: 900 },
+      screenshotName: 'columns-3-Large.png',
+    });
+  });
+
+  test('columns (padding-comparison-most-compact) visual test at Mobile viewport', async ({ page }) => {
+    await runBlockVisualTest(page, {
+      blockSlug: BLOCK_SLUG,
+      url: '/tools/sidekick/library.html?plugin=blocks&path=/tools/sidekick/blocks/columns&index=4&vtest=true',
+      viewport: { width: 320, height: 568 },
+      screenshotName: 'columns-4-Mobile.png',
+    });
+  });
+
+  test('columns (padding-comparison-most-compact) visual test at Tablet viewport', async ({ page }) => {
+    await runBlockVisualTest(page, {
+      blockSlug: BLOCK_SLUG,
+      url: '/tools/sidekick/library.html?plugin=blocks&path=/tools/sidekick/blocks/columns&index=4&vtest=true',
+      viewport: { width: 768, height: 1024 },
+      screenshotName: 'columns-4-Tablet.png',
+    });
+  });
+
+  test('columns (padding-comparison-most-compact) visual test at Desktop viewport', async ({ page }) => {
+    await runBlockVisualTest(page, {
+      blockSlug: BLOCK_SLUG,
+      url: '/tools/sidekick/library.html?plugin=blocks&path=/tools/sidekick/blocks/columns&index=4&vtest=true',
+      viewport: { width: 1024, height: 768 },
+      screenshotName: 'columns-4-Desktop.png',
+    });
+  });
+
+  test('columns (padding-comparison-most-compact) visual test at Large viewport', async ({ page }) => {
+    await runBlockVisualTest(page, {
+      blockSlug: BLOCK_SLUG,
+      url: '/tools/sidekick/library.html?plugin=blocks&path=/tools/sidekick/blocks/columns&index=4&vtest=true',
+      viewport: { width: 1440, height: 900 },
+      screenshotName: 'columns-4-Large.png',
+    });
+  });
+
+  test('columns (column-width-fit-content) visual test at Mobile viewport', async ({ page }) => {
+    await runBlockVisualTest(page, {
+      blockSlug: BLOCK_SLUG,
+      url: '/tools/sidekick/library.html?plugin=blocks&path=/tools/sidekick/blocks/columns&index=5&vtest=true',
+      viewport: { width: 320, height: 568 },
+      screenshotName: 'columns-5-Mobile.png',
+    });
+  });
+
+  test('columns (column-width-fit-content) visual test at Tablet viewport', async ({ page }) => {
+    await runBlockVisualTest(page, {
+      blockSlug: BLOCK_SLUG,
+      url: '/tools/sidekick/library.html?plugin=blocks&path=/tools/sidekick/blocks/columns&index=5&vtest=true',
+      viewport: { width: 768, height: 1024 },
+      screenshotName: 'columns-5-Tablet.png',
+    });
+  });
+
+  test('columns (column-width-fit-content) visual test at Desktop viewport', async ({ page }) => {
+    await runBlockVisualTest(page, {
+      blockSlug: BLOCK_SLUG,
+      url: '/tools/sidekick/library.html?plugin=blocks&path=/tools/sidekick/blocks/columns&index=5&vtest=true',
+      viewport: { width: 1024, height: 768 },
+      screenshotName: 'columns-5-Desktop.png',
+    });
+  });
+
+  test('columns (column-width-fit-content) visual test at Large viewport', async ({ page }) => {
+    await runBlockVisualTest(page, {
+      blockSlug: BLOCK_SLUG,
+      url: '/tools/sidekick/library.html?plugin=blocks&path=/tools/sidekick/blocks/columns&index=5&vtest=true',
+      viewport: { width: 1440, height: 900 },
+      screenshotName: 'columns-5-Large.png',
+    });
+  });
+
+  test('columns (row-bg-ffeceb) visual test at Mobile viewport', async ({ page }) => {
+    await runBlockVisualTest(page, {
+      blockSlug: BLOCK_SLUG,
+      url: '/tools/sidekick/library.html?plugin=blocks&path=/tools/sidekick/blocks/columns&index=6&vtest=true',
+      viewport: { width: 320, height: 568 },
+      screenshotName: 'columns-6-Mobile.png',
+    });
+  });
+
+  test('columns (row-bg-ffeceb) visual test at Tablet viewport', async ({ page }) => {
+    await runBlockVisualTest(page, {
+      blockSlug: BLOCK_SLUG,
+      url: '/tools/sidekick/library.html?plugin=blocks&path=/tools/sidekick/blocks/columns&index=6&vtest=true',
+      viewport: { width: 768, height: 1024 },
+      screenshotName: 'columns-6-Tablet.png',
+    });
+  });
+
+  test('columns (row-bg-ffeceb) visual test at Desktop viewport', async ({ page }) => {
+    await runBlockVisualTest(page, {
+      blockSlug: BLOCK_SLUG,
+      url: '/tools/sidekick/library.html?plugin=blocks&path=/tools/sidekick/blocks/columns&index=6&vtest=true',
+      viewport: { width: 1024, height: 768 },
+      screenshotName: 'columns-6-Desktop.png',
+    });
+  });
+
+  test('columns (row-bg-ffeceb) visual test at Large viewport', async ({ page }) => {
+    await runBlockVisualTest(page, {
+      blockSlug: BLOCK_SLUG,
+      url: '/tools/sidekick/library.html?plugin=blocks&path=/tools/sidekick/blocks/columns&index=6&vtest=true',
+      viewport: { width: 1440, height: 900 },
+      screenshotName: 'columns-6-Large.png',
+    });
+  });
+
+  test('columns (row-bg-ffcbc7) visual test at Mobile viewport', async ({ page }) => {
+    await runBlockVisualTest(page, {
+      blockSlug: BLOCK_SLUG,
+      url: '/tools/sidekick/library.html?plugin=blocks&path=/tools/sidekick/blocks/columns&index=7&vtest=true',
+      viewport: { width: 320, height: 568 },
+      screenshotName: 'columns-7-Mobile.png',
+    });
+  });
+
+  test('columns (row-bg-ffcbc7) visual test at Tablet viewport', async ({ page }) => {
+    await runBlockVisualTest(page, {
+      blockSlug: BLOCK_SLUG,
+      url: '/tools/sidekick/library.html?plugin=blocks&path=/tools/sidekick/blocks/columns&index=7&vtest=true',
+      viewport: { width: 768, height: 1024 },
+      screenshotName: 'columns-7-Tablet.png',
+    });
+  });
+
+  test('columns (row-bg-ffcbc7) visual test at Desktop viewport', async ({ page }) => {
+    await runBlockVisualTest(page, {
+      blockSlug: BLOCK_SLUG,
+      url: '/tools/sidekick/library.html?plugin=blocks&path=/tools/sidekick/blocks/columns&index=7&vtest=true',
+      viewport: { width: 1024, height: 768 },
+      screenshotName: 'columns-7-Desktop.png',
+    });
+  });
+
+  test('columns (row-bg-ffcbc7) visual test at Large viewport', async ({ page }) => {
+    await runBlockVisualTest(page, {
+      blockSlug: BLOCK_SLUG,
+      url: '/tools/sidekick/library.html?plugin=blocks&path=/tools/sidekick/blocks/columns&index=7&vtest=true',
+      viewport: { width: 1440, height: 900 },
+      screenshotName: 'columns-7-Large.png',
+    });
+  });
+
+  test('columns (row-bg-eb1100) visual test at Mobile viewport', async ({ page }) => {
+    await runBlockVisualTest(page, {
+      blockSlug: BLOCK_SLUG,
+      url: '/tools/sidekick/library.html?plugin=blocks&path=/tools/sidekick/blocks/columns&index=8&vtest=true',
+      viewport: { width: 320, height: 568 },
+      screenshotName: 'columns-8-Mobile.png',
+    });
+  });
+
+  test('columns (row-bg-eb1100) visual test at Tablet viewport', async ({ page }) => {
+    await runBlockVisualTest(page, {
+      blockSlug: BLOCK_SLUG,
+      url: '/tools/sidekick/library.html?plugin=blocks&path=/tools/sidekick/blocks/columns&index=8&vtest=true',
+      viewport: { width: 768, height: 1024 },
+      screenshotName: 'columns-8-Tablet.png',
+    });
+  });
+
+  test('columns (row-bg-eb1100) visual test at Desktop viewport', async ({ page }) => {
+    await runBlockVisualTest(page, {
+      blockSlug: BLOCK_SLUG,
+      url: '/tools/sidekick/library.html?plugin=blocks&path=/tools/sidekick/blocks/columns&index=8&vtest=true',
+      viewport: { width: 1024, height: 768 },
+      screenshotName: 'columns-8-Desktop.png',
+    });
+  });
+
+  test('columns (row-bg-eb1100) visual test at Large viewport', async ({ page }) => {
+    await runBlockVisualTest(page, {
+      blockSlug: BLOCK_SLUG,
+      url: '/tools/sidekick/library.html?plugin=blocks&path=/tools/sidekick/blocks/columns&index=8&vtest=true',
+      viewport: { width: 1440, height: 900 },
+      screenshotName: 'columns-8-Large.png',
+    });
+  });
+
+  test('columns (row-bg-eb1100, row-text-white) visual test at Mobile viewport', async ({ page }) => {
+    await runBlockVisualTest(page, {
+      blockSlug: BLOCK_SLUG,
+      url: '/tools/sidekick/library.html?plugin=blocks&path=/tools/sidekick/blocks/columns&index=9&vtest=true',
+      viewport: { width: 320, height: 568 },
+      screenshotName: 'columns-9-Mobile.png',
+    });
+  });
+
+  test('columns (row-bg-eb1100, row-text-white) visual test at Tablet viewport', async ({ page }) => {
+    await runBlockVisualTest(page, {
+      blockSlug: BLOCK_SLUG,
+      url: '/tools/sidekick/library.html?plugin=blocks&path=/tools/sidekick/blocks/columns&index=9&vtest=true',
+      viewport: { width: 768, height: 1024 },
+      screenshotName: 'columns-9-Tablet.png',
+    });
+  });
+
+  test('columns (row-bg-eb1100, row-text-white) visual test at Desktop viewport', async ({ page }) => {
+    await runBlockVisualTest(page, {
+      blockSlug: BLOCK_SLUG,
+      url: '/tools/sidekick/library.html?plugin=blocks&path=/tools/sidekick/blocks/columns&index=9&vtest=true',
+      viewport: { width: 1024, height: 768 },
+      screenshotName: 'columns-9-Desktop.png',
+    });
+  });
+
+  test('columns (row-bg-eb1100, row-text-white) visual test at Large viewport', async ({ page }) => {
+    await runBlockVisualTest(page, {
+      blockSlug: BLOCK_SLUG,
+      url: '/tools/sidekick/library.html?plugin=blocks&path=/tools/sidekick/blocks/columns&index=9&vtest=true',
+      viewport: { width: 1440, height: 900 },
+      screenshotName: 'columns-9-Large.png',
+    });
+  });
+
+  test('columns (column-bg-ffeceb) visual test at Mobile viewport', async ({ page }) => {
+    await runBlockVisualTest(page, {
+      blockSlug: BLOCK_SLUG,
+      url: '/tools/sidekick/library.html?plugin=blocks&path=/tools/sidekick/blocks/columns&index=10&vtest=true',
+      viewport: { width: 320, height: 568 },
+      screenshotName: 'columns-10-Mobile.png',
+    });
+  });
+
+  test('columns (column-bg-ffeceb) visual test at Tablet viewport', async ({ page }) => {
+    await runBlockVisualTest(page, {
+      blockSlug: BLOCK_SLUG,
+      url: '/tools/sidekick/library.html?plugin=blocks&path=/tools/sidekick/blocks/columns&index=10&vtest=true',
+      viewport: { width: 768, height: 1024 },
+      screenshotName: 'columns-10-Tablet.png',
+    });
+  });
+
+  test('columns (column-bg-ffeceb) visual test at Desktop viewport', async ({ page }) => {
+    await runBlockVisualTest(page, {
+      blockSlug: BLOCK_SLUG,
+      url: '/tools/sidekick/library.html?plugin=blocks&path=/tools/sidekick/blocks/columns&index=10&vtest=true',
+      viewport: { width: 1024, height: 768 },
+      screenshotName: 'columns-10-Desktop.png',
+    });
+  });
+
+  test('columns (column-bg-ffeceb) visual test at Large viewport', async ({ page }) => {
+    await runBlockVisualTest(page, {
+      blockSlug: BLOCK_SLUG,
+      url: '/tools/sidekick/library.html?plugin=blocks&path=/tools/sidekick/blocks/columns&index=10&vtest=true',
+      viewport: { width: 1440, height: 900 },
+      screenshotName: 'columns-10-Large.png',
+    });
+  });
+
+  test('columns (column-bg-ffcbc7) visual test at Mobile viewport', async ({ page }) => {
+    await runBlockVisualTest(page, {
+      blockSlug: BLOCK_SLUG,
+      url: '/tools/sidekick/library.html?plugin=blocks&path=/tools/sidekick/blocks/columns&index=11&vtest=true',
+      viewport: { width: 320, height: 568 },
+      screenshotName: 'columns-11-Mobile.png',
+    });
+  });
+
+  test('columns (column-bg-ffcbc7) visual test at Tablet viewport', async ({ page }) => {
+    await runBlockVisualTest(page, {
+      blockSlug: BLOCK_SLUG,
+      url: '/tools/sidekick/library.html?plugin=blocks&path=/tools/sidekick/blocks/columns&index=11&vtest=true',
+      viewport: { width: 768, height: 1024 },
+      screenshotName: 'columns-11-Tablet.png',
+    });
+  });
+
+  test('columns (column-bg-ffcbc7) visual test at Desktop viewport', async ({ page }) => {
+    await runBlockVisualTest(page, {
+      blockSlug: BLOCK_SLUG,
+      url: '/tools/sidekick/library.html?plugin=blocks&path=/tools/sidekick/blocks/columns&index=11&vtest=true',
+      viewport: { width: 1024, height: 768 },
+      screenshotName: 'columns-11-Desktop.png',
+    });
+  });
+
+  test('columns (column-bg-ffcbc7) visual test at Large viewport', async ({ page }) => {
+    await runBlockVisualTest(page, {
+      blockSlug: BLOCK_SLUG,
+      url: '/tools/sidekick/library.html?plugin=blocks&path=/tools/sidekick/blocks/columns&index=11&vtest=true',
+      viewport: { width: 1440, height: 900 },
+      screenshotName: 'columns-11-Large.png',
+    });
+  });
+
+  test('columns (column-bg-eb1100) visual test at Mobile viewport', async ({ page }) => {
+    await runBlockVisualTest(page, {
+      blockSlug: BLOCK_SLUG,
+      url: '/tools/sidekick/library.html?plugin=blocks&path=/tools/sidekick/blocks/columns&index=12&vtest=true',
+      viewport: { width: 320, height: 568 },
+      screenshotName: 'columns-12-Mobile.png',
+    });
+  });
+
+  test('columns (column-bg-eb1100) visual test at Tablet viewport', async ({ page }) => {
+    await runBlockVisualTest(page, {
+      blockSlug: BLOCK_SLUG,
+      url: '/tools/sidekick/library.html?plugin=blocks&path=/tools/sidekick/blocks/columns&index=12&vtest=true',
+      viewport: { width: 768, height: 1024 },
+      screenshotName: 'columns-12-Tablet.png',
+    });
+  });
+
+  test('columns (column-bg-eb1100) visual test at Desktop viewport', async ({ page }) => {
+    await runBlockVisualTest(page, {
+      blockSlug: BLOCK_SLUG,
+      url: '/tools/sidekick/library.html?plugin=blocks&path=/tools/sidekick/blocks/columns&index=12&vtest=true',
+      viewport: { width: 1024, height: 768 },
+      screenshotName: 'columns-12-Desktop.png',
+    });
+  });
+
+  test('columns (column-bg-eb1100) visual test at Large viewport', async ({ page }) => {
+    await runBlockVisualTest(page, {
+      blockSlug: BLOCK_SLUG,
+      url: '/tools/sidekick/library.html?plugin=blocks&path=/tools/sidekick/blocks/columns&index=12&vtest=true',
+      viewport: { width: 1440, height: 900 },
+      screenshotName: 'columns-12-Large.png',
+    });
+  });
+
+  test('columns (column-bg-eb1100, column-text-white) visual test at Mobile viewport', async ({ page }) => {
+    await runBlockVisualTest(page, {
+      blockSlug: BLOCK_SLUG,
+      url: '/tools/sidekick/library.html?plugin=blocks&path=/tools/sidekick/blocks/columns&index=13&vtest=true',
+      viewport: { width: 320, height: 568 },
+      screenshotName: 'columns-13-Mobile.png',
+    });
+  });
+
+  test('columns (column-bg-eb1100, column-text-white) visual test at Tablet viewport', async ({ page }) => {
+    await runBlockVisualTest(page, {
+      blockSlug: BLOCK_SLUG,
+      url: '/tools/sidekick/library.html?plugin=blocks&path=/tools/sidekick/blocks/columns&index=13&vtest=true',
+      viewport: { width: 768, height: 1024 },
+      screenshotName: 'columns-13-Tablet.png',
+    });
+  });
+
+  test('columns (column-bg-eb1100, column-text-white) visual test at Desktop viewport', async ({ page }) => {
+    await runBlockVisualTest(page, {
+      blockSlug: BLOCK_SLUG,
+      url: '/tools/sidekick/library.html?plugin=blocks&path=/tools/sidekick/blocks/columns&index=13&vtest=true',
+      viewport: { width: 1024, height: 768 },
+      screenshotName: 'columns-13-Desktop.png',
+    });
+  });
+
+  test('columns (column-bg-eb1100, column-text-white) visual test at Large viewport', async ({ page }) => {
+    await runBlockVisualTest(page, {
+      blockSlug: BLOCK_SLUG,
+      url: '/tools/sidekick/library.html?plugin=blocks&path=/tools/sidekick/blocks/columns&index=13&vtest=true',
+      viewport: { width: 1440, height: 900 },
+      screenshotName: 'columns-13-Large.png',
+    });
+  });
+
+  test('columns (padding-comparison-balanced, b-alt-row, column-bg-ffeceb, row-bg-ffcbc7) visual test at Mobile viewport', async ({
+    page,
+  }) => {
+    await runBlockVisualTest(page, {
+      blockSlug: BLOCK_SLUG,
+      url: '/tools/sidekick/library.html?plugin=blocks&path=/tools/sidekick/blocks/columns&index=14&vtest=true',
+      viewport: { width: 320, height: 568 },
+      screenshotName: 'columns-14-Mobile.png',
+    });
+  });
+
+  test('columns (padding-comparison-balanced, b-alt-row, column-bg-ffeceb, row-bg-ffcbc7) visual test at Tablet viewport', async ({
+    page,
+  }) => {
+    await runBlockVisualTest(page, {
+      blockSlug: BLOCK_SLUG,
+      url: '/tools/sidekick/library.html?plugin=blocks&path=/tools/sidekick/blocks/columns&index=14&vtest=true',
+      viewport: { width: 768, height: 1024 },
+      screenshotName: 'columns-14-Tablet.png',
+    });
+  });
+
+  test('columns (padding-comparison-balanced, b-alt-row, column-bg-ffeceb, row-bg-ffcbc7) visual test at Desktop viewport', async ({
+    page,
+  }) => {
+    await runBlockVisualTest(page, {
+      blockSlug: BLOCK_SLUG,
+      url: '/tools/sidekick/library.html?plugin=blocks&path=/tools/sidekick/blocks/columns&index=14&vtest=true',
+      viewport: { width: 1024, height: 768 },
+      screenshotName: 'columns-14-Desktop.png',
+    });
+  });
+
+  test('columns (padding-comparison-balanced, b-alt-row, column-bg-ffeceb, row-bg-ffcbc7) visual test at Large viewport', async ({
+    page,
+  }) => {
+    await runBlockVisualTest(page, {
+      blockSlug: BLOCK_SLUG,
+      url: '/tools/sidekick/library.html?plugin=blocks&path=/tools/sidekick/blocks/columns&index=14&vtest=true',
+      viewport: { width: 1440, height: 900 },
+      screenshotName: 'columns-14-Large.png',
+    });
+  });
+
+  test('columns (column-bg-ffeceb, row-bg-ffcbc7, highlight-precedence-column) visual test at Mobile viewport', async ({
+    page,
+  }) => {
+    await runBlockVisualTest(page, {
+      blockSlug: BLOCK_SLUG,
+      url: '/tools/sidekick/library.html?plugin=blocks&path=/tools/sidekick/blocks/columns&index=15&vtest=true',
+      viewport: { width: 320, height: 568 },
+      screenshotName: 'columns-15-Mobile.png',
+    });
+  });
+
+  test('columns (column-bg-ffeceb, row-bg-ffcbc7, highlight-precedence-column) visual test at Tablet viewport', async ({
+    page,
+  }) => {
+    await runBlockVisualTest(page, {
+      blockSlug: BLOCK_SLUG,
+      url: '/tools/sidekick/library.html?plugin=blocks&path=/tools/sidekick/blocks/columns&index=15&vtest=true',
+      viewport: { width: 768, height: 1024 },
+      screenshotName: 'columns-15-Tablet.png',
+    });
+  });
+
+  test('columns (column-bg-ffeceb, row-bg-ffcbc7, highlight-precedence-column) visual test at Desktop viewport', async ({
+    page,
+  }) => {
+    await runBlockVisualTest(page, {
+      blockSlug: BLOCK_SLUG,
+      url: '/tools/sidekick/library.html?plugin=blocks&path=/tools/sidekick/blocks/columns&index=15&vtest=true',
+      viewport: { width: 1024, height: 768 },
+      screenshotName: 'columns-15-Desktop.png',
+    });
+  });
+
+  test('columns (column-bg-ffeceb, row-bg-ffcbc7, highlight-precedence-column) visual test at Large viewport', async ({
+    page,
+  }) => {
+    await runBlockVisualTest(page, {
+      blockSlug: BLOCK_SLUG,
+      url: '/tools/sidekick/library.html?plugin=blocks&path=/tools/sidekick/blocks/columns&index=15&vtest=true',
+      viewport: { width: 1440, height: 900 },
+      screenshotName: 'columns-15-Large.png',
+    });
+  });
+
+  test('columns (column-bg-ffeceb, row-bg-ffcbc7, highlight-precedence-column, column-width-fit-content, padding-comparison-most-compact, table-text-alignment-top) visual test at Mobile viewport', async ({
+    page,
+  }) => {
+    await runBlockVisualTest(page, {
+      blockSlug: BLOCK_SLUG,
+      url: '/tools/sidekick/library.html?plugin=blocks&path=/tools/sidekick/blocks/columns&index=16&vtest=true',
+      viewport: { width: 320, height: 568 },
+      screenshotName: 'columns-16-Mobile.png',
+    });
+  });
+
+  test('columns (column-bg-ffeceb, row-bg-ffcbc7, highlight-precedence-column, column-width-fit-content, padding-comparison-most-compact, table-text-alignment-top) visual test at Tablet viewport', async ({
+    page,
+  }) => {
+    await runBlockVisualTest(page, {
+      blockSlug: BLOCK_SLUG,
+      url: '/tools/sidekick/library.html?plugin=blocks&path=/tools/sidekick/blocks/columns&index=16&vtest=true',
+      viewport: { width: 768, height: 1024 },
+      screenshotName: 'columns-16-Tablet.png',
+    });
+  });
+
+  test('columns (column-bg-ffeceb, row-bg-ffcbc7, highlight-precedence-column, column-width-fit-content, padding-comparison-most-compact, table-text-alignment-top) visual test at Desktop viewport', async ({
+    page,
+  }) => {
+    await runBlockVisualTest(page, {
+      blockSlug: BLOCK_SLUG,
+      url: '/tools/sidekick/library.html?plugin=blocks&path=/tools/sidekick/blocks/columns&index=16&vtest=true',
+      viewport: { width: 1024, height: 768 },
+      screenshotName: 'columns-16-Desktop.png',
+    });
+  });
+
+  test('columns (column-bg-ffeceb, row-bg-ffcbc7, highlight-precedence-column, column-width-fit-content, padding-comparison-most-compact, table-text-alignment-top) visual test at Large viewport', async ({
+    page,
+  }) => {
+    await runBlockVisualTest(page, {
+      blockSlug: BLOCK_SLUG,
+      url: '/tools/sidekick/library.html?plugin=blocks&path=/tools/sidekick/blocks/columns&index=16&vtest=true',
+      viewport: { width: 1440, height: 900 },
+      screenshotName: 'columns-16-Large.png',
+    });
+  });
 });
