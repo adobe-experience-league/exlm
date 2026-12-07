@@ -731,11 +731,82 @@ export function decorateMain(main, isFragment = false) {
   decorateLinksWithinSection(main);
 }
 
+function normalizeDateOnly(value) {
+  if (!value || typeof value !== 'string') return null;
+
+  const trimmed = value.trim();
+  const isoMatch = trimmed.match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if (isoMatch) {
+    const [, year, month, day] = isoMatch;
+    const date = new Date(Date.UTC(Number(year), Number(month) - 1, Number(day)));
+    if (
+      date.getUTCFullYear() === Number(year) &&
+      date.getUTCMonth() === Number(month) - 1 &&
+      date.getUTCDate() === Number(day)
+    ) {
+      return `${year}-${month}-${day}`;
+    }
+  }
+
+  const usMatch = trimmed.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})(?:\s|$)/);
+  if (usMatch) {
+    const [, month, day, year] = usMatch;
+    const date = new Date(Date.UTC(Number(year), Number(month) - 1, Number(day)));
+    if (
+      date.getUTCFullYear() === Number(year) &&
+      date.getUTCMonth() === Number(month) - 1 &&
+      date.getUTCDate() === Number(day)
+    ) {
+      return `${year}-${month.padStart(2, '0')}-${day.padStart(2, '0')}`;
+    }
+  }
+
+  return null;
+}
+
+/**
+ * Replaces build/git-derived article dates in JSON-LD with trusted content metadata.
+ * Dates without an explicit source are omitted instead of exposing inaccurate build history.
+ */
+export function updateSchemaArticleDates(doc = document) {
+  const getMetaDate = (name) => normalizeDateOnly(doc.querySelector(`meta[name="${name}"]`)?.content);
+
+  const created = getMetaDate('article-created-date');
+  const published = getMetaDate('article-published-date') || getMetaDate('published-time');
+  const modified = getMetaDate('content-modified-time');
+
+  doc.querySelectorAll('script[type="application/ld+json"]').forEach((script) => {
+    try {
+      const schema = JSON.parse(script.textContent);
+      const schemas = Array.isArray(schema) ? schema : [schema];
+
+      schemas.forEach((item) => {
+        if (!item || typeof item !== 'object') return;
+
+        if (created || published) item.dateCreated = created || published;
+        else delete item.dateCreated;
+
+        if (published) item.datePublished = published;
+        else delete item.datePublished;
+
+        if (modified) item.dateModified = modified;
+        else delete item.dateModified;
+      });
+
+      script.textContent = JSON.stringify(schema);
+    } catch (error) {
+      // Leave malformed third-party JSON-LD untouched.
+    }
+  });
+}
+
 /**
  * Loads everything needed to get to LCP.
  * @param {Element} doc The container element
  */
 async function loadEager(doc) {
+  updateSchemaArticleDates(doc);
+
   // Apply embed chrome before appear/LCP wait so product iframes never flash ExL header.
   // Cheap substring gate; authoritative match is isPlaylistPath() in playlist-embed-utils.
   let embedMode = false;

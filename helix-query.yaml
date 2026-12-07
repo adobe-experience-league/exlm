@@ -31,6 +31,15 @@ indices:
       lastContentModified:
         select: none
         value: parseTimestamp(headers["last-modified"], "ddd, DD MMM YYYY hh:mm:ss GMT")
+      dateCreated:
+        select: head > meta[name="article-created-date"], head > meta[name="published-time"]
+        value: attribute(el, "content")
+      datePublished:
+        select: head > meta[name="article-published-date"], head > meta[name="published-time"]
+        value: attribute(el, "content")
+      dateModified:
+        select: head > meta[name="content-modified-time"]
+        value: attribute(el, "content")
   site-fr:
     <<: *base-site
     include:
@@ -135,6 +144,15 @@ indices:
       lastContentModified:
         select: none
         value: parseTimestamp(headers["last-modified"], "ddd, DD MMM YYYY hh:mm:ss GMT")
+      dateCreated:
+        select: head > meta[name="article-created-date"], head > meta[name="published-time"]
+        value: attribute(el, "content")
+      datePublished:
+        select: head > meta[name="article-published-date"], head > meta[name="published-time"]
+        value: attribute(el, "content")
+      dateModified:
+        select: head > meta[name="content-modified-time"]
+        value: attribute(el, "content")
 
   browse-fr:
     <<: *base-browse
@@ -533,9 +551,9 @@ indices:
         select: head > meta[name="robots"]
         value: attribute(el, "content")
       lastModified:
-        select: head > meta[name="last-update"]
+        select: head > meta[name="content-modified-time"]
         value: |
-          parseTimestamp(attribute(el, "content"), 'ddd MMM DD YYYY hh:mm:ss GMT')
+          parseTimestamp(attribute(el, "content"), 'YYYY-MM-DD HH:mm:ss')
       lastContentModified:
         select: none
         value: parseTimestamp(headers["last-modified"], "ddd, DD MMM YYYY hh:mm:ss GMT")
@@ -561,9 +579,9 @@ indices:
         select: head > meta[name="robots"]
         value: attribute(el, "content")
       lastModified:
-        select: head > meta[name="last-update"]
+        select: head > meta[name="content-modified-time"]
         value: |
-          parseTimestamp(attribute(el, "content"), 'ddd MMM DD YYYY hh:mm:ss GMT')
+          parseTimestamp(attribute(el, "content"), 'YYYY-MM-DD HH:mm:ss')
       lastContentModified:
         select: none
         value: parseTimestamp(headers["last-modified"], "ddd, DD MMM YYYY hh:mm:ss GMT")
