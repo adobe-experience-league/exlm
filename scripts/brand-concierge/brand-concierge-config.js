@@ -248,7 +248,7 @@ function normalizeContentKey(key) {
 }
 
 const SHEET_BASE_PATH = window.hlx.codeBasePath;
-const baseUrl = `${window.hlx.codeBasePath}/config.json`;
+const baseUrl = `${SHEET_BASE_PATH}/config.json`;
 
 let locales = {};
 let localesPromise;
