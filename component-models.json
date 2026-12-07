@@ -1538,10 +1538,10 @@
             ]
           },
           {
-            "name": "Table Text Alignment",
+            "name": "Title Spacing",
             "children": [
               { "name": "Default", "value": "table-text-alignment-default" },
-              { "name": "Align to top", "value": "table-text-alignment-top" }
+              { "name": "Align titles to top", "value": "table-text-alignment-top" }
             ]
           },
           {
