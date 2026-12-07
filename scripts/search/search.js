@@ -1,6 +1,7 @@
 import { getMetadata } from '../lib-franklin.js';
 import { getLanguageCode, getPathDetails, getConfig, matchesAnyTheme } from '../scripts.js';
 import { pushTopNavSearchEvent } from '../analytics/lib-analytics.js';
+import { isHeaderContentTypeFilter } from './search-utils.js';
 
 const { communityHost } = getConfig();
 const isCommunityDomain = window.location.origin.includes(communityHost);
@@ -133,7 +134,8 @@ export const redirectToSearchPage = (searchUrl, searchInput, filters = '') => {
 
   const isLegacySearch = searchUrl.includes('.html');
   let targetUrlWithLanguage = isLegacySearch ? `${searchUrl}?lang=${languageCode}` : searchUrl;
-  const filterValue = filters?.toLowerCase() === 'all' ? '' : filters;
+  // Only allowlist real Coveo types — localized "All" values (Todos/Tous/…) must not filter.
+  const filterValue = isHeaderContentTypeFilter(filters) ? filters : '';
   if (searchInput) {
     const trimmedSearchInput = encodeURIComponent(searchInput.trim());
     targetUrlWithLanguage += `#q=${trimmedSearchInput}`;
