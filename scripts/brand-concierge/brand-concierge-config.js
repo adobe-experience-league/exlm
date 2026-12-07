@@ -268,7 +268,7 @@ function getLocaleKey(lang) {
 
 function applyEnglishLocaleFallback() {
   locales = {
-    en: { language: 'en' },
+    en: { language: 'en-US' },
   };
   edsConfigLoaded = false;
   SUPPORTED_LOCALES.clear();
