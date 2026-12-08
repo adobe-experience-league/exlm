@@ -212,6 +212,7 @@ export default function createFacetedSearchUI({
   const c = (name) => `fs-${name}`;
   const instanceId = `fs-${crypto.randomUUID()}`;
   const itemsByGroup = new Map(groups.map((g) => [g.id, []]));
+  const renderedItemKeys = new Map();
   const groupEls = new Map();
   const renderControllers = new Map();
 
@@ -239,10 +240,10 @@ export default function createFacetedSearchUI({
   /* ---------- keyword ---------- */
   let keywordEl = null;
   let input = null;
-  let additionalFiltersActive = false;
+  let additionalFilterTags = [];
   function updateClearFiltersButton() {
     const { tags, keyword } = store.get();
-    const hasAny = Boolean(tags.length || keyword || input?.value.trim() || additionalFiltersActive);
+    const hasAny = Boolean(tags.length || keyword || input?.value.trim() || additionalFilterTags.length);
     clearBtn.classList.toggle('is-active', hasAny);
     clearBtn.disabled = !hasAny;
   }
@@ -259,7 +260,7 @@ export default function createFacetedSearchUI({
   activeEl.setAttribute('aria-label', placeholders.activeFiltersAriaLabel || 'Active filters');
 
   function renderActive() {
-    const { tags } = store.get();
+    const tags = [...store.get().tags, ...additionalFilterTags];
     const next = tags.map((t) => `${t.groupId}:${t.value}|${t.label}`);
     const current = [...activeEl.children].map((n) => `${n.dataset.key}|${n.dataset.label}`);
     if (next.length === current.length && next.every((k, i) => k === current[i])) return;
@@ -267,7 +268,7 @@ export default function createFacetedSearchUI({
     const focusedKey = activeEl.querySelector('button:focus')?.closest('[data-key]')?.dataset.key;
     const previousKeys = [...activeEl.children].map((n) => n.dataset.key);
     activeEl.innerHTML = '';
-    tags.forEach(({ groupId, value, label }) => {
+    tags.forEach(({ groupId, value, label, onRemove }) => {
       const tag = createTag('span', {
         class: c('active-filter-tag'),
         'data-key': `${groupId}:${value}`,
@@ -281,7 +282,9 @@ export default function createFacetedSearchUI({
         'aria-label': `Remove filter: ${label}`,
       });
       remove.append(createTag('span', { class: `icon ${closeIcon}`, 'aria-hidden': 'true' }));
-      remove.addEventListener('click', () => store.toggle(groupId, value, false, label), { once: true });
+      remove.addEventListener('click', () => (onRemove ? onRemove() : store.toggle(groupId, value, false, label)), {
+        once: true,
+      });
       tag.append(text, remove);
       activeEl.append(tag);
     });
@@ -299,6 +302,7 @@ export default function createFacetedSearchUI({
     const groupEl = groupEls.get(groupId);
     const container = groupEl?.querySelector(`.${c('filter-options')}`);
     if (!container) return;
+    const focused = container.querySelector('input[type="checkbox"]:focus');
     const selected = new Set(store.get().filters[groupId]);
     const group = groups.find(({ id }) => id === groupId);
     const renderController = new AbortController();
@@ -314,6 +318,13 @@ export default function createFacetedSearchUI({
     container.replaceChildren(list);
     if (group.descriptionTooltip) decorateIcons(container);
     groupEl.hidden = !itemsByGroup.get(groupId).length;
+    if (focused) {
+      const replacement = [...list.querySelectorAll('input[type="checkbox"]')].find(
+        (checkbox) => checkbox.value === focused.value,
+      );
+      const fallback = groupEl.hidden ? input : groupEl.querySelector(`.${c('filter-group-header')}`);
+      (replacement || fallback)?.focus();
+    }
   }
 
   /* ---------- sync UI from store ---------- */
@@ -375,9 +386,11 @@ export default function createFacetedSearchUI({
     countEl,
     setResultCount,
     store,
-    setAdditionalFiltersActive(active) {
-      additionalFiltersActive = active;
+    /** Display locally managed filters alongside store-backed tags without dispatching a source query. */
+    setAdditionalFilterTags(tags) {
+      additionalFilterTags = tags;
       updateClearFiltersButton();
+      renderActive();
     },
     /** Run fn after every UI refresh (used for the mobile toggle's active-filter count). */
     onRefresh(fn) {
@@ -386,9 +399,13 @@ export default function createFacetedSearchUI({
     },
     /** Replace a group's options. Called by the adapter whenever data/facets change. */
     setGroupItems(groupId, items) {
+      const key = JSON.stringify(items);
       itemsByGroup.set(groupId, items);
       items.forEach((it) => store.setLabel(groupId, it.value, it.title || it.value));
-      renderOptions(groupId);
+      if (renderedItemKeys.get(groupId) !== key) {
+        renderedItemKeys.set(groupId, key);
+        renderOptions(groupId);
+      }
       refresh();
     },
     setLoading(isLoading) {

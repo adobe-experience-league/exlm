@@ -43,11 +43,10 @@ filters, relevance sort by default, and pagination — no list/grid switcher. On
 their descriptions via info icons. Course presets land with EXLM-5958. Unsupported content types throw an explicit error.
 The lower-level configuration API remains available for custom sources and renderers.
 
-For signed-in users, the `course` preset places a Status accordion with multi-select checkboxes below Product and Level
-in the Filters panel, including the collapsible mobile panel. It uses the same group and checkbox rendering as the other
-filters. Status filters the loaded, profile-enriched course cards locally;
-it is not a Coveo facet and does not add active-filter tags or URL state. Clear filters resets the Status selection.
-When `filters` is `false`, Status remains in the results toolbar.
+The `course` preset shows Status only to signed-in users when filters are enabled. Status filters loaded courses locally
+and updates Product/Level counts. Multiple statuses use OR; selections support removable active-filter tags and Clear filters.
+Personalized counts cover loaded results matching the current search and Product/Level selections, not the full Coveo dataset
+(up to 1000 courses without pagination, or the current page with pagination). Status selections are not persisted in the URL.
 
 Within faceted search, `components/cards.js` owns both card preparation/rendering and the result grid's loading, empty and
 error states. It loads the browse-card painter and view switcher only when needed. `components/sort-control.js` contains

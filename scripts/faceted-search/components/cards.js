@@ -233,19 +233,66 @@ export async function createCardView({ block, body, controls, resultsPrefix, typ
 export function createCourseStatusView(placeholders) {
   const selectedStatuses = new Set();
   return async (viewOptions) => {
-    const { controls, store, results, ui, labels } = viewOptions;
+    const { store, results, ui, labels, getFacetItems } = viewOptions;
     const { COURSE_STATUS } = await import('../../browse-card/browse-cards-constants.js');
     const cardView = await createCardView(viewOptions);
     const label = placeholders.filterCourseStatusLabel || 'Status';
     const instanceId = `course-status-${crypto.randomUUID()}`;
     const container = createFilterGroup({ id: 'course_status', name: label }, `${instanceId}-options`);
     container.classList.add('browse-courses-status');
-    if (ui.filtersEl.isConnected) ui.filtersEl.querySelector('.fs-filter-groups').append(container);
-    else controls.prepend(container);
+    ui.filtersEl.querySelector('.fs-filter-groups').append(container);
+    const statusOptions = [
+      { value: COURSE_STATUS.NOT_STARTED, title: placeholders.courseStatusNotStarted || 'Not Started' },
+      { value: COURSE_STATUS.IN_PROGRESS, title: placeholders.courseStatusInProgress || 'In Progress' },
+      { value: COURSE_STATUS.COMPLETED, title: placeholders.courseStatusCompleted || 'Completed' },
+    ];
 
     let optionsKey = '';
     let coveoTotal = null;
+    let currentSnapshot;
+    let courseItems = [];
     const items = () => [...results.grid.querySelectorAll('.browse-courses-card-item')];
+
+    function syncFacets() {
+      if (!currentSnapshot) return;
+      const state = store.get();
+      ['el_product', 'el_level'].forEach((groupId) => {
+        let values = currentSnapshot.facets[groupId] || [];
+        if (selectedStatuses.size) {
+          const counts = new Map();
+          courseItems.forEach((course, index) => {
+            if (!selectedStatuses.has(course.meta?.courseInfo?.courseStatus)) return;
+            const raw = currentSnapshot.items[index].raw?.[groupId];
+            // Count each indexed value once per course; do not split combined Level values.
+            const unique = new Set((Array.isArray(raw) ? raw : [raw]).filter(Boolean).map((value) => value.trim()));
+            unique.forEach((value) => counts.set(value, (counts.get(value) || 0) + 1));
+          });
+          values = values.map((value) => ({ ...value, count: counts.get(value.value.trim()) || 0 }));
+          state.filters[groupId].forEach((value) => {
+            if (!values.some((item) => item.value === value)) values.push({ value, count: 0 });
+          });
+        }
+        ui.setGroupItems(groupId, getFacetItems({ id: groupId }, values, state));
+      });
+    }
+
+    function syncOptions() {
+      const counts = new Map();
+      items().forEach((card) => {
+        const status = card.dataset.courseStatus;
+        if (status) counts.set(status, (counts.get(status) || 0) + 1);
+      });
+      const options = statusOptions
+        .map((option) => ({ ...option, count: counts.get(option.value) || 0 }))
+        .filter(({ value, count }) => count > 0 || selectedStatuses.has(value));
+      const key = options.map(({ value, count }) => `${value}:${count}`).join();
+      if (key === optionsKey) return;
+      optionsKey = key;
+      container
+        .querySelector('.fs-filter-options')
+        .replaceChildren(createFilterOptions(options, selectedStatuses, instanceId));
+      container.hidden = !options.length;
+    }
 
     function applyStatus() {
       container.querySelectorAll('input[type="checkbox"]').forEach((checkbox) => {
@@ -264,39 +311,28 @@ export function createCourseStatusView(placeholders) {
         if (visible.size) results.hideEmpty();
         else results.showEmpty(store.get().keyword);
       }
-      ui.setAdditionalFiltersActive(selectedStatuses.size > 0);
+      ui.setAdditionalFilterTags(
+        [...selectedStatuses].map((value) => ({
+          groupId: 'course_status',
+          value,
+          label: statusOptions.find((option) => option.value === value).title,
+          onRemove() {
+            selectedStatuses.delete(value);
+            syncOptions();
+            applyStatus();
+          },
+        })),
+      );
       if (coveoTotal != null) {
         ui.setResultCount(selectedStatuses.size ? visible.size : coveoTotal, labels.resultsSuffix);
       }
+      syncFacets();
     }
 
     function resetStatus() {
       selectedStatuses.clear();
+      syncOptions();
       applyStatus();
-    }
-
-    function syncOptions() {
-      const present = new Set(
-        items()
-          .map((card) => card.dataset.courseStatus)
-          .filter(Boolean),
-      );
-      const all = [
-        { value: COURSE_STATUS.NOT_STARTED, title: placeholders.courseStatusNotStarted || 'Not Started' },
-        { value: COURSE_STATUS.IN_PROGRESS, title: placeholders.courseStatusInProgress || 'In Progress' },
-        { value: COURSE_STATUS.COMPLETED, title: placeholders.courseStatusCompleted || 'Completed' },
-      ];
-      const options = all.filter(({ value }) => present.has(value));
-      [...selectedStatuses].forEach((value) => {
-        if (!present.has(value)) selectedStatuses.delete(value);
-      });
-      const key = options.map(({ value }) => value).join();
-      if (key === optionsKey) return;
-      optionsKey = key;
-      container
-        .querySelector('.fs-filter-options')
-        .replaceChildren(createFilterOptions(options, selectedStatuses, instanceId));
-      container.hidden = !options.length;
     }
 
     container.addEventListener('change', (event) => {
@@ -306,6 +342,7 @@ export function createCourseStatusView(placeholders) {
       event.stopPropagation();
       if (checkbox.checked) selectedStatuses.add(checkbox.value);
       else selectedStatuses.delete(checkbox.value);
+      syncOptions();
       applyStatus();
     });
 
@@ -313,8 +350,10 @@ export function createCourseStatusView(placeholders) {
       if (action === 'clear') resetStatus();
     });
     return {
-      afterRender({ snapshot } = {}) {
+      afterRender({ snapshot, items: renderedItems } = {}) {
         cardView.afterRender?.({ snapshot });
+        currentSnapshot = snapshot;
+        courseItems = renderedItems;
         if (typeof snapshot?.total === 'number') coveoTotal = snapshot.total;
         syncOptions();
         applyStatus();

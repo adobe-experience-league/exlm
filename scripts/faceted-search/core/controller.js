@@ -134,7 +134,7 @@ export default async function createFacetedSearch(block, config) {
       } else {
         results.showItems(fragment);
       }
-      view?.afterRender?.({ snapshot });
+      view?.afterRender?.({ snapshot, items });
       results.grid.dataset.searchresponseid = snapshot.responseId;
       await config.afterRender?.({
         block,
@@ -320,6 +320,7 @@ export default async function createFacetedSearch(block, config) {
         ui,
         labels,
         resultsPrefix,
+        getFacetItems: config.getFacetItems,
         ...config.cards,
       };
       view = config.createView ? await config.createView(viewOptions) : await cards.createCardView(viewOptions);
