@@ -1,6 +1,12 @@
 import { getPathDetails, fetchLanguagePlaceholders } from '../../scripts/scripts.js';
 import { decorateIcons } from '../../scripts/lib-franklin.js';
-import { getFeaturedChampions, getRotatedChampions, getDesignationColor } from '../../scripts/utils/champion-utils.js';
+import {
+  getFeaturedChampions,
+  getRotatedChampions,
+  getDesignationColor,
+  getChampionsByPaths,
+  sanitizeAdvocatePaths,
+} from '../../scripts/utils/champion-utils.js';
 import {
   applyChampionSectionTheme,
   appendMoreFromSection,
@@ -11,18 +17,47 @@ import { renderChampionContentHTML } from '../champion-content/champion-content.
 import { pushComponentClick, generateComponentID } from '../../scripts/analytics/lib-analytics.js';
 
 /**
- * glassyEffect is the last authored field when present (true/false).
- * Advocate path rows (content picker) are ignored for now: site multi-field is off and
- * authored multi picks are unreliable (truncated single link or residual ul list).
- * Always use auto champion-index until a dedicated FA multi-select patch.
+ * Parse authored fields for Featured Advocates.
+ *
+ * Design: six fixed single-select aem-content slots (advocate1–advocate6) plus glassyEffect boolean.
+ * Site multi-field flag (`public.xwalk.multi-field.enabled`) stays OFF; this avoids that feature entirely.
+ *
+ * glassyEffect: last row containing "true" or "false" text only.
+ * advocatePaths: collected from each non-glassy row's anchor hrefs.
+ *   - Skip any cell that contains a `<ul>` (legacy multi-field residue).
+ *   - Dedupe and cap via sanitizeAdvocatePaths.
+ *
+ * Fail-open: if curated paths yield no champions, decorate falls back to auto champion-index.
+ *
  * @param {HTMLElement} block
- * @returns {{ glassyEffect: boolean }}
+ * @returns {{ glassyEffect: boolean, advocatePaths: string[] }}
  */
 function readAuthoredFields(block) {
   const rows = [...block.children];
-  const lastText = rows[rows.length - 1]?.textContent.trim() ?? '';
-  const glassyEffect = lastText === 'true';
-  return { glassyEffect };
+  if (!rows.length) return { glassyEffect: false, advocatePaths: [] };
+
+  // Check if the last row is the glassyEffect boolean ("true" / "false" text only)
+  const lastRowText = rows[rows.length - 1]?.textContent.trim().toLowerCase();
+  const isLastRowGlassy = lastRowText === 'true' || lastRowText === 'false';
+  const glassyEffect = isLastRowGlassy && lastRowText === 'true';
+
+  // All rows except the glassy row (if present) are advocate path rows
+  const pathRows = isLastRowGlassy ? rows.slice(0, -1) : rows;
+
+  const hrefs = [];
+  pathRows.forEach((row) => {
+    [...row.children].forEach((cell) => {
+      // Skip cells that contain a <ul> — legacy multi-field residue; do not parse CSV from ul textContent
+      if (cell.querySelector('ul')) return;
+      // Collect hrefs from anchor tags
+      cell.querySelectorAll('a[href]').forEach((anchor) => {
+        const href = anchor.getAttribute('href');
+        if (href) hrefs.push(href);
+      });
+    });
+  });
+
+  return { glassyEffect, advocatePaths: sanitizeAdvocatePaths(hrefs) };
 }
 
 function buildAssociatedContentCard(item, championName, colorClass, placeholders, glassyEffect) {
@@ -55,15 +90,22 @@ function buildAdvocatePanel(champion, total, placeholders, glassyEffect) {
 }
 
 export default async function decorate(block) {
-  // Stopgap: ignore authored advocate picks (multi on or off). Keep glassy only.
-  const { glassyEffect } = readAuthoredFields(block);
+  const { glassyEffect, advocatePaths } = readAuthoredFields(block);
   block.textContent = '';
 
   const { lang } = getPathDetails();
   const placeholders = await fetchLanguagePlaceholders(lang);
+
+  // Load champions: curated paths first, fail-open to auto champion-index
   let champions = [];
   try {
-    champions = await getFeaturedChampions(lang);
+    if (advocatePaths.length) {
+      champions = await getChampionsByPaths(advocatePaths);
+    }
+    // Fail-open: if curated returned empty or no paths were authored, use auto index
+    if (!champions.length) {
+      champions = await getFeaturedChampions(lang);
+    }
   } catch (error) {
     // eslint-disable-next-line no-console
     console.error('Error fetching featured advocates:', error);
