@@ -120,7 +120,7 @@ export function createPerspectiveSortPolicy(placeholders) {
   };
   const order = ['relevance', 'popularity', 'newest', 'oldest'];
   const options = order.map((value) => ({ value, label: labels[value] }));
-  const initial = 'newest';
+  const initial = 'relevance';
   return {
     initial,
     default: initial,

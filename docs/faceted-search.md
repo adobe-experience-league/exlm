@@ -36,7 +36,7 @@ shared sidebar/mobile filter layout and pagination controls. Existing repeated `
 parameters remain supported; `page` also supports shareable pagination and Back/Forward navigation.
 
 The `perspective` preset (EXLM-6250) uses Coveo Headless with AQ scoped to Perspective, Product/Role/Author Type
-filters, newest-first sort, and pagination — no list/grid switcher. Course presets land with EXLM-5958. Unsupported
+filters, relevance sort by default, and pagination — no list/grid switcher. Course presets land with EXLM-5958. Unsupported
 content types throw an explicit error. The lower-level configuration API remains available for custom sources and
 renderers.
 
