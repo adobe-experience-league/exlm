@@ -19,7 +19,10 @@ import getEmitter from '../../scripts/events.js';
 import BrowseCardShimmer from '../../scripts/browse-card/browse-card-shimmer.js';
 import ResponsiveList from '../../scripts/responsive-list/responsive-list.js';
 import defaultAdobeTargetClient from '../../scripts/adobe-target/adobe-target.js';
-import BrowseCardsTargetDataAdapter from '../../scripts/browse-card/browse-cards-target-data-adapter.js';
+import BrowseCardsTargetDataAdapter, {
+  filterTargetEventPromoCards,
+  isTargetEventPromo,
+} from '../../scripts/browse-card/browse-cards-target-data-adapter.js';
 import { setTargetDataAsBlockAttribute, setCoveoAnalyticsAttribute } from '../../scripts/utils/analytics-utils.js';
 
 let placeholders = {};
@@ -108,11 +111,22 @@ function getSavedCardModel(dataConfiguration, optionType) {
   }, null);
 }
 
+function getRecommendationButtonText(block, expanded = false) {
+  if (block.dataset.targetUpcomingEvents === 'true') {
+    return expanded
+      ? placeholders?.recommendedContentSeeFewerEventsButtonText || 'See fewer events'
+      : placeholders?.recommendedContentSeeMoreEventsButtonText || 'See more events';
+  }
+  return expanded
+    ? placeholders?.recommendedContentSeeLessButtonText || 'See Less Recommendations'
+    : placeholders?.recommendedContentSeeMoreButtonText || 'See more Recommendations';
+}
+
 function createSeeMoreButton(block, contentDiv, fetchDataAndRenderBlock) {
   if (!block.querySelector('.recommended-content-see-more-btn')) {
     const btnContainer = document.createElement('div');
     const btn = document.createElement('button');
-    btn.innerHTML = placeholders?.recommendedContentSeeMoreButtonText || 'See more Recommendations';
+    btn.innerHTML = getRecommendationButtonText(block);
     btnContainer.classList.add('recommended-content-see-more-btn');
     btnContainer.appendChild(btn);
     contentDiv.insertAdjacentElement('afterend', btnContainer);
@@ -137,7 +151,7 @@ function createSeeMoreButton(block, contentDiv, fetchDataAndRenderBlock) {
             div.addEventListener('animationend', handleTransitionEnd);
           }
         });
-        btn.innerHTML = placeholders?.recommendedContentSeeMoreButtonText || 'See more Recommendations';
+        btn.innerHTML = getRecommendationButtonText(block);
         block.dataset.browseCardRows = 1;
         setTimeout(() => {
           block.scrollIntoView({ behavior: 'smooth' });
@@ -165,19 +179,19 @@ function createSeeMoreButton(block, contentDiv, fetchDataAndRenderBlock) {
           hideSeeMoreRows();
         } else {
           if (newRow === maxRows) {
-            btn.innerHTML = placeholders?.recommendedContentSeeLessButtonText || 'See Less Recommendations';
+            btn.innerHTML = getRecommendationButtonText(block, true);
           }
           showNewRow();
         }
       } else if (allRowsLoaded === 'true') {
         if (newRow === seeMoreConfig.noOfRows) {
-          btn.innerHTML = placeholders?.recommendedContentSeeLessButtonText || 'See Less Recommendations';
+          btn.innerHTML = getRecommendationButtonText(block, true);
         }
         showNewRow();
       } else {
         if (newRow === seeMoreConfig.noOfRows) {
           block.dataset.allRowsLoaded = true;
-          btn.innerHTML = placeholders?.recommendedContentSeeLessButtonText || 'See Less Recommendations';
+          btn.innerHTML = getRecommendationButtonText(block, true);
         }
         seeMoreConfig.prefetchCards = false;
         const optionType = block.querySelector('.browse-cards-block-content').dataset.selected;
@@ -194,9 +208,28 @@ function createSeeMoreButton(block, contentDiv, fetchDataAndRenderBlock) {
  * @param {HTMLElement} subheading
  * @param {HTMLElement} taglineCta
  * @param {HTMLElement} taglineText
+ * @param {HTMLElement} block
+ * @param {boolean} updateViewAll
  * @returns {void}
  */
-export function updateCopyFromTarget(data, heading, subheading, taglineCta, taglineText) {
+export function updateCopyFromTarget(data, heading, subheading, taglineCta, taglineText, block, updateViewAll = true) {
+  let hasTargetCta =
+    updateViewAll &&
+    typeof data?.meta?.['viewall-cta-text'] === 'string' &&
+    typeof data?.meta?.['viewall-cta-url'] === 'string' &&
+    data.meta['viewall-cta-text'].trim() !== '' &&
+    data.meta['viewall-cta-url'].trim() !== '';
+  if (hasTargetCta) {
+    try {
+      const url = new URL(data.meta['viewall-cta-url'], window.location.origin);
+      if (!['http:', 'https:'].includes(url.protocol)) throw new TypeError('Unsupported view-all CTA protocol');
+    } catch (error) {
+      if (!(error instanceof TypeError)) throw error;
+      // eslint-disable-next-line no-console -- report invalid Target metadata
+      console.error('recommended-content: invalid Target view-all CTA URL', error);
+      hasTargetCta = false;
+    }
+  }
   if (data?.meta?.heading && heading) {
     if (heading.firstElementChild && !heading.firstElementChild.className.includes('loading-shimmer')) {
       heading.firstElementChild.innerHTML = data.meta.heading;
@@ -210,8 +243,8 @@ export function updateCopyFromTarget(data, heading, subheading, taglineCta, tagl
   else subheading?.remove();
   if (
     taglineCta &&
-    data?.meta['tagline-cta-text'] &&
-    data?.meta['tagline-cta-url'] &&
+    typeof data?.meta?.['tagline-cta-text'] === 'string' &&
+    typeof data?.meta?.['tagline-cta-url'] === 'string' &&
     data.meta['tagline-cta-text'].trim() !== '' &&
     data.meta['tagline-cta-url'].trim() !== ''
   ) {
@@ -223,15 +256,31 @@ export function updateCopyFromTarget(data, heading, subheading, taglineCta, tagl
   } else {
     taglineCta?.remove();
   }
-  if (taglineText && data?.meta['tagline-text'] && data?.meta['tagline-text'].trim() !== '') {
+  if (taglineText && typeof data?.meta?.['tagline-text'] === 'string' && data.meta['tagline-text'].trim() !== '') {
     taglineText.innerHTML = data.meta['tagline-text'];
   } else {
     taglineText?.remove();
   }
   if (!document.contains(taglineCta) && !document.contains(taglineText)) {
-    const taglineParentBlock = document.querySelector('.recommended-content-result-text');
+    const taglineParentBlock = (block || document).querySelector('.recommended-content-result-text');
     if (taglineParentBlock) {
       taglineParentBlock?.remove();
+    }
+  }
+  if (block && updateViewAll) {
+    let viewAll = block.querySelector('.recommended-content-target-link');
+    if (hasTargetCta && heading && block.contains(heading)) {
+      viewAll ||= createTag('div', { class: 'recommended-content-target-link' });
+      const link = createTag('a', {
+        href: data.meta['viewall-cta-url'],
+        title: data.meta['viewall-cta-text'],
+        target: '_blank',
+      });
+      link.textContent = data.meta['viewall-cta-text'];
+      viewAll.replaceChildren(link);
+      heading.after(viewAll);
+    } else {
+      viewAll?.remove();
     }
   }
 }
@@ -619,8 +668,7 @@ export default async function decorate(block) {
       async function parseCardResponseData(cardResponse, apiConfigObject) {
         let data = [];
         if (targetSupport) {
-          data = Array.from(cardResponse?.data) ?? [];
-          completeTargetData = data;
+          data = filterTargetEventPromoCards(Array.from(cardResponse?.data));
 
           if (cardResponse?.meta?.sort === 'shuffled') {
             data = data?.sort(() => Math.random() - 0.5);
@@ -652,6 +700,12 @@ export default async function decorate(block) {
               data = cardResponse.allAdobeProducts;
             }
           }
+          data = filterTargetEventPromoCards(data);
+          completeTargetData = data;
+          const isUpcomingTargetData = data.length > 0 && data.every(isTargetEventPromo);
+          if (apiConfigObject.renderCards !== false) {
+            block.dataset.targetUpcomingEvents = String(isUpcomingTargetData);
+          }
           const numberOfExistingCards = block.querySelectorAll('.card-wrapper');
           const index = numberOfExistingCards.length ? numberOfExistingCards.length - DEFAULT_NUM_CARDS : 0;
           if (!data[index + DEFAULT_NUM_CARDS] && !block.dataset.browseCardRows) {
@@ -663,7 +717,7 @@ export default async function decorate(block) {
           if (!data[index + DEFAULT_NUM_CARDS] && block.dataset.browseCardRows) {
             const btn = block.querySelector('.recommended-content-see-more-btn > button');
             if (btn) {
-              btn.innerHTML = placeholders?.recommendedContentSeeLessButtonText || 'See Less Recommendations';
+              btn.innerHTML = getRecommendationButtonText(block, true);
             }
             block.dataset.allRowsLoaded = true;
             block.dataset.maxRows = block.dataset.browseCardRows;
@@ -892,7 +946,15 @@ export default async function decorate(block) {
                     }
                   }
                   if (resp?.data) {
-                    updateCopyFromTarget(resp, headerContainer, descriptionContainer, linkEl, resultTextEl);
+                    updateCopyFromTarget(
+                      resp,
+                      headerContainer,
+                      descriptionContainer,
+                      linkEl,
+                      resultTextEl,
+                      block,
+                      payloadConfig.renderCards !== false,
+                    );
                     headerContainer.id = formatId(headerContainer.innerHTML);
                     block.style.display = 'block';
                     setTargetDataAsBlockAttribute(block, resp);
@@ -1033,6 +1095,8 @@ export default async function decorate(block) {
             const cardsCount = contentDiv.querySelectorAll('.browse-card').length;
             if (cardsCount !== 0) {
               createSeeMoreButton(block, contentDiv, fetchDataAndRenderBlock);
+              const button = block.querySelector('.recommended-content-see-more-btn > button');
+              button.innerHTML = getRecommendationButtonText(block, Number(block.dataset.browseCardRows) > 1);
             }
             if (cardsCount === 0) {
               Array.from(contentDiv.querySelectorAll('.browse-card-shimmer')).forEach((shimmerEl) => {
@@ -1049,8 +1113,7 @@ export default async function decorate(block) {
 
                 if (block.dataset.browseCardRows) {
                   if (btn) {
-                    btn.firstElementChild.innerHTML =
-                      placeholders?.recommendedContentSeeLessButtonText || 'See Less Recommendations';
+                    btn.firstElementChild.innerHTML = getRecommendationButtonText(block, true);
                   }
                   block.dataset.allRowsLoaded = true;
                   block.dataset.maxRows = block.dataset.browseCardRows;
@@ -1095,8 +1158,7 @@ export default async function decorate(block) {
 
                 if (block.dataset.browseCardRows) {
                   if (seeMoreBtn) {
-                    seeMoreBtn.firstElementChild.innerHTML =
-                      placeholders?.recommendedContentSeeLessButtonText || 'See Less Recommendations';
+                    seeMoreBtn.firstElementChild.innerHTML = getRecommendationButtonText(block, true);
                   }
                   block.dataset.allRowsLoaded = true;
                   block.dataset.maxRows = block.dataset.browseCardRows;
@@ -1136,7 +1198,7 @@ export default async function decorate(block) {
       function renderButtonPlaceholder() {
         const btn = block.querySelector('.recommended-content-see-more-btn > button');
         if (btn) {
-          btn.innerHTML = placeholders?.recommendedContentSeeMoreButtonText || 'See more Recommendations';
+          btn.innerHTML = getRecommendationButtonText(block);
         }
       }
 

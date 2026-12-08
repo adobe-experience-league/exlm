@@ -97,6 +97,16 @@ body.profile
   white-space: nowrap;
 }
 
+.recommended-content .recommended-content-target-link {
+  margin-top: 5px;
+}
+
+.recommended-content .recommended-content-target-link a {
+  font-size: var(--spectrum-font-size-300);
+  line-height: var(--spectrum-line-height-s);
+  margin: 2px 0 0;
+}
+
 .recommended-content.block {
   position: relative;
 }
