@@ -110,9 +110,12 @@
   .columns.block.b-alt-row > div > div,
   .columns.block.b-alt-row > div > div > div[data-aue-type^='richtext'] {
     display: block;
-    flex: 1;
     margin-bottom: 0;
     border: none;
+  }
+
+  .columns.block.b-alt-row > div > div {
+    flex: 1;
   }
 
   .columns.block.b-alt-row > div:first-child {
