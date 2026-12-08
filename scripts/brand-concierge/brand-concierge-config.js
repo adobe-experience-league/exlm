@@ -1,4 +1,4 @@
-import fetchSiteLocaleConfig from '../config.js';
+import fetchSiteConfig from '../config.js';
 
 /**
  * Reads a resolved CSS custom property from ExL's root styles.
@@ -278,7 +278,7 @@ function applyEnglishLocaleFallback() {
 }
 
 async function fetchLocaleConfig() {
-  const config = await fetchSiteLocaleConfig();
+  const config = await fetchSiteConfig();
   const configuredLocales = config?.public?.brandConcierge?.locales;
   if (!configuredLocales || typeof configuredLocales !== 'object' || Array.isArray(configuredLocales)) {
     throw new Error('config is missing public.brandConcierge.locales');

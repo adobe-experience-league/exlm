@@ -1,10 +1,10 @@
-let localeConfig;
+let configRequest;
 
-export default function fetchSiteLocaleConfig() {
-  if (window.hlx.config) return Promise.resolve(window.hlx.config);
+export default function fetchSiteConfig() {
+  if (window.config) return Promise.resolve(window.config);
 
-  if (!localeConfig) {
-    localeConfig = fetch(`${window.hlx.codeBasePath}/config.json`, {
+  if (!configRequest) {
+    configRequest = fetch(`${window.hlx.codeBasePath}/config.json`, {
       signal: AbortSignal.timeout(5000),
     })
       .then((response) => {
@@ -13,15 +13,15 @@ export default function fetchSiteLocaleConfig() {
         }
         return response.json();
       })
-      .then((config) => {
-        window.hlx.config = config;
-        return config;
+      .then((siteConfig) => {
+        window.config = siteConfig;
+        return siteConfig;
       })
       .catch((error) => {
-        localeConfig = null;
+        configRequest = null;
         throw error;
       });
   }
 
-  return localeConfig;
+  return configRequest;
 }
