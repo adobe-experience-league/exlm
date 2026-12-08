@@ -595,7 +595,7 @@ function pushVideoEventToDataLayer(video, event = 'videoPlay') {
       title,
       description,
       url,
-      duration: videoDuration,
+      duration: String(videoDuration),
       solution: videoSolution,
       fullSolution: videoFullSolution,
       ...(milestone !== undefined && { milestone }),

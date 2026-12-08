@@ -31,6 +31,7 @@ function createPlaylistConfig({ placeholders, filters, sort, viewSwitcher, pagin
       {
         id: 'role',
         name: placeholders.filterRoleLabel || 'Role',
+        descriptionTooltip: true,
         items: [
           {
             value: 'Developer',
@@ -57,6 +58,7 @@ function createPlaylistConfig({ placeholders, filters, sort, viewSwitcher, pagin
       {
         id: 'level',
         name: placeholders.filterExperienceLevelLabel || 'Experience Level',
+        descriptionTooltip: true,
         items: [
           {
             value: 'Beginner',
@@ -271,8 +273,18 @@ async function createPerspectiveConfig({ placeholders, filters, sort, viewSwitch
         name: placeholders.filterProductLabel || 'Product',
         ...(productItems.length && { items: productItems }),
       },
-      { id: roleOptions.id, name: placeholders.filterRoleLabel || 'Role', items: roleOptions.items },
-      { id: authorOptions.id, name: placeholders.filterAuthorLabel || 'Author Type', items: authorOptions.items },
+      {
+        id: roleOptions.id,
+        name: placeholders.filterRoleLabel || 'Role',
+        items: roleOptions.items,
+        descriptionTooltip: true,
+      },
+      {
+        id: authorOptions.id,
+        name: placeholders.filterAuthorLabel || 'Author Type',
+        items: authorOptions.items,
+        descriptionTooltip: true,
+      },
     ],
     filters,
     search: true,
@@ -382,7 +394,7 @@ async function createCourseConfig({ placeholders, filters, sort, viewSwitcher, p
     getFacetItems: (group, values, state) => getCourseFacetItems(group, values, state, placeholders),
     cards: { type: 'course', viewSwitcher },
     ...cardHandlers,
-    ...(signedIn && { createView: createCourseStatusView(placeholders) }),
+    ...(signedIn && filters && { createView: createCourseStatusView(placeholders) }),
     afterRender(context) {
       cardHandlers.afterRender();
       remapFilters(context);

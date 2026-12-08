@@ -3,7 +3,7 @@ import { createTag, htmlToElement } from '../../scripts.js';
 import BrowseCardShimmer from '../../browse-card/browse-card-shimmer.js';
 import isFeatureEnabled from '../../utils/feature-flag-utils.js';
 import { groupUpcomingThenOnDemand, shouldGroupEvents } from './sort-control.js';
-import { filterCourseCardsByStatus } from './filters.js';
+import { createFilterGroup, createFilterOptions, filterCourseCardsByStatus } from './filters.js';
 
 let browseCardPromise;
 // Share the first import promise: concurrent playlist cards otherwise hit uninitialized dependencies in older WebKit.
@@ -233,22 +233,75 @@ export async function createCardView({ block, body, controls, resultsPrefix, typ
 export function createCourseStatusView(placeholders) {
   const selectedStatuses = new Set();
   return async (viewOptions) => {
-    const { controls, store, results, ui, labels } = viewOptions;
-    const [{ default: Dropdown }, { COURSE_STATUS }] = await Promise.all([
-      import('../../dropdown/dropdown.js'),
-      import('../../browse-card/browse-cards-constants.js'),
-    ]);
+    const { store, results, ui, labels, getFacetItems } = viewOptions;
+    const { COURSE_STATUS } = await import('../../browse-card/browse-cards-constants.js');
     const cardView = await createCardView(viewOptions);
     const label = placeholders.filterCourseStatusLabel || 'Status';
-    const container = createTag('div', { class: 'browse-courses-status' });
-    controls.prepend(container);
+    const instanceId = `course-status-${crypto.randomUUID()}`;
+    const container = createFilterGroup({ id: 'course_status', name: label }, `${instanceId}-options`);
+    container.classList.add('browse-courses-status');
+    ui.filtersEl.querySelector('.fs-filter-groups').append(container);
+    const statusOptions = [
+      { value: COURSE_STATUS.NOT_STARTED, title: placeholders.courseStatusNotStarted || 'Not Started' },
+      { value: COURSE_STATUS.IN_PROGRESS, title: placeholders.courseStatusInProgress || 'In Progress' },
+      { value: COURSE_STATUS.COMPLETED, title: placeholders.courseStatusCompleted || 'Completed' },
+    ];
 
-    let dropdown = null;
     let optionsKey = '';
     let coveoTotal = null;
+    let currentSnapshot;
+    let courseItems = [];
     const items = () => [...results.grid.querySelectorAll('.browse-courses-card-item')];
 
+    function syncFacets() {
+      if (!currentSnapshot) return;
+      const state = store.get();
+      ['el_product', 'el_level'].forEach((groupId) => {
+        let values = currentSnapshot.facets[groupId] || [];
+        if (selectedStatuses.size) {
+          const counts = new Map();
+          courseItems.forEach((course, index) => {
+            if (!selectedStatuses.has(course.meta?.courseInfo?.courseStatus)) return;
+            const raw = currentSnapshot.items[index].raw?.[groupId];
+            // Count each indexed value once per course; do not split combined Level values.
+            const unique = new Set((Array.isArray(raw) ? raw : [raw]).filter(Boolean).map((value) => value.trim()));
+            unique.forEach((value) => counts.set(value, (counts.get(value) || 0) + 1));
+          });
+          values = values.map((value) => ({ ...value, count: counts.get(value.value.trim()) || 0 }));
+          state.filters[groupId].forEach((value) => {
+            if (!values.some((item) => item.value === value)) values.push({ value, count: 0 });
+          });
+        }
+        ui.setGroupItems(groupId, getFacetItems({ id: groupId }, values, state));
+      });
+    }
+
+    function syncOptions() {
+      const counts = new Map();
+      items().forEach((card) => {
+        const status = card.dataset.courseStatus;
+        if (status) counts.set(status, (counts.get(status) || 0) + 1);
+      });
+      const options = statusOptions
+        .map((option) => ({ ...option, count: counts.get(option.value) || 0 }))
+        .filter(({ value, count }) => count > 0 || selectedStatuses.has(value));
+      const key = options.map(({ value, count }) => `${value}:${count}`).join();
+      if (key === optionsKey) return;
+      optionsKey = key;
+      container
+        .querySelector('.fs-filter-options')
+        .replaceChildren(createFilterOptions(options, selectedStatuses, instanceId));
+      container.hidden = !options.length;
+    }
+
     function applyStatus() {
+      container.querySelectorAll('input[type="checkbox"]').forEach((checkbox) => {
+        checkbox.checked = selectedStatuses.has(checkbox.value);
+        checkbox.closest('.fs-filter-option').classList.toggle('checked', checkbox.checked);
+      });
+      container.querySelector('.fs-filter-group-count').textContent = selectedStatuses.size
+        ? `(${selectedStatuses.size})`
+        : '';
       const cardsInGrid = items();
       const visible = new Set(filterCourseCardsByStatus(cardsInGrid, selectedStatuses));
       cardsInGrid.forEach((card) => {
@@ -258,64 +311,55 @@ export function createCourseStatusView(placeholders) {
         if (visible.size) results.hideEmpty();
         else results.showEmpty(store.get().keyword);
       }
-      ui.setAdditionalFiltersActive(selectedStatuses.size > 0);
+      ui.setAdditionalFilterTags(
+        [...selectedStatuses].map((value) => ({
+          groupId: 'course_status',
+          value,
+          label: statusOptions.find((option) => option.value === value).title,
+          onRemove() {
+            selectedStatuses.delete(value);
+            syncOptions();
+            applyStatus();
+          },
+        })),
+      );
       if (coveoTotal != null) {
         ui.setResultCount(selectedStatuses.size ? visible.size : coveoTotal, labels.resultsSuffix);
       }
+      syncFacets();
     }
 
     function resetStatus() {
       selectedStatuses.clear();
-      dropdown?.reset();
+      syncOptions();
       applyStatus();
     }
 
-    function syncOptions() {
-      const present = new Set(
-        items()
-          .map((card) => card.dataset.courseStatus)
-          .filter(Boolean),
-      );
-      const all = [
-        { value: COURSE_STATUS.NOT_STARTED, title: placeholders.courseStatusNotStarted || 'Not Started' },
-        { value: COURSE_STATUS.IN_PROGRESS, title: placeholders.courseStatusInProgress || 'In Progress' },
-        { value: COURSE_STATUS.COMPLETED, title: placeholders.courseStatusCompleted || 'Completed' },
-      ];
-      const options = all.filter(({ value }) => present.has(value));
-      [...selectedStatuses].forEach((value) => {
-        if (!present.has(value)) selectedStatuses.delete(value);
-      });
-      const key = options.map(({ value }) => value).join();
-      if (key === optionsKey) return;
-      optionsKey = key;
-      dropdown?.remove();
-      dropdown = null;
-      if (!options.length) return;
-      dropdown = new Dropdown(container, label, options, 'multi-select', 'status-dropdown');
-      dropdown.updateDropdownValues(Object.fromEntries([...selectedStatuses].map((value) => [value, true])));
-      dropdown.handleOnChange((selected) => {
-        selectedStatuses.clear();
-        String(selected || '')
-          .split(',')
-          .filter(Boolean)
-          .forEach((value) => selectedStatuses.add(value));
-        applyStatus();
-      });
-    }
+    container.addEventListener('change', (event) => {
+      const checkbox = event.target.closest('input[type="checkbox"]');
+      if (!checkbox) return;
+      // Status is profile-specific, not a shared store/Coveo facet.
+      event.stopPropagation();
+      if (checkbox.checked) selectedStatuses.add(checkbox.value);
+      else selectedStatuses.delete(checkbox.value);
+      syncOptions();
+      applyStatus();
+    });
 
     const unsubscribe = store.subscribe((_state, action) => {
       if (action === 'clear') resetStatus();
     });
     return {
-      afterRender({ snapshot } = {}) {
+      afterRender({ snapshot, items: renderedItems } = {}) {
         cardView.afterRender?.({ snapshot });
+        currentSnapshot = snapshot;
+        courseItems = renderedItems;
         if (typeof snapshot?.total === 'number') coveoTotal = snapshot.total;
         syncOptions();
         applyStatus();
       },
       destroy() {
         unsubscribe();
-        dropdown?.remove();
         container.remove();
         cardView.destroy?.();
       },
