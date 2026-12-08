@@ -17,21 +17,7 @@ import { renderChampionContentHTML } from '../champion-content/champion-content.
 import { pushComponentClick, generateComponentID } from '../../scripts/analytics/lib-analytics.js';
 
 /**
- * Parse authored fields for Featured Advocates.
- *
- * Supports two authoring patterns:
- *   a) Legacy (prior PR): rows = advocate paths, last row optionally "true"|"false" for glassyEffect.
- *   b) New container/item: first row optionally "true"|"false" for glassyEffect (block-level field),
- *      remaining rows are repeatable items each containing an advocate anchor link.
- *
- * Detection:
- *   - If first row text is exactly "true"|"false" (and not last row), use new pattern.
- *   - Otherwise, if last row text is exactly "true"|"false", use legacy pattern.
- *   - Skip any row containing `<ul>` (legacy multi-field residue); such pages stay on auto.
- *
- * Fail-open: if curated paths yield no champions, decorate falls back to getFeaturedChampions.
- * Runtime cap: sanitizeAdvocatePaths enforces MAX_CHAMPIONS (currently 18).
- *
+ * glassyEffect is first row (container) or last row (legacy). Skip `<ul>` rows.
  * @param {HTMLElement} block
  * @returns {{ glassyEffect: boolean, advocatePaths: string[] }}
  */
@@ -43,28 +29,22 @@ function readAuthoredFields(block) {
   const firstRowText = rows[0]?.textContent.trim().toLowerCase();
   const lastRowText = rows[rows.length - 1]?.textContent.trim().toLowerCase();
 
-  // Detect pattern: new container/item has glassyEffect as FIRST row; legacy has it as LAST
   let glassyEffect = false;
   let pathRows;
 
   if (rows.length > 1 && isBoolText(firstRowText)) {
-    // New container pattern: glassyEffect is the first row (block-level field)
     glassyEffect = firstRowText === 'true';
     pathRows = rows.slice(1);
   } else if (isBoolText(lastRowText)) {
-    // Legacy pattern: glassyEffect is the last row
     glassyEffect = lastRowText === 'true';
     pathRows = rows.slice(0, -1);
   } else {
-    // No glassyEffect row; all rows are path rows
     pathRows = rows;
   }
 
   const hrefs = [];
   pathRows.forEach((row) => {
-    // Skip entire row if it contains a <ul> (legacy multi-field residue)
     if (row.querySelector('ul')) return;
-    // Collect hrefs from anchor tags anywhere in the row (items nest a field row)
     row.querySelectorAll('a[href]').forEach((anchor) => {
       const href = anchor.getAttribute('href');
       if (href) hrefs.push(href);
