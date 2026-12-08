@@ -10567,77 +10567,27 @@
     "id": "featured-advocates",
     "fields": [
       {
-        "component": "aem-content",
-        "valueType": "string",
-        "value": "",
-        "name": "advocate1",
-        "label": "Advocate 1",
-        "description": "Optional. Leave all advocate fields empty to auto-include eligible champions. Picker is English-only: champion pages and champion-index currently exist under /en/champions only.",
-        "validation": {
-          "rootPath": "/content/exlm/global/en/champions"
-        }
-      },
-      {
-        "component": "aem-content",
-        "valueType": "string",
-        "value": "",
-        "name": "advocate2",
-        "label": "Advocate 2",
-        "description": "Optional. Leave all advocate fields empty to auto-include eligible champions. Picker is English-only: champion pages and champion-index currently exist under /en/champions only.",
-        "validation": {
-          "rootPath": "/content/exlm/global/en/champions"
-        }
-      },
-      {
-        "component": "aem-content",
-        "valueType": "string",
-        "value": "",
-        "name": "advocate3",
-        "label": "Advocate 3",
-        "description": "Optional. Leave all advocate fields empty to auto-include eligible champions. Picker is English-only: champion pages and champion-index currently exist under /en/champions only.",
-        "validation": {
-          "rootPath": "/content/exlm/global/en/champions"
-        }
-      },
-      {
-        "component": "aem-content",
-        "valueType": "string",
-        "value": "",
-        "name": "advocate4",
-        "label": "Advocate 4",
-        "description": "Optional. Leave all advocate fields empty to auto-include eligible champions. Picker is English-only: champion pages and champion-index currently exist under /en/champions only.",
-        "validation": {
-          "rootPath": "/content/exlm/global/en/champions"
-        }
-      },
-      {
-        "component": "aem-content",
-        "valueType": "string",
-        "value": "",
-        "name": "advocate5",
-        "label": "Advocate 5",
-        "description": "Optional. Leave all advocate fields empty to auto-include eligible champions. Picker is English-only: champion pages and champion-index currently exist under /en/champions only.",
-        "validation": {
-          "rootPath": "/content/exlm/global/en/champions"
-        }
-      },
-      {
-        "component": "aem-content",
-        "valueType": "string",
-        "value": "",
-        "name": "advocate6",
-        "label": "Advocate 6",
-        "description": "Optional. Leave all advocate fields empty to auto-include eligible champions. Picker is English-only: champion pages and champion-index currently exist under /en/champions only.",
-        "validation": {
-          "rootPath": "/content/exlm/global/en/champions"
-        }
-      },
-      {
         "component": "boolean",
         "valueType": "boolean",
         "name": "glassyEffect",
         "label": "Apply glassy effect?",
         "description": "Applies the glassy effect to this component's tiles."
+      }
+    ]
+  },
+  {
+    "id": "featured-advocate-item",
+    "fields": [
+      {
+        "component": "aem-content",
+        "valueType": "string",
+        "value": "",
+        "name": "advocate",
+        "label": "Advocate",
+        "description": "Optional. Add items to curate advocates; leave all items empty for auto-selection. Picker is English-only: champion pages exist under /en/champions only.",
+        "validation": {
+          "rootPath": "/content/exlm/global/en/champions"
+        }
       }
     ]
   },

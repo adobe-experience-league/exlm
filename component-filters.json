@@ -606,6 +606,10 @@
     "components": ["champion-content"]
   },
   {
+    "id": "featured-advocate-item",
+    "components": ["featured-advocate-item"]
+  },
+  {
     "id": "authorable-card",
     "components": ["authored-card"]
   },

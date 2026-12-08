@@ -19,15 +19,18 @@ import { pushComponentClick, generateComponentID } from '../../scripts/analytics
 /**
  * Parse authored fields for Featured Advocates.
  *
- * Design: six fixed single-select aem-content slots (advocate1–advocate6) plus glassyEffect boolean.
- * Site multi-field flag (`public.xwalk.multi-field.enabled`) stays OFF; this avoids that feature entirely.
+ * Supports two authoring patterns:
+ *   a) Legacy (prior PR): rows = advocate paths, last row optionally "true"|"false" for glassyEffect.
+ *   b) New container/item: first row optionally "true"|"false" for glassyEffect (block-level field),
+ *      remaining rows are repeatable items each containing an advocate anchor link.
  *
- * glassyEffect: last row containing "true" or "false" text only.
- * advocatePaths: collected from each non-glassy row's anchor hrefs.
- *   - Skip any cell that contains a `<ul>` (legacy multi-field residue).
- *   - Dedupe and cap via sanitizeAdvocatePaths.
+ * Detection:
+ *   - If first row text is exactly "true"|"false" (and not last row), use new pattern.
+ *   - Otherwise, if last row text is exactly "true"|"false", use legacy pattern.
+ *   - Skip any row containing `<ul>` (legacy multi-field residue); such pages stay on auto.
  *
- * Fail-open: if curated paths yield no champions, decorate falls back to auto champion-index.
+ * Fail-open: if curated paths yield no champions, decorate falls back to getFeaturedChampions.
+ * Runtime cap: sanitizeAdvocatePaths enforces MAX_CHAMPIONS (currently 18).
  *
  * @param {HTMLElement} block
  * @returns {{ glassyEffect: boolean, advocatePaths: string[] }}
@@ -36,24 +39,35 @@ function readAuthoredFields(block) {
   const rows = [...block.children];
   if (!rows.length) return { glassyEffect: false, advocatePaths: [] };
 
-  // Check if the last row is the glassyEffect boolean ("true" / "false" text only)
+  const isBoolText = (text) => text === 'true' || text === 'false';
+  const firstRowText = rows[0]?.textContent.trim().toLowerCase();
   const lastRowText = rows[rows.length - 1]?.textContent.trim().toLowerCase();
-  const isLastRowGlassy = lastRowText === 'true' || lastRowText === 'false';
-  const glassyEffect = isLastRowGlassy && lastRowText === 'true';
 
-  // All rows except the glassy row (if present) are advocate path rows
-  const pathRows = isLastRowGlassy ? rows.slice(0, -1) : rows;
+  // Detect pattern: new container/item has glassyEffect as FIRST row; legacy has it as LAST
+  let glassyEffect = false;
+  let pathRows;
+
+  if (rows.length > 1 && isBoolText(firstRowText)) {
+    // New container pattern: glassyEffect is the first row (block-level field)
+    glassyEffect = firstRowText === 'true';
+    pathRows = rows.slice(1);
+  } else if (isBoolText(lastRowText)) {
+    // Legacy pattern: glassyEffect is the last row
+    glassyEffect = lastRowText === 'true';
+    pathRows = rows.slice(0, -1);
+  } else {
+    // No glassyEffect row; all rows are path rows
+    pathRows = rows;
+  }
 
   const hrefs = [];
   pathRows.forEach((row) => {
-    [...row.children].forEach((cell) => {
-      // Skip cells that contain a <ul> — legacy multi-field residue; do not parse CSV from ul textContent
-      if (cell.querySelector('ul')) return;
-      // Collect hrefs from anchor tags
-      cell.querySelectorAll('a[href]').forEach((anchor) => {
-        const href = anchor.getAttribute('href');
-        if (href) hrefs.push(href);
-      });
+    // Skip entire row if it contains a <ul> (legacy multi-field residue)
+    if (row.querySelector('ul')) return;
+    // Collect hrefs from anchor tags anywhere in the row (items nest a field row)
+    row.querySelectorAll('a[href]').forEach((anchor) => {
+      const href = anchor.getAttribute('href');
+      if (href) hrefs.push(href);
     });
   });
 
