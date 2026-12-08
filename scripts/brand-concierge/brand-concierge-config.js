@@ -1,4 +1,4 @@
-import fetchSiteConfig from '../config.js';
+import fetchSiteLocaleConfig from '../config.js';
 
 /**
  * Reads a resolved CSS custom property from ExL's root styles.
@@ -253,12 +253,12 @@ const SHEET_BASE_PATH = window.hlx.codeBasePath;
 
 let locales = {};
 let localesPromise;
-let edsConfigLoaded = false;
+let configLoaded = false;
 
 export const SUPPORTED_LOCALES = new Set();
 
 function getLocaleKey(lang) {
-  if (!edsConfigLoaded) return 'en';
+  if (!configLoaded) return 'en';
 
   const normalized = (lang || 'en').toLowerCase().replace('_', '-');
   if (locales[normalized]) return normalized;
@@ -271,20 +271,20 @@ function applyEnglishLocaleFallback() {
   locales = {
     en: 'en-US',
   };
-  edsConfigLoaded = false;
+  configLoaded = false;
   SUPPORTED_LOCALES.clear();
   SUPPORTED_LOCALES.add('en');
   return locales;
 }
 
-async function fetchEdsConfig() {
-  const config = await fetchSiteConfig();
+async function fetchLocaleConfig() {
+  const config = await fetchSiteLocaleConfig();
   const configuredLocales = config?.public?.brandConcierge?.locales;
   if (!configuredLocales || typeof configuredLocales !== 'object' || Array.isArray(configuredLocales)) {
-    throw new Error('EDS config is missing public.brandConcierge.locales');
+    throw new Error('config is missing public.brandConcierge.locales');
   }
   if (typeof configuredLocales.en !== 'string' || !configuredLocales.en.trim()) {
-    throw new Error('EDS config must define the English locale');
+    throw new Error('config must define the English locale');
   }
   return configuredLocales;
 }
@@ -293,16 +293,16 @@ async function loadLocales() {
   if (!localesPromise) {
     localesPromise = (async () => {
       try {
-        locales = await fetchEdsConfig();
+        locales = await fetchLocaleConfig();
         Object.entries(locales).forEach(([key, locale]) => {
           if (!key || typeof locale !== 'string' || !locale.trim()) {
-            throw new Error(`Invalid EDS locale configuration for '${key}'`);
+            throw new Error(`Invalid locale configuration for '${key}'`);
           }
         });
-        edsConfigLoaded = true;
+        configLoaded = true;
       } catch (err) {
         // eslint-disable-next-line no-console
-        console.warn('[BC] EDS config failed to load; using English locale configuration', err?.message || err);
+        console.warn('[BC] config failed to load; using English locale configuration', err?.message || err);
         return applyEnglishLocaleFallback();
       }
 
@@ -344,7 +344,7 @@ async function fetchBrandConciergeJson(lang) {
         return res.json();
       })
       .then((response) => {
-        // EDS spreadsheet responses contain rows inside `data`.
+        // spreadsheet responses contain rows inside `data`.
         const rows = Array.isArray(response) ? response : response?.data;
 
         if (!Array.isArray(rows)) {
