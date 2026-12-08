@@ -138,6 +138,69 @@ function createDescriptionTooltip(label, description, id, signal) {
   return tooltip;
 }
 
+export function createFilterGroup(group, regionId, expandedByDefault = false) {
+  const groupEl = htmlToElement(`
+    <div class="fs-filter-group">
+      <button class="fs-filter-group-header" type="button">
+        <span class="fs-filter-group-title"></span>
+        <span class="fs-filter-group-count"></span>
+        <span class="icon icon-chevron"></span>
+      </button>
+      <div class="fs-filter-options"></div>
+    </div>`);
+  groupEl.classList.toggle('is-expanded', expandedByDefault);
+  groupEl.dataset.filterType = group.id;
+  const header = groupEl.querySelector('.fs-filter-group-header');
+  header.setAttribute('aria-expanded', String(expandedByDefault));
+  header.setAttribute('aria-controls', regionId);
+  header.addEventListener('click', () => {
+    const open = groupEl.classList.toggle('is-expanded');
+    header.setAttribute('aria-expanded', String(open));
+  });
+  groupEl.querySelector('.fs-filter-group-title').textContent = group.name;
+  groupEl.querySelector('.fs-filter-options').id = regionId;
+  groupEl.hidden = true;
+  decorateIcons(groupEl);
+  return groupEl;
+}
+
+export function createFilterOptions(items, selected, idPrefix, signal, descriptionTooltip = false) {
+  const list = createTag('div', { class: 'fs-filter-options-list' });
+  items.forEach((item, i) => {
+    const id = `${idPrefix}-${i}-${String(item.value).replace(/[^a-zA-Z0-9_-]/g, '-')}`;
+    const label = item.title || item.value;
+    const row = createTag('div', { class: `fs-filter-option${selected.has(item.value) ? ' checked' : ''}` });
+    const cb = document.createElement('input');
+    cb.type = 'checkbox';
+    cb.id = id;
+    cb.value = item.value;
+    cb.checked = selected.has(item.value);
+    cb.setAttribute('data-label', label);
+    const lbl = createTag('label', { class: 'fs-filter-option-label', for: id });
+    lbl.append(document.createTextNode(label));
+    let content = lbl;
+    if (descriptionTooltip && item.description?.trim()) {
+      const descriptionId = `${id}-description`;
+      cb.setAttribute('aria-describedby', descriptionId);
+      content = createTag('span', { class: 'fs-filter-option-label fs-filter-option-description' });
+      lbl.classList.remove('fs-filter-option-label');
+      content.append(lbl, createDescriptionTooltip(label, item.description, descriptionId, signal));
+    }
+    if (typeof item.count === 'number') {
+      const count = createTag(content === lbl ? 'span' : 'label', {
+        class: 'fs-filter-option-count',
+        ...(content === lbl ? {} : { for: id }),
+      });
+      count.textContent = ` (${item.count})`;
+      content.append(count);
+    }
+    if (item.description && content === lbl) lbl.title = item.description;
+    row.append(cb, content);
+    list.append(row);
+  });
+  return list;
+}
+
 export default function createFacetedSearchUI({
   store,
   groups,
@@ -168,27 +231,10 @@ export default function createFacetedSearchUI({
 
   groups.forEach((group, i) => {
     const regionId = `${instanceId}-${group.id}-options-${i}`;
-    const groupEl = htmlToElement(`
-      <div class="fs-filter-group">
-        <button class="fs-filter-group-header" type="button">
-          <span class="fs-filter-group-title"></span>
-          <span class="fs-filter-group-count"></span>
-          <span class="icon icon-chevron"></span>
-        </button>
-        <div class="fs-filter-options"></div>
-      </div>`);
-    groupEl.classList.toggle('is-expanded', expandedByDefault);
-    groupEl.dataset.filterType = group.id;
-    const header = groupEl.querySelector('.fs-filter-group-header');
-    header.setAttribute('aria-expanded', String(expandedByDefault));
-    header.setAttribute('aria-controls', regionId);
-    groupEl.querySelector('.fs-filter-group-title').textContent = group.name;
-    groupEl.querySelector('.fs-filter-options').id = regionId;
-    groupEl.hidden = true; // shown once it has items
+    const groupEl = createFilterGroup(group, regionId, expandedByDefault);
     groupEls.set(group.id, groupEl);
     groupsRoot.append(groupEl);
   });
-  decorateIcons(groupsRoot);
 
   /* ---------- keyword ---------- */
   let keywordEl = null;
@@ -256,41 +302,15 @@ export default function createFacetedSearchUI({
     const selected = new Set(store.get().filters[groupId]);
     const group = groups.find(({ id }) => id === groupId);
     const renderController = new AbortController();
-    const list = createTag('div', { class: c('filter-options-list') });
-    itemsByGroup.get(groupId).forEach((item, i) => {
-      const id = `${instanceId}-${groupId}-${i}-${String(item.value).replace(/[^a-zA-Z0-9_-]/g, '-')}`;
-      const label = item.title || item.value;
-      const row = createTag('div', { class: `${c('filter-option')}${selected.has(item.value) ? ' checked' : ''}` });
-      const cb = document.createElement('input');
-      cb.type = 'checkbox';
-      cb.id = id;
-      cb.value = item.value;
-      cb.checked = selected.has(item.value);
-      cb.setAttribute('data-label', label);
-      const lbl = createTag('label', { class: c('filter-option-label'), for: id });
-      lbl.append(document.createTextNode(label));
-      let content = lbl;
-      if (group.descriptionTooltip && item.description?.trim()) {
-        const descriptionId = `${id}-description`;
-        cb.setAttribute('aria-describedby', descriptionId);
-        content = createTag('span', { class: `${c('filter-option-label')} ${c('filter-option-description')}` });
-        lbl.classList.remove(c('filter-option-label'));
-        content.append(lbl, createDescriptionTooltip(label, item.description, descriptionId, renderController.signal));
-      }
-      if (typeof item.count === 'number') {
-        const count = createTag(content === lbl ? 'span' : 'label', {
-          class: c('filter-option-count'),
-          ...(content === lbl ? {} : { for: id }),
-        });
-        count.textContent = ` (${item.count})`;
-        content.append(count);
-      }
-      if (item.description && content === lbl) lbl.title = item.description;
-      row.append(cb, content);
-      list.append(row);
-    });
     renderControllers.get(groupId)?.abort();
     renderControllers.set(groupId, renderController);
+    const list = createFilterOptions(
+      itemsByGroup.get(groupId),
+      selected,
+      `${instanceId}-${groupId}`,
+      renderController.signal,
+      group.descriptionTooltip,
+    );
     container.replaceChildren(list);
     if (group.descriptionTooltip) decorateIcons(container);
     groupEl.hidden = !itemsByGroup.get(groupId).length;
@@ -336,13 +356,6 @@ export default function createFacetedSearchUI({
   }
 
   /* ---------- events ---------- */
-  filtersEl.addEventListener('click', (e) => {
-    const header = e.target.closest(`.${c('filter-group-header')}`);
-    if (!header) return;
-    const open = header.closest(`.${c('filter-group')}`).classList.toggle('is-expanded');
-    header.setAttribute('aria-expanded', String(open));
-  });
-
   filtersEl.addEventListener('change', (e) => {
     const cb = e.target.closest('input[type="checkbox"]');
     const groupId = cb?.closest(`.${c('filter-group')}`)?.dataset.filterType;
