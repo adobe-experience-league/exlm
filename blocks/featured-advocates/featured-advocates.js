@@ -97,18 +97,23 @@ export default async function decorate(block) {
   const placeholders = await fetchLanguagePlaceholders(lang);
 
   // Load champions: curated paths first, fail-open to auto champion-index
+  // (empty curated, failed curated, or thrown fetch must not blank the block)
   let champions = [];
   try {
     if (advocatePaths.length) {
       champions = await getChampionsByPaths(advocatePaths);
     }
-    // Fail-open: if curated returned empty or no paths were authored, use auto index
-    if (!champions.length) {
-      champions = await getFeaturedChampions(lang);
-    }
   } catch (error) {
     // eslint-disable-next-line no-console
-    console.error('Error fetching featured advocates:', error);
+    console.error('Error fetching curated featured advocates:', error);
+  }
+  if (!champions.length) {
+    try {
+      champions = await getFeaturedChampions(lang);
+    } catch (error) {
+      // eslint-disable-next-line no-console
+      console.error('Error fetching featured advocates:', error);
+    }
   }
   if (!champions.length) return;
 
