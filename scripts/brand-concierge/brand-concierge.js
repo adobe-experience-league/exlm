@@ -1237,6 +1237,9 @@ async function configureWebSdk(bcDatastreamId, bcOrgId, bcEdgeDomain) {
     orgId: bcOrgId,
     idMigrationEnabled: false,
     thirdPartyCookiesEnabled: false,
+    conversation: {
+      stickyConversationSession: true,
+    },
   });
 
   await window[ALLOY_INSTANCE_NAME]('sendEvent', {});
