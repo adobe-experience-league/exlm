@@ -86,6 +86,58 @@ export function filterCourseCardsByStatus(cards, selectedStatuses) {
   return cards.filter((card) => !selectedStatuses.size || selectedStatuses.has(card.dataset.courseStatus));
 }
 
+function createDescriptionTooltip(label, description, id, signal) {
+  const tooltip = createTag('span', { class: 'fs-filter-description-tooltip' });
+  const info = createTag('button', {
+    type: 'button',
+    class: 'fs-filter-description-info',
+    'aria-label': `${label} info`,
+    'aria-describedby': id,
+  });
+  info.append(createTag('span', { class: 'icon icon-info', 'aria-hidden': 'true' }));
+  const text = createTag('span', { class: 'fs-filter-description-text', id, role: 'tooltip' });
+  text.textContent = description;
+  let isHovered = false;
+  let isFocused = false;
+  const handleEscape = (e) => {
+    if (e.key !== 'Escape') return;
+    if (!tooltip.isConnected) {
+      document.removeEventListener('keydown', handleEscape);
+      return;
+    }
+    if ((!isHovered && !isFocused) || tooltip.classList.contains('is-dismissed')) return;
+    tooltip.classList.add('is-dismissed');
+    e.stopPropagation();
+  };
+  const updateEscapeListener = () => {
+    if (isHovered || isFocused) {
+      document.addEventListener('keydown', handleEscape, { signal });
+    } else {
+      document.removeEventListener('keydown', handleEscape);
+    }
+  };
+  tooltip.addEventListener('mouseenter', () => {
+    isHovered = true;
+    tooltip.classList.remove('is-dismissed');
+    updateEscapeListener();
+  });
+  tooltip.addEventListener('mouseleave', () => {
+    isHovered = false;
+    updateEscapeListener();
+  });
+  info.addEventListener('focus', () => {
+    isFocused = true;
+    tooltip.classList.remove('is-dismissed');
+    updateEscapeListener();
+  });
+  info.addEventListener('blur', () => {
+    isFocused = false;
+    updateEscapeListener();
+  });
+  tooltip.append(info, text);
+  return tooltip;
+}
+
 export function createFilterGroup(group, regionId, expandedByDefault = false) {
   const groupEl = htmlToElement(`
     <div class="fs-filter-group">
@@ -112,7 +164,7 @@ export function createFilterGroup(group, regionId, expandedByDefault = false) {
   return groupEl;
 }
 
-export function createFilterOptions(items, selected, idPrefix) {
+export function createFilterOptions(items, selected, idPrefix, signal, descriptionTooltip = false) {
   const list = createTag('div', { class: 'fs-filter-options-list' });
   items.forEach((item, i) => {
     const id = `${idPrefix}-${i}-${String(item.value).replace(/[^a-zA-Z0-9_-]/g, '-')}`;
@@ -126,13 +178,24 @@ export function createFilterOptions(items, selected, idPrefix) {
     cb.setAttribute('data-label', label);
     const lbl = createTag('label', { class: 'fs-filter-option-label', for: id });
     lbl.append(document.createTextNode(label));
-    if (typeof item.count === 'number') {
-      const count = createTag('span', { class: 'fs-filter-option-count' });
-      count.textContent = ` (${item.count})`;
-      lbl.append(count);
+    let content = lbl;
+    if (descriptionTooltip && item.description?.trim()) {
+      const descriptionId = `${id}-description`;
+      cb.setAttribute('aria-describedby', descriptionId);
+      content = createTag('span', { class: 'fs-filter-option-label fs-filter-option-description' });
+      lbl.classList.remove('fs-filter-option-label');
+      content.append(lbl, createDescriptionTooltip(label, item.description, descriptionId, signal));
     }
-    if (item.description) lbl.title = item.description;
-    row.append(cb, lbl);
+    if (typeof item.count === 'number') {
+      const count = createTag(content === lbl ? 'span' : 'label', {
+        class: 'fs-filter-option-count',
+        ...(content === lbl ? {} : { for: id }),
+      });
+      count.textContent = ` (${item.count})`;
+      content.append(count);
+    }
+    if (item.description && content === lbl) lbl.title = item.description;
+    row.append(cb, content);
     list.append(row);
   });
   return list;
@@ -150,6 +213,7 @@ export default function createFacetedSearchUI({
   const instanceId = `fs-${crypto.randomUUID()}`;
   const itemsByGroup = new Map(groups.map((g) => [g.id, []]));
   const groupEls = new Map();
+  const renderControllers = new Map();
 
   /* ---------- filters column ---------- */
   const filtersEl = htmlToElement(`
@@ -236,8 +300,19 @@ export default function createFacetedSearchUI({
     const container = groupEl?.querySelector(`.${c('filter-options')}`);
     if (!container) return;
     const selected = new Set(store.get().filters[groupId]);
-    const list = createFilterOptions(itemsByGroup.get(groupId), selected, `${instanceId}-${groupId}`);
+    const group = groups.find(({ id }) => id === groupId);
+    const renderController = new AbortController();
+    renderControllers.get(groupId)?.abort();
+    renderControllers.set(groupId, renderController);
+    const list = createFilterOptions(
+      itemsByGroup.get(groupId),
+      selected,
+      `${instanceId}-${groupId}`,
+      renderController.signal,
+      group.descriptionTooltip,
+    );
     container.replaceChildren(list);
+    if (group.descriptionTooltip) decorateIcons(container);
     groupEl.hidden = !itemsByGroup.get(groupId).length;
   }
 
@@ -324,6 +399,8 @@ export default function createFacetedSearchUI({
     destroy() {
       unsubscribe();
       refreshListeners.clear();
+      renderControllers.forEach((controller) => controller.abort());
+      renderControllers.clear();
       searchBar?.destroy();
     },
   };
