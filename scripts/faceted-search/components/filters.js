@@ -106,7 +106,7 @@ function createDescriptionTooltip(label, description, id, signal) {
     info.setAttribute('aria-pressed', String(pinned));
   };
   const dismiss = (e) => {
-    if (e.type === 'keydown' && e.key !== 'Escape') return;
+    if (e.type === 'keydown' && (e.key !== 'Escape' || e.defaultPrevented)) return;
     if (e.type === 'click' && tooltip.contains(e.target)) return;
     if (!tooltip.isConnected) {
       document.removeEventListener('keydown', dismiss);
@@ -115,7 +115,9 @@ function createDescriptionTooltip(label, description, id, signal) {
     }
     const pinned = pinnedTooltip();
     if (e.type === 'keydown' && pinned && pinned !== tooltip) return;
-    if ((!isHovered && !isFocused && pinned !== tooltip) || tooltip.classList.contains('is-dismissed')) return;
+    const isSelfPinned = tooltip.classList.contains('is-pinned');
+    if ((!isHovered && !isFocused && !isSelfPinned) || tooltip.classList.contains('is-dismissed')) return;
+    if (e.type === 'keydown' && isSelfPinned) e.preventDefault();
     setPinned(false);
     tooltip.classList.add('is-dismissed');
     document.removeEventListener('keydown', dismiss);
