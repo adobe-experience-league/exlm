@@ -1209,6 +1209,12 @@
                   "model": "featured-advocates",
                   "glassyEffect": false,
                   "filter": "featured-advocate-item",
+                  "item1": {
+                    "sling:resourceType": "core/franklin/components/block/v1/block/item",
+                    "name": "Featured Advocate",
+                    "model": "featured-advocate-item",
+                    "advocate": ""
+                  },
                   "item": {
                     "sling:resourceType": "core/franklin/components/block/v1/block/item",
                     "name": "Featured Advocate",
