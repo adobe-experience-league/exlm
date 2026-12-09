@@ -93,47 +93,74 @@ function createDescriptionTooltip(label, description, id, signal) {
     class: 'fs-filter-description-info',
     'aria-label': `${label} info`,
     'aria-describedby': id,
+    'aria-pressed': 'false',
   });
   info.append(createTag('span', { class: 'icon icon-info', 'aria-hidden': 'true' }));
   const text = createTag('span', { class: 'fs-filter-description-text', id, role: 'tooltip' });
   text.textContent = description;
   let isHovered = false;
   let isFocused = false;
-  const handleEscape = (e) => {
-    if (e.key !== 'Escape') return;
+  const pinnedTooltip = () => tooltip.closest('.fs-filters')?.querySelector('.fs-filter-description-tooltip.is-pinned');
+  const setPinned = (pinned) => {
+    tooltip.classList.toggle('is-pinned', pinned);
+    info.setAttribute('aria-pressed', String(pinned));
+  };
+  const dismiss = (e) => {
+    if (e.type === 'keydown' && (e.key !== 'Escape' || e.defaultPrevented)) return;
+    if (e.type === 'click' && tooltip.contains(e.target)) return;
     if (!tooltip.isConnected) {
-      document.removeEventListener('keydown', handleEscape);
+      document.removeEventListener('keydown', dismiss);
+      document.removeEventListener('click', dismiss, true);
       return;
     }
-    if ((!isHovered && !isFocused) || tooltip.classList.contains('is-dismissed')) return;
+    const pinned = pinnedTooltip();
+    if (e.type === 'keydown' && pinned && pinned !== tooltip) return;
+    const isSelfPinned = tooltip.classList.contains('is-pinned');
+    if ((!isHovered && !isFocused && !isSelfPinned) || tooltip.classList.contains('is-dismissed')) return;
+    if (e.type === 'keydown' && isSelfPinned) e.preventDefault();
+    setPinned(false);
     tooltip.classList.add('is-dismissed');
-    e.stopPropagation();
+    document.removeEventListener('keydown', dismiss);
+    document.removeEventListener('click', dismiss, true);
+    if (e.type === 'keydown') e.stopPropagation();
   };
-  const updateEscapeListener = () => {
-    if (isHovered || isFocused) {
-      document.addEventListener('keydown', handleEscape, { signal });
+  const updateDismissListeners = () => {
+    if (tooltip.classList.contains('is-pinned')) {
+      document.addEventListener('click', dismiss, { capture: true, signal });
     } else {
-      document.removeEventListener('keydown', handleEscape);
+      document.removeEventListener('click', dismiss, true);
+    }
+    if (isHovered || isFocused || tooltip.classList.contains('is-pinned')) {
+      document.addEventListener('keydown', dismiss, { signal });
+    } else {
+      document.removeEventListener('keydown', dismiss);
     }
   };
   tooltip.addEventListener('mouseenter', () => {
     isHovered = true;
     tooltip.classList.remove('is-dismissed');
-    updateEscapeListener();
+    updateDismissListeners();
   });
   tooltip.addEventListener('mouseleave', () => {
     isHovered = false;
-    updateEscapeListener();
+    updateDismissListeners();
   });
   info.addEventListener('focus', () => {
     isFocused = true;
     tooltip.classList.remove('is-dismissed');
-    updateEscapeListener();
+    updateDismissListeners();
   });
   info.addEventListener('blur', () => {
     isFocused = false;
-    updateEscapeListener();
+    updateDismissListeners();
   });
+  info.addEventListener('click', () => {
+    const wasPinned = tooltip.classList.contains('is-pinned');
+    setPinned(!wasPinned);
+    tooltip.classList.toggle('is-dismissed', wasPinned);
+    updateDismissListeners();
+  });
+  signal?.addEventListener('abort', () => setPinned(false), { once: true });
   tooltip.append(info, text);
   return tooltip;
 }
