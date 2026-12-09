@@ -327,7 +327,14 @@ main .fs-hub {
 
   .fs-layout
     .fs-filters:not(:has(.fs-filter-description-tooltip.is-pinned))
-    .fs-filter-description-tooltip:not(.is-dismissed):is(:hover, :focus-within)
+    .fs-filter-description-tooltip:not(.is-dismissed):focus-within
+    .fs-filter-description-text,
+  .fs-layout
+    .fs-filters:not(
+      :has(.fs-filter-description-tooltip.is-pinned),
+      :has(.fs-filter-description-tooltip:not(.is-dismissed):focus-within)
+    )
+    .fs-filter-description-tooltip:not(.is-dismissed):hover
     .fs-filter-description-text {
     visibility: visible;
   }

@@ -35,7 +35,8 @@ matches titles and descriptions and persists in the `q` query parameter. It now 
 shared sidebar/mobile filter layout and pagination controls. Existing repeated `solution`, `role` and `level` query
 parameters remain supported; `page` also supports shareable pagination and Back/Forward navigation.
 On desktop (1024px and wider), Role and Experience Level options show an info icon between the label and count
-when their localized description is available. Descriptions appear on hover or keyboard focus. Clicking an info icon
+when their localized description is available. Descriptions appear on hover or keyboard focus, with keyboard focus taking
+priority over hover so only one tooltip appears in the filter panel. Clicking an info icon
 pins its tooltip and suppresses other tooltips in the filter panel. Clicking the same icon again, clicking outside the
 tooltip, or pressing Escape dismisses it. Existing `filterRole*Description` and `filterExpLevel*Description` placeholders
 supply the text.
