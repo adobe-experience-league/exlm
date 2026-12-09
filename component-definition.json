@@ -1208,7 +1208,7 @@
                   "filter": "featured-advocates",
                   "name": "Featured Advocates",
                   "model": "featured-advocates",
-                  "item1": {
+                  "item": {
                     "sling:resourceType": "core/franklin/components/block/v1/block/item",
                     "name": "Featured Advocate",
                     "model": "featured-advocate-item",
