@@ -114,7 +114,7 @@ function createDescriptionTooltip(label, description, id, signal) {
       return;
     }
     const pinned = pinnedTooltip();
-    if (pinned && pinned !== tooltip) return;
+    if (e.type === 'keydown' && pinned && pinned !== tooltip) return;
     if ((!isHovered && !isFocused && pinned !== tooltip) || tooltip.classList.contains('is-dismissed')) return;
     setPinned(false);
     tooltip.classList.add('is-dismissed');
@@ -122,7 +122,7 @@ function createDescriptionTooltip(label, description, id, signal) {
     document.removeEventListener('click', dismiss, true);
     if (e.type === 'keydown') e.stopPropagation();
   };
-  function updateEscapeListener() {
+  const updateDismissListeners = () => {
     if (tooltip.classList.contains('is-pinned')) {
       document.addEventListener('click', dismiss, { capture: true, signal });
     } else {
@@ -133,32 +133,30 @@ function createDescriptionTooltip(label, description, id, signal) {
     } else {
       document.removeEventListener('keydown', dismiss);
     }
-  }
+  };
   tooltip.addEventListener('mouseenter', () => {
     isHovered = true;
     tooltip.classList.remove('is-dismissed');
-    updateEscapeListener();
+    updateDismissListeners();
   });
   tooltip.addEventListener('mouseleave', () => {
     isHovered = false;
-    updateEscapeListener();
+    updateDismissListeners();
   });
   info.addEventListener('focus', () => {
     isFocused = true;
     tooltip.classList.remove('is-dismissed');
-    updateEscapeListener();
+    updateDismissListeners();
   });
   info.addEventListener('blur', () => {
     isFocused = false;
-    updateEscapeListener();
+    updateDismissListeners();
   });
   info.addEventListener('click', () => {
-    const pinned = pinnedTooltip();
-    if (pinned && pinned !== tooltip) return;
     const wasPinned = tooltip.classList.contains('is-pinned');
     setPinned(!wasPinned);
     tooltip.classList.toggle('is-dismissed', wasPinned);
-    updateEscapeListener();
+    updateDismissListeners();
   });
   signal?.addEventListener('abort', () => setPinned(false), { once: true });
   tooltip.append(info, text);
