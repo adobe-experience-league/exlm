@@ -1212,7 +1212,9 @@
                   "item1": {
                     "sling:resourceType": "core/franklin/components/block/v1/block/item",
                     "name": "Featured Advocate",
-                    "model": "featured-advocate-item"
+                    "model": "featured-advocate-item",
+                    "filter": "featured-advocate-item",
+                    "advocate": "/content/exlm/global/en/champions/gary-howell"
                   }
                 }
               }
