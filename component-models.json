@@ -10567,23 +10567,27 @@
     "id": "featured-advocates",
     "fields": [
       {
-        "component": "aem-content",
-        "valueType": "string[]",
-        "value": [],
-        "name": "advocates",
-        "multi": true,
-        "label": "Advocates",
-        "description": "Optional. Multi-select advocate profile pages to feature. Leave empty to auto-include all eligible champions. Picker is English-only: champion pages and champion-index currently exist under /en/champions only (same pattern as other EXLM content pickers).",
-        "validation": {
-          "rootPath": "/content/exlm/global/en/champions"
-        }
-      },
-      {
         "component": "boolean",
         "valueType": "boolean",
         "name": "glassyEffect",
         "label": "Apply glassy effect?",
         "description": "Applies the glassy effect to this component's tiles."
+      }
+    ]
+  },
+  {
+    "id": "featured-advocate-item",
+    "fields": [
+      {
+        "component": "aem-content",
+        "valueType": "string",
+        "value": "",
+        "name": "advocate",
+        "label": "Advocate",
+        "description": "Optional. Add items to curate advocates; leave all items empty for auto-selection. Picker is English-only: champion pages exist under /en/champions only.",
+        "validation": {
+          "rootPath": "/content/exlm/global/en/champions"
+        }
       }
     ]
   },

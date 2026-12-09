@@ -1,6 +1,12 @@
 import { getPathDetails, fetchLanguagePlaceholders } from '../../scripts/scripts.js';
 import { decorateIcons } from '../../scripts/lib-franklin.js';
-import { getFeaturedChampions, getRotatedChampions, getDesignationColor } from '../../scripts/utils/champion-utils.js';
+import {
+  getFeaturedChampions,
+  getRotatedChampions,
+  getDesignationColor,
+  getChampionsByPaths,
+  sanitizeAdvocatePaths,
+} from '../../scripts/utils/champion-utils.js';
 import {
   applyChampionSectionTheme,
   appendMoreFromSection,
@@ -11,18 +17,41 @@ import { renderChampionContentHTML } from '../champion-content/champion-content.
 import { pushComponentClick, generateComponentID } from '../../scripts/analytics/lib-analytics.js';
 
 /**
- * glassyEffect is the last authored field when present (true/false).
- * Advocate path rows (content picker) are ignored for now: site multi-field is off and
- * authored multi picks are unreliable (truncated single link or residual ul list).
- * Always use auto champion-index until a dedicated FA multi-select patch.
+ * glassyEffect is first row (container) or last row (legacy). Skip `<ul>` rows.
  * @param {HTMLElement} block
- * @returns {{ glassyEffect: boolean }}
+ * @returns {{ glassyEffect: boolean, advocatePaths: string[] }}
  */
 function readAuthoredFields(block) {
   const rows = [...block.children];
-  const lastText = rows[rows.length - 1]?.textContent.trim() ?? '';
-  const glassyEffect = lastText === 'true';
-  return { glassyEffect };
+  if (!rows.length) return { glassyEffect: false, advocatePaths: [] };
+
+  const isBoolText = (text) => text === 'true' || text === 'false';
+  const firstRowText = rows[0]?.textContent.trim().toLowerCase();
+  const lastRowText = rows[rows.length - 1]?.textContent.trim().toLowerCase();
+
+  let glassyEffect = false;
+  let pathRows;
+
+  if (rows.length > 1 && isBoolText(firstRowText)) {
+    glassyEffect = firstRowText === 'true';
+    pathRows = rows.slice(1);
+  } else if (isBoolText(lastRowText)) {
+    glassyEffect = lastRowText === 'true';
+    pathRows = rows.slice(0, -1);
+  } else {
+    pathRows = rows;
+  }
+
+  const hrefs = [];
+  pathRows.forEach((row) => {
+    if (row.querySelector('ul')) return;
+    row.querySelectorAll('a[href]').forEach((anchor) => {
+      const href = anchor.getAttribute('href');
+      if (href) hrefs.push(href);
+    });
+  });
+
+  return { glassyEffect, advocatePaths: sanitizeAdvocatePaths(hrefs) };
 }
 
 function buildAssociatedContentCard(item, championName, colorClass, placeholders, glassyEffect) {
@@ -55,18 +84,30 @@ function buildAdvocatePanel(champion, total, placeholders, glassyEffect) {
 }
 
 export default async function decorate(block) {
-  // Stopgap: ignore authored advocate picks (multi on or off). Keep glassy only.
-  const { glassyEffect } = readAuthoredFields(block);
+  const { glassyEffect, advocatePaths } = readAuthoredFields(block);
   block.textContent = '';
 
   const { lang } = getPathDetails();
   const placeholders = await fetchLanguagePlaceholders(lang);
+
+  // Load champions: curated paths first, fail-open to auto champion-index
+  // (empty curated, failed curated, or thrown fetch must not blank the block)
   let champions = [];
   try {
-    champions = await getFeaturedChampions(lang);
+    if (advocatePaths.length) {
+      champions = await getChampionsByPaths(advocatePaths);
+    }
   } catch (error) {
     // eslint-disable-next-line no-console
-    console.error('Error fetching featured advocates:', error);
+    console.error('Error fetching curated featured advocates:', error);
+  }
+  if (!champions.length) {
+    try {
+      champions = await getFeaturedChampions(lang);
+    } catch (error) {
+      // eslint-disable-next-line no-console
+      console.error('Error fetching featured advocates:', error);
+    }
   }
   if (!champions.length) return;
 
