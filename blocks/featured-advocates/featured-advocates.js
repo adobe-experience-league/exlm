@@ -7,6 +7,7 @@ import {
   getChampionsByPaths,
   sanitizeAdvocatePaths,
 } from '../../scripts/utils/champion-utils.js';
+import { moveInstrumentation } from '../../scripts/utils/ue-utils.js';
 import {
   applyChampionSectionTheme,
   appendMoreFromSection,
@@ -83,8 +84,35 @@ function buildAdvocatePanel(champion, total, placeholders, glassyEffect) {
   return panel;
 }
 
+/**
+ * Universal Editor only: each authored item row carries the Content-tree instrumentation (data-aue-*).
+ * decorate() rebuilds the DOM, so without this the tree loses the items (Add/Duplicate then look like no-ops).
+ * Move it onto the panel of the same advocate; items without one (empty/invalid/duplicate/auto mode) stay as empty rows.
+ * @param {HTMLElement} block
+ * @param {{ row: HTMLElement, path?: string }[]} itemRows
+ * @param {Map<string, HTMLElement>} panelByPath
+ */
+function keepItemInstrumentation(block, itemRows, panelByPath) {
+  itemRows.forEach(({ row, path }) => {
+    const panel = panelByPath.get(path);
+    if (panel) {
+      panelByPath.delete(path);
+      moveInstrumentation(row, panel);
+      return;
+    }
+    row.replaceChildren();
+    block.append(row);
+  });
+}
+
 export default async function decorate(block) {
   const { glassyEffect, advocatePaths } = readAuthoredFields(block);
+  const itemRows = [...block.children]
+    .filter((row) => row.dataset.aueResource)
+    .map((row) => ({
+      row,
+      path: sanitizeAdvocatePaths([row.querySelector('a[href]')?.getAttribute('href')])[0],
+    }));
   block.textContent = '';
 
   const { lang } = getPathDetails();
@@ -109,7 +137,10 @@ export default async function decorate(block) {
       console.error('Error fetching featured advocates:', error);
     }
   }
-  if (!champions.length) return;
+  if (!champions.length) {
+    keepItemInstrumentation(block, itemRows, new Map());
+    return;
+  }
 
   const orderedChampions = getRotatedChampions(champions);
   const total = orderedChampions.length;
@@ -130,10 +161,12 @@ export default async function decorate(block) {
     });
   }
 
+  const panelByPath = new Map();
   orderedChampions.forEach((champion, i) => {
     const panel = buildAdvocatePanel(champion, total, placeholders, glassyEffect);
     if (i === 0) panel.classList.add('active');
     panelContainer.append(panel);
+    panelByPath.set(champion.path, panel);
   });
 
   if (total > 1) {
@@ -157,6 +190,7 @@ export default async function decorate(block) {
   }
 
   block.append(panelContainer);
+  keepItemInstrumentation(block, itemRows, panelByPath);
 
   decorateIcons(block);
 }
