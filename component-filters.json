@@ -606,7 +606,7 @@
     "components": ["champion-content"]
   },
   {
-    "id": "featured-advocate-item",
+    "id": "featured-advocates",
     "components": ["featured-advocate-item"]
   },
   {
