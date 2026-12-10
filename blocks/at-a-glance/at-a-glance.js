@@ -24,6 +24,7 @@ export default function decorate(block) {
 
     if (!values) return;
 
+    const field = p.dataset.field || label;
     const items = values.split(',').map((v) => v.trim());
 
     // Clear existing <p> content
@@ -32,7 +33,7 @@ export default function decorate(block) {
     items.forEach((value, index) => {
       const a = document.createElement('a');
       a.textContent = value;
-      a.href = generateFilteredEventURL(label, value, eventsURL);
+      a.href = generateFilteredEventURL(field, value, eventsURL);
       a.target = '_blank';
       p.appendChild(a);
       if (index < items.length - 1) {
