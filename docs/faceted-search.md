@@ -34,11 +34,17 @@ Playlist keyword search is always enabled; filters, pagination, sorting and view
 matches titles and descriptions and persists in the `q` query parameter. It now uses the
 shared sidebar/mobile filter layout and pagination controls. Existing repeated `solution`, `role` and `level` query
 parameters remain supported; `page` also supports shareable pagination and Back/Forward navigation.
+On desktop (1024px and wider), Role and Experience Level options show an info icon between the label and count
+when their localized description is available. Descriptions appear on hover or keyboard focus, with keyboard focus taking
+priority over hover so only one tooltip appears in the filter panel. Clicking an info icon
+pins its tooltip and suppresses other tooltips in the filter panel. Clicking the same icon again, clicking outside the
+tooltip, or pressing Escape dismisses it. Existing `filterRole*Description` and `filterExpLevel*Description` placeholders
+supply the text.
 
 The `perspective` preset (EXLM-6250) uses Coveo Headless with AQ scoped to Perspective, Product/Role/Author Type
-filters, newest-first sort, and pagination — no list/grid switcher. Course presets land with EXLM-5958. Unsupported
-content types throw an explicit error. The lower-level configuration API remains available for custom sources and
-renderers.
+filters, relevance sort by default, and pagination — no list/grid switcher. On desktop, Role and Author Type options also show
+their descriptions via info icons. Course presets land with EXLM-5958. Unsupported content types throw an explicit error.
+The lower-level configuration API remains available for custom sources and renderers.
 
 The `course` preset shows Status only to signed-in users when filters are enabled. Status filters loaded courses locally
 and updates Product/Level counts. Multiple statuses use OR; selections support removable active-filter tags and Clear filters.

@@ -226,11 +226,11 @@ export default async function decorate(block) {
       defaultAdobeTargetClient.getTargetData(block.dataset.targetScope).then(async (resp) => {
         updateCopyFromTarget(resp, headingElement, descriptionElement);
         headingElement.id = formatId(headingElement.innerHTML);
-        if (resp?.data?.length) {
+        const cardData = resp?.data?.length ? await BrowseCardsTargetDataAdapter.mapResultsToCardsData(resp.data) : [];
+        if (cardData.length) {
           displayBlock = true;
           appendNavAndContent();
           buildCardsShimmer.addShimmer(block);
-          const cardData = await BrowseCardsTargetDataAdapter.mapResultsToCardsData(resp.data);
           addNewRowOfCards(cardData, { clear: true }); // eslint-disable-next-line no-new
           setTargetDataAsBlockAttribute(block, resp);
         } else {

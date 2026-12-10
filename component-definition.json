@@ -1207,7 +1207,28 @@
                 "template": {
                   "name": "Featured Advocates",
                   "model": "featured-advocates",
-                  "glassyEffect": false
+                  "filter": "featured-advocates",
+                  "item1": {
+                    "sling:resourceType": "core/franklin/components/block/v1/block/item",
+                    "name": "Featured Advocate",
+                    "model": "featured-advocate-item",
+                    "advocate": ""
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "title": "Featured Advocate",
+          "id": "featured-advocate-item",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/franklin/components/block/v1/block/item",
+                "template": {
+                  "name": "Featured Advocate",
+                  "model": "featured-advocate-item"
                 }
               }
             }

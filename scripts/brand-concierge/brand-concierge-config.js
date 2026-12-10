@@ -1,3 +1,5 @@
+import fetchSiteConfig from '../config.js';
+
 /**
  * Reads a resolved CSS custom property from ExL's root styles.
  * @param {string} name
@@ -249,12 +251,72 @@ function normalizeContentKey(key) {
 
 const SHEET_BASE_PATH = window.hlx.codeBasePath;
 
-const LOCALES = {
-  en: { language: 'en-US' },
-  es: { language: 'es-ES' },
-};
+let locales = {};
+let localesPromise;
+let configLoaded = false;
 
-export const SUPPORTED_LOCALES = new Set(Object.keys(LOCALES));
+export const SUPPORTED_LOCALES = new Set();
+
+function getLocaleKey(lang) {
+  if (!configLoaded) return 'en';
+
+  const normalized = (lang || 'en').toLowerCase().replace('_', '-');
+  if (locales[normalized]) return normalized;
+
+  const configuredLocale = Object.entries(locales).find(([, locale]) => locale.toLowerCase() === normalized);
+  return configuredLocale?.[0] || normalized.split('-')[0];
+}
+
+function applyEnglishLocaleFallback() {
+  locales = {
+    en: 'en-US',
+  };
+  configLoaded = false;
+  SUPPORTED_LOCALES.clear();
+  SUPPORTED_LOCALES.add('en');
+  return locales;
+}
+
+async function fetchLocaleConfig() {
+  const config = await fetchSiteConfig();
+  const configuredLocales = config?.public?.brandConcierge?.locales;
+  if (!configuredLocales || typeof configuredLocales !== 'object' || Array.isArray(configuredLocales)) {
+    throw new Error('config is missing public.brandConcierge.locales');
+  }
+  if (typeof configuredLocales.en !== 'string' || !configuredLocales.en.trim()) {
+    throw new Error('config must define the English locale');
+  }
+  return configuredLocales;
+}
+
+async function loadLocales() {
+  if (!localesPromise) {
+    localesPromise = (async () => {
+      try {
+        locales = await fetchLocaleConfig();
+        Object.entries(locales).forEach(([key, locale]) => {
+          if (!key || typeof locale !== 'string' || !locale.trim()) {
+            throw new Error(`Invalid locale configuration for '${key}'`);
+          }
+        });
+        configLoaded = true;
+      } catch (err) {
+        // eslint-disable-next-line no-console
+        console.warn('[BC] config failed to load; using English locale configuration', err?.message || err);
+        return applyEnglishLocaleFallback();
+      }
+
+      SUPPORTED_LOCALES.clear();
+      Object.entries(locales).forEach(([key, locale]) => {
+        SUPPORTED_LOCALES.add(key);
+        SUPPORTED_LOCALES.add(locale.toLowerCase());
+      });
+      return locales;
+    })();
+  }
+
+  return localesPromise;
+}
 
 const brandConciergeSheetRequests = new Map();
 
@@ -282,7 +344,7 @@ async function fetchBrandConciergeJson(lang) {
         return res.json();
       })
       .then((response) => {
-        // EDS spreadsheet responses contain rows inside `data`.
+        // spreadsheet responses contain rows inside `data`.
         const rows = Array.isArray(response) ? response : response?.data;
 
         if (!Array.isArray(rows)) {
@@ -495,7 +557,7 @@ function buildBrandConciergeConfig(english, locale, pageLangKey) {
     arrays: mergeLocaleArrays(english.arrays, locale.arrays),
     metadata: {
       ...brandConciergeConfig.metadata,
-      language: LOCALES[pageLangKey]?.language || brandConciergeConfig.metadata.language,
+      language: locales[pageLangKey] || brandConciergeConfig.metadata.language,
     },
   };
 }
@@ -507,7 +569,8 @@ function buildBrandConciergeConfig(english, locale, pageLangKey) {
  * @returns {Promise<object|null>}
  */
 export async function loadBrandConciergeConfig(lang) {
-  const key = (lang || 'en').toLowerCase().split('-')[0];
+  await loadLocales();
+  const key = getLocaleKey(lang);
 
   let english;
 
@@ -569,8 +632,8 @@ export async function loadBrandConciergeConfig(lang) {
  * @returns {string}
  */
 export function getBrandConciergeDatastreamId(lang, fallback) {
-  const key = (lang || 'en').toLowerCase().split('-')[0];
-  return LOCALES[key]?.datastreamId ?? fallback;
+  const key = getLocaleKey(lang);
+  return locales[key]?.datastreamId ?? fallback;
 }
 
 export default brandConciergeConfig;

@@ -20,7 +20,9 @@ import getEmitter from '../../scripts/events.js';
 import BrowseCardShimmer from '../../scripts/browse-card/browse-card-shimmer.js';
 import ResponsivePillList from '../../scripts/responsive-pill-list/responsive-pill-list.js';
 import defaultAdobeTargetClient from '../../scripts/adobe-target/adobe-target.js';
-import BrowseCardsTargetDataAdapter from '../../scripts/browse-card/browse-cards-target-data-adapter.js';
+import BrowseCardsTargetDataAdapter, {
+  filterTargetEventPromoCards,
+} from '../../scripts/browse-card/browse-cards-target-data-adapter.js';
 import isFeatureEnabled from '../../scripts/utils/feature-flag-utils.js';
 import { setTargetDataAsBlockAttribute, setCoveoAnalyticsAttribute } from '../../scripts/utils/analytics-utils.js';
 
@@ -647,7 +649,7 @@ export default async function decorate(block) {
       async function parseCardResponseData(cardResponse, apiConfigObject) {
         let data = [];
         if (targetSupport) {
-          data = Array.from(cardResponse?.data) ?? [];
+          data = filterTargetEventPromoCards(Array.from(cardResponse?.data));
 
           if (cardResponse?.meta?.sort === 'shuffled') {
             data = data?.sort(() => Math.random() - 0.5);
@@ -680,6 +682,7 @@ export default async function decorate(block) {
               data = cardResponse.allAdobeProducts;
             }
           }
+          data = filterTargetEventPromoCards(data);
           const cardWithThumbnail = data.find((res) => res.thumbnail !== '');
           if (cardWithThumbnail) {
             data = data.filter((item) => item !== cardWithThumbnail);

@@ -223,6 +223,123 @@ main .fs-hub {
   font-weight: 400;
 }
 
+.fs-layout .fs-filter-option-description {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  column-gap: 4px;
+}
+
+.fs-layout .fs-filter-option-description > label:not(.fs-filter-option-count) {
+  display: inline;
+  margin: 0;
+  font: inherit;
+  cursor: pointer;
+}
+
+.fs-layout .fs-filter-description-tooltip {
+  display: inline-flex;
+  position: absolute;
+  line-height: 0;
+}
+
+.fs-layout .fs-filter-description-info {
+  display: none;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+  height: 14px;
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  transform: translateY(1px);
+}
+
+.fs-layout .fs-filter-description-info .icon,
+.fs-layout .fs-filter-description-info .icon img {
+  width: 14px;
+  height: 14px;
+}
+
+.fs-layout .fs-filter-description-text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (min-width: 1024px) {
+  .fs-layout .fs-filter-description-tooltip {
+    position: relative;
+  }
+
+  .fs-layout .fs-filter-description-info {
+    display: inline-flex;
+  }
+
+  .fs-layout .fs-filter-description-text {
+    z-index: 11;
+    top: auto;
+    bottom: 100%;
+    left: 50%;
+    width: max-content;
+    max-width: 155px;
+    height: auto;
+    margin: 0 0 2px;
+    padding: 4px 9px 5px 10px;
+    overflow: visible;
+    border-radius: 4px;
+    background: var(--non-spectrum-dim-gray);
+    color: var(--spectrum-gray-50);
+    font-family: var(--body-font-family);
+    font-size: var(--spectrum-font-size-50);
+    font-weight: normal;
+    line-height: var(--spectrum-line-height-xs);
+    text-align: left;
+    text-transform: none;
+    transform: translateX(-50%);
+    visibility: hidden;
+    clip: auto;
+    white-space: normal;
+  }
+
+  .fs-layout .fs-filter-description-text::after {
+    position: absolute;
+    top: 100%;
+    left: calc(50% - 4px);
+    border: 4px solid transparent;
+    border-top-color: var(--non-spectrum-dim-gray);
+    content: '';
+  }
+
+  .fs-layout .fs-filter-description-tooltip.is-pinned .fs-filter-description-text {
+    visibility: visible;
+  }
+
+  .fs-layout
+    .fs-filters:not(:has(.fs-filter-description-tooltip.is-pinned))
+    .fs-filter-description-tooltip:not(.is-dismissed):focus-within
+    .fs-filter-description-text,
+  .fs-layout
+    .fs-filters:not(
+      :has(.fs-filter-description-tooltip.is-pinned),
+      :has(.fs-filter-description-tooltip:not(.is-dismissed):focus-within)
+    )
+    .fs-filter-description-tooltip:not(.is-dismissed):hover
+    .fs-filter-description-text {
+    visibility: visible;
+  }
+}
+
 /* ---------- Filter loading states ---------- */
 .fs-layout .fs-filter-group.is-filter-loading .fs-filter-option-count {
   opacity: 0.45;
