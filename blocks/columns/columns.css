@@ -59,6 +59,10 @@
   width: 100%;
 }
 
+.columns.block.table-text-alignment-top > div > div:has(:where(h2, h3, h4, h5, h6)) {
+  padding-top: 4px;
+}
+
 .columns.block.columns-enhanced > div > div {
   min-width: 0;
   overflow-wrap: anywhere;
@@ -146,6 +150,10 @@
   }
 }
 
+.columns.block.table-text-alignment-top > div > div div[data-aue-type^='richtext']:has(:where(h2, h3, h4, h5, h6)) {
+  padding-top: 0;
+}
+
 .columns.block.columns-enhanced > div > div [data-aue-type^='richtext'],
 .columns.block.columns-enhanced.b-alt-row > div > div > div[data-aue-type^='richtext'] {
   min-width: 0;
@@ -169,6 +177,10 @@
   > div
   [data-aue-type^='richtext'] {
   padding: 0;
+}
+
+.columns.block.columns-enhanced.table-text-alignment-top > div > div:has(:where(h2, h3, h4, h5, h6)) {
+  padding-top: 4px;
 }
 
 .columns.columns-style-row-bg-ffeceb {
