@@ -315,7 +315,7 @@ const prepareExclusionQuery = (cardIdsToExclude) => {
 // Find the interests that are not present in the target data
 async function findEmptyFilters(targetCriteriaId, profileInterests = []) {
   const resp = await defaultAdobeTargetClient.getTargetData(targetCriteriaId);
-  const data = resp?.data || [];
+  const data = filterTargetEventPromoCards(resp?.data || []);
 
   return profileInterests.filter((interest) => !data.some(({ product }) => product.split(',').includes(interest)));
 }
