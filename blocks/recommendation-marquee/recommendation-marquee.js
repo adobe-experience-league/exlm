@@ -268,7 +268,7 @@ async function findEmptyFilters(targetCriteriaId, profileInterests = []) {
   const removeFilters = [];
   const resp = await defaultAdobeTargetClient.getTargetData(targetCriteriaId);
   if (resp?.data) {
-    const { data } = resp;
+    const data = filterTargetEventPromoCards(resp.data);
     profileInterests.forEach((interest) => {
       let includesProfileInterest = false;
       for (let i = 0; i < data?.length ? data.length : 0; i += 1) {
