@@ -750,6 +750,10 @@ async function loadEager(doc) {
   decorateTemplateAndTheme();
   const main = doc.querySelector('main');
   if (main) {
+    if (isHomePage && getPathDetails().lang === 'en' && isFeatureEnabled('search-home')) {
+      const { prepareSearchHome } = await import('./search-home/search-home-bootstrap.js');
+      await prepareSearchHome(main);
+    }
     // Site-wide banner is global chrome — skip in product embed iframes.
     if (!embedMode) buildPreMain(main);
     decorateMain(main);
