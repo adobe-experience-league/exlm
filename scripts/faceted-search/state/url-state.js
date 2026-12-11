@@ -1,4 +1,5 @@
 import { xssSanitizeQueryParamValue } from '../../scripts.js';
+import { encodeFacetValues } from '../../coveo-headless/facet-fragment.js';
 
 function isFilterHash(hash) {
   const raw = hash.replace(/^#/, '');
@@ -10,7 +11,8 @@ export function migrateLegacyCourseUrlParams() {
   const params = new URLSearchParams(window.location.search);
   const rawHash = window.location.hash.replace(/^#/, '');
   const keepAnchor = rawHash && !isFilterHash(window.location.hash) ? rawHash : '';
-  const hashParams = new URLSearchParams(keepAnchor ? '' : rawHash);
+  // Keep existing hash segments as written; URLSearchParams would re-serialize spaces as "+".
+  const segments = keepAnchor ? [] : rawHash.split('&').filter(Boolean);
   let changed = false;
   Object.entries({ product: 'el_product', level: 'el_level' }).forEach(([param, facet]) => {
     if (!params.has(param)) return;
@@ -18,16 +20,16 @@ export function migrateLegacyCourseUrlParams() {
     params.delete(param);
     changed = true;
     const key = `f-${facet}`;
-    if (hashParams.has(key)) return;
+    if (segments.some((segment) => segment.split('=')[0] === key)) return;
     const values = raw
       .split(',')
       .map((value) => xssSanitizeQueryParamValue(value.trim()))
       .filter(Boolean);
-    if (values.length) hashParams.set(key, values.join(','));
+    if (values.length) segments.push(`${key}=${encodeFacetValues(values)}`);
   });
   if (!changed) return;
   const search = params.toString();
-  const filterFragment = hashParams.toString();
+  const filterFragment = segments.join('&');
   // Filter state takes precedence over a bare anchor when both cannot be retained.
   const fragment = filterFragment || keepAnchor;
   window.history.replaceState(

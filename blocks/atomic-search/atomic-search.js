@@ -28,8 +28,17 @@ import loadCoveoToken from '../../scripts/data-service/coveo/coveo-token-service
 import { pushPageDataLayer } from '../../scripts/analytics/lib-analytics.js';
 import { buildCaptionElContentTypeResourceBundle } from './components/atomic-facet-engine-helpers.js';
 import { COVEO_EXCLUDE_STALE_UPCOMING_AQ } from '../../scripts/browse-card/browse-cards-constants.js';
+import { normalizeFacetFragment } from '../../scripts/coveo-headless/facet-fragment.js';
 
 let placeholders = {};
+
+/** Atomic reads facet values with decodeURIComponent, so a form-encoded space ("+") would stay a literal plus. */
+function normalizeFacetSpacesInHash() {
+  const rawHash = window.location.hash.slice(1);
+  const hash = normalizeFacetFragment(rawHash);
+  if (hash === rawHash) return;
+  window.history.replaceState(window.history.state, '', `${window.location.pathname}${window.location.search}#${hash}`);
+}
 
 /**
  * Some search entry points (e.g. the community platform's native search box) send Coveo's raw
@@ -71,6 +80,9 @@ function normalizeContentTypeHash() {
 }
 
 export default function decorate(block) {
+  normalizeFacetSpacesInHash();
+  // Capture phase runs before Atomic's own hashchange sync for in-page links and Back/Forward.
+  window.addEventListener('hashchange', normalizeFacetSpacesInHash, true);
   normalizeContentTypeHash();
   const renderAtomicShimmer = (insertBefore) => {
     const skeletonWrapper = htmlToElement(`<div class="atomic-search-load-skeleton">
