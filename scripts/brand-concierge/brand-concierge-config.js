@@ -1,5 +1,7 @@
 import fetchSiteConfig from '../config.js';
 
+export const BRAND_CONCIERGE_SEARCH_NAMESPACE = 'exl-bc-search-home';
+
 /**
  * Reads a resolved CSS custom property from ExL's root styles.
  * @param {string} name
@@ -546,7 +548,7 @@ function mergeLocaleArrays(englishArrays = {}, localeArrays = {}) {
  * @param {string|null} pageLangKey
  * @returns {object}
  */
-function buildBrandConciergeConfig(english, locale, pageLangKey) {
+function buildBrandConciergeConfig(english, locale, pageLangKey, namespace) {
   return {
     ...brandConciergeConfig,
     ui: deepMerge(english.ui, locale.ui),
@@ -558,6 +560,7 @@ function buildBrandConciergeConfig(english, locale, pageLangKey) {
     metadata: {
       ...brandConciergeConfig.metadata,
       language: locales[pageLangKey] || brandConciergeConfig.metadata.language,
+      namespace: namespace || brandConciergeConfig.metadata.namespace,
     },
   };
 }
@@ -568,7 +571,7 @@ function buildBrandConciergeConfig(english, locale, pageLangKey) {
  * @param {string} [lang]
  * @returns {Promise<object|null>}
  */
-export async function loadBrandConciergeConfig(lang) {
+export async function loadBrandConciergeConfig(lang, { namespace } = {}) {
   await loadLocales();
   const key = getLocaleKey(lang);
 
@@ -622,7 +625,7 @@ export async function loadBrandConciergeConfig(lang) {
     }
   }
 
-  return buildBrandConciergeConfig(english, locale, appliedKey === key ? key : null);
+  return buildBrandConciergeConfig(english, locale, appliedKey === key ? key : null, namespace);
 }
 
 /**

@@ -612,7 +612,8 @@ dialog.bc-dialog[data-type='drawer'].exl-dialog-expanded {
   max-width: 1280px;
 }
 
-.bc-dialog #brand-concierge-mount {
+.bc-dialog #brand-concierge-mount,
+#brand-concierge-mount.bc-inline-mount {
   position: relative;
   width: 100%;
   height: 100%;

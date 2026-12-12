@@ -46,6 +46,15 @@ filters, relevance sort by default, and pagination — no list/grid switcher. On
 their descriptions via info icons. Course presets land with EXLM-5958. Unsupported content types throw an explicit error.
 The lower-level configuration API remains available for custom sources and renderers.
 
+Collection sources accept an optional `matchesKeyword(item, normalizedKeyword)` predicate. By default,
+keyword filtering matches the title and description as before; semantic sources can provide their own predicate
+to preserve provider-ranked results. Custom controller configurations may set `clearKeywordOnClear: false`
+to keep the keyword when clearing filters; the default clears it.
+Custom configurations can use `beforeApply({ store, state, action })` to reconcile dependent filters before a
+store change is sent to the source. Use silent store updates in this hook. `deferSourceInitialization: true`
+returns the controller before its source finishes initializing; callers must handle the returned `ready` promise.
+By default, controller creation still waits for the source.
+
 The `course` preset shows Status only to signed-in users when filters are enabled. Status filters loaded courses locally
 and updates Product/Level counts. Multiple statuses use OR; selections support removable active-filter tags and Clear filters.
 Personalized counts cover loaded results matching the current search and Product/Level selections, not the full Coveo dataset

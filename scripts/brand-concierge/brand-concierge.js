@@ -1,8 +1,10 @@
 // eslint-disable-next-line import/no-cycle
-import { getConfig, getPathDetails } from '../scripts.js';
+import { getConfig, getPathDetails, isHomePage } from '../scripts.js';
 import { loadScript, decorateIcon } from '../lib-franklin.js';
 import { openDrawer } from '../dialog/dialog.js';
+import isFeatureEnabled from '../utils/feature-flag-utils.js';
 import {
+  BRAND_CONCIERGE_SEARCH_NAMESPACE,
   loadBrandConciergeConfig,
   getBrandConciergeDatastreamId,
   SUPPORTED_LOCALES,
@@ -49,6 +51,7 @@ const BC_EVENT_QUERY_SUBMITTED = 'query:submitted';
 const BC_EVENT_RESPONSE_STARTED = 'response:started';
 const BC_EVENT_RESPONSE_COMPLETED = 'response:completed';
 const BC_EVENT_HISTORY_CLEARED = 'history:cleared';
+const BC_SEARCH_ACK_TIMEOUT_MS = 8000;
 
 const SCROLL_EVENT_TYPES = new Set([BC_EVENT_PROMPT_CLICKED, BC_EVENT_QUERY_SUBMITTED, BC_EVENT_RESPONSE_STARTED]);
 
@@ -98,6 +101,11 @@ let initPromise = null;
 let initResolve = null;
 let initReject = null;
 let initStarted = false;
+let drawerReturnFocusTarget = null;
+let searchGeneration = 0;
+let pendingSearchSubmission = null;
+let searchSubmissionAmbiguous = false;
+const clientEventListeners = new Set();
 
 function loadBrandConciergeStylesheet() {
   const href = `${window.hlx.codeBasePath}/scripts/brand-concierge/brand-concierge.css`;
@@ -302,15 +310,14 @@ function focusBcChatInputWhenReady(mount) {
 }
 
 /**
- * Waits for BC chat input, optionally sets value and submits.
+ * Waits for the BC chat input to be mounted.
  * @param {HTMLElement} mount
- * @param {string} [query]
- * @returns {Promise<void>}
+ * @returns {Promise<HTMLElement>}
  */
-function prepareBcChatInput(mount, query) {
-  if (!mount) return Promise.resolve();
+function waitForBcChatInput(mount) {
+  if (!mount) return Promise.reject(new Error('Brand Concierge mount is unavailable.'));
 
-  return new Promise((resolve) => {
+  return new Promise((resolve, reject) => {
     let timeoutId;
     let obs;
 
@@ -322,20 +329,8 @@ function prepareBcChatInput(mount, query) {
     const tryPrepare = () => {
       const input = mount.querySelector('.chat-input--input');
       if (!input || !document.contains(input)) return false;
-
-      if (query) {
-        input.value = query;
-        input.dispatchEvent(new Event('input', { bubbles: true }));
-        const submitBtn = mount.querySelector('.submit-button');
-        if (submitBtn && typeof submitBtn.click === 'function') {
-          submitBtn.click();
-        }
-      } else if (typeof input.focus === 'function') {
-        input.focus({ preventScroll: true });
-      }
-
       cleanup();
-      resolve();
+      resolve(input);
       return true;
     };
 
@@ -347,9 +342,204 @@ function prepareBcChatInput(mount, query) {
     obs.observe(mount, { childList: true, subtree: true });
     timeoutId = window.setTimeout(() => {
       cleanup();
-      resolve();
-    }, 8000);
+      reject(new Error('Brand Concierge chat input did not become available.'));
+    }, BC_SEARCH_ACK_TIMEOUT_MS);
   });
+}
+
+/**
+ * Waits for BC chat input and focuses it.
+ * @param {HTMLElement} mount
+ * @returns {Promise<void>}
+ */
+async function prepareBcChatInput(mount) {
+  const input = await waitForBcChatInput(mount);
+  input.focus?.({ preventScroll: true });
+}
+
+function rejectPendingSearchSubmission(reason) {
+  if (!pendingSearchSubmission) return;
+  searchSubmissionAmbiguous = true;
+  window.clearTimeout(pendingSearchSubmission.timeoutId);
+  pendingSearchSubmission.reject(reason);
+  pendingSearchSubmission = null;
+}
+
+function getEventIdentifier(value) {
+  return typeof value === 'string' && value.length <= 200 ? value : undefined;
+}
+
+/**
+ * Publishes only lifecycle metadata; SDK payloads and answer content stay inside the client.
+ * @param {object} event
+ */
+function publishBrandConciergeEvent(event) {
+  const normalized = {
+    eventType: event.eventType,
+    ...(getEventIdentifier(event.data?.conversationId)
+      ? { conversationId: getEventIdentifier(event.data.conversationId) }
+      : {}),
+    ...(getEventIdentifier(event.data?.interactionId)
+      ? { interactionId: getEventIdentifier(event.data.interactionId) }
+      : {}),
+  };
+  clientEventListeners.forEach((listener) => {
+    try {
+      listener(normalized);
+    } catch (e) {
+      warn('Brand Concierge lifecycle listener failed', e?.message || e);
+    }
+  });
+}
+
+/**
+ * Subscribes to sanitized Brand Concierge lifecycle events.
+ * @param {(event: {eventType: string, conversationId?: string, interactionId?: string}) => void} listener
+ * @returns {() => void}
+ */
+export function subscribeBrandConciergeEvents(listener) {
+  if (typeof listener !== 'function') {
+    throw new TypeError('Brand Concierge event listener must be a function.');
+  }
+  clientEventListeners.add(listener);
+  return () => clientEventListeners.delete(listener);
+}
+
+/**
+ * Mounts the existing Concierge client in a page-owned inline host.
+ * @param {HTMLElement} host
+ * @returns {Promise<void>}
+ */
+export async function mountBrandConciergeInline(host) {
+  if (!(host instanceof HTMLElement)) {
+    throw new TypeError('Brand Concierge inline host must be an HTMLElement.');
+  }
+  // eslint-disable-next-line no-use-before-define -- initialized below with optional search namespace
+  await initBrandConcierge({ namespace: BRAND_CONCIERGE_SEARCH_NAMESPACE });
+  // eslint-disable-next-line no-use-before-define -- mount is created by initialization below
+  const mount = getBrandConciergeMount();
+  if (!mount) throw new Error('Brand Concierge did not create its client mount.');
+  if (drawerHandle?.element.open) drawerHandle.element.close();
+  host.append(mount);
+  mount.classList.add('bc-inline-mount');
+}
+
+/**
+ * Submits a query and resolves only after the Web Client acknowledges it.
+ * @param {string} query
+ * @returns {Promise<void>}
+ */
+export async function submitBrandConciergeQuery(query) {
+  const normalizedQuery = typeof query === 'string' ? query.trim() : '';
+  if (!normalizedQuery) throw new TypeError('Brand Concierge query must not be empty.');
+  if (searchSubmissionAmbiguous) {
+    throw new Error('Brand Concierge submission state is uncertain. Reload the page before trying again.');
+  }
+
+  // eslint-disable-next-line no-use-before-define -- initialized below with optional search namespace
+  await initBrandConcierge({ namespace: BRAND_CONCIERGE_SEARCH_NAMESPACE });
+  // eslint-disable-next-line no-use-before-define -- mount is created by initialization below
+  const mount = getBrandConciergeMount();
+  const input = await waitForBcChatInput(mount);
+  const submitButton = mount.querySelector('.submit-button');
+  if (!submitButton || typeof submitButton.click !== 'function') {
+    throw new Error('Brand Concierge submit button is unavailable.');
+  }
+
+  const generation = searchGeneration + 1;
+  searchGeneration = generation;
+  rejectPendingSearchSubmission(new Error('Brand Concierge submission was superseded.'));
+  if (searchSubmissionAmbiguous) {
+    throw new Error('Brand Concierge submission state is uncertain. Reload the page before trying again.');
+  }
+
+  await new Promise((resolve, reject) => {
+    const timeoutId = window.setTimeout(() => {
+      if (pendingSearchSubmission?.generation !== generation) return;
+      pendingSearchSubmission = null;
+      searchSubmissionAmbiguous = true;
+      reject(new Error('Brand Concierge did not acknowledge the submitted query.'));
+    }, BC_SEARCH_ACK_TIMEOUT_MS);
+    pendingSearchSubmission = {
+      generation,
+      resolve,
+      reject,
+      timeoutId,
+    };
+
+    input.value = normalizedQuery;
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+    submitButton.click();
+  });
+}
+
+/**
+ * Resets the search-owned Concierge history without touching other namespaces or storage keys.
+ * @returns {Promise<void>}
+ */
+export async function resetBrandConciergeSearchConversation() {
+  // eslint-disable-next-line no-use-before-define -- initialized below with optional search namespace
+  await initBrandConcierge({ namespace: BRAND_CONCIERGE_SEARCH_NAMESPACE });
+  if (activeConfig?.metadata?.namespace !== BRAND_CONCIERGE_SEARCH_NAMESPACE) {
+    throw new Error('The active Brand Concierge conversation is not owned by search.');
+  }
+
+  searchGeneration += 1;
+  rejectPendingSearchSubmission(new Error('Brand Concierge search conversation was reset.'));
+  const concierge = window.adobe?.concierge;
+  if (typeof concierge?.clearHistory !== 'function') {
+    throw new Error('Brand Concierge cannot safely reset the search-owned conversation.');
+  }
+  // eslint-disable-next-line no-use-before-define -- mount is created by initialization below
+  await waitForBcChatInput(getBrandConciergeMount());
+  const hasSavedHistory = Object.keys(localStorage).some(
+    (key) => key === BC_STORAGE_METADATA_KEY || key.startsWith(BC_STORAGE_TRANSCRIPT_PREFIX),
+  );
+  if (!bcHasMessage && !bcConversationId && !hasSavedHistory) {
+    await concierge.clearHistory();
+    return;
+  }
+
+  await new Promise((resolve, reject) => {
+    let unsubscribe;
+    let timeoutId;
+    const cleanup = () => {
+      window.clearTimeout(timeoutId);
+      unsubscribe();
+    };
+    timeoutId = window.setTimeout(() => {
+      cleanup();
+      reject(new Error('Brand Concierge did not acknowledge the history reset.'));
+    }, BC_SEARCH_ACK_TIMEOUT_MS);
+    unsubscribe = subscribeBrandConciergeEvents((event) => {
+      if (event.eventType !== BC_EVENT_HISTORY_CLEARED) return;
+      cleanup();
+      resolve();
+    });
+    try {
+      Promise.resolve(concierge.clearHistory()).catch((cause) => {
+        cleanup();
+        reject(cause);
+      });
+    } catch (cause) {
+      cleanup();
+      reject(cause);
+    }
+  });
+  // eslint-disable-next-line no-use-before-define -- resets the existing SDK client in place
+  await concierge.bootstrap(getBootstrapOptions());
+  // eslint-disable-next-line no-use-before-define -- mount is created by initialization below
+  const mount = getBrandConciergeMount();
+  if (!mount) throw new Error('Brand Concierge mount was lost while resetting the conversation.');
+  scrollToBottomWatcher?.cleanup();
+  // eslint-disable-next-line no-use-before-define -- resets observers on the existing client
+  watchScrollToBottomButton(mount);
+  // eslint-disable-next-line no-use-before-define -- resets observers on the existing client
+  installQuestionPinHandlers(mount);
+  patchBcSparkleIcons(mount);
+  panelDisclaimerObserver?.disconnect();
+  panelDisclaimerObserver = null;
+  watchPanelDisclaimer(mount);
 }
 
 function ensureInitPromise() {
@@ -408,7 +598,7 @@ function expandBottomAskBar() {
  * @param {{ query?: string }} [options]
  * @returns {Promise<void>}
  */
-export async function openBrandConcierge({ query } = {}) {
+export async function openBrandConcierge({ query, returnFocusTo } = {}) {
   if (!initStarted) {
     // Lazy init when header Ask is clicked before delayed.js runs.
     // eslint-disable-next-line no-use-before-define -- initBrandConcierge is defined below; circular entry point
@@ -422,17 +612,34 @@ export async function openBrandConcierge({ query } = {}) {
   const trigger = document.getElementById(TRIGGER_ID);
 
   if (!dialog || !mount) {
-    warn('openBrandConcierge: dialog or mount missing');
-    return;
+    throw new Error('Brand Concierge dialog or mount is unavailable.');
   }
 
+  const dialogBody = dialog.querySelector('.exl-dialog-body');
+  if (!dialogBody) throw new Error('Brand Concierge drawer body is unavailable.');
+  dialogBody.append(mount);
+  mount.classList.remove('bc-inline-mount');
+  drawerReturnFocusTarget = returnFocusTo instanceof HTMLElement ? returnFocusTo : null;
   dialog.showModal();
   trigger?.setAttribute('aria-expanded', 'true');
   if (document.body.dataset.bcEntry === 'bottom-ask-bar') {
     collapseBottomAskBar();
   }
   pushBcInteractionEvent('bc widget open');
-  await prepareBcChatInput(mount, query?.trim() || undefined);
+  if (query?.trim()) {
+    if (activeConfig?.metadata?.namespace === BRAND_CONCIERGE_SEARCH_NAMESPACE) {
+      await submitBrandConciergeQuery(query);
+    } else {
+      const input = await waitForBcChatInput(mount);
+      const submitButton = mount.querySelector('.submit-button');
+      if (!submitButton) throw new Error('Brand Concierge submit button is unavailable.');
+      input.value = query.trim();
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+      submitButton.click();
+    }
+  } else {
+    await prepareBcChatInput(mount);
+  }
 }
 
 function observeEntryImpression(element) {
@@ -829,6 +1036,15 @@ function scheduleScrollAfterSuggestion(mount) {
 
 function handleBrandConciergeClientEvent(event) {
   if (!event?.eventType) return;
+  if (!(searchSubmissionAmbiguous && event.eventType === BC_EVENT_QUERY_SUBMITTED)) {
+    publishBrandConciergeEvent(event);
+  }
+
+  if (event.eventType === BC_EVENT_QUERY_SUBMITTED && pendingSearchSubmission) {
+    window.clearTimeout(pendingSearchSubmission.timeoutId);
+    pendingSearchSubmission.resolve();
+    pendingSearchSubmission = null;
+  }
 
   if (event.eventType === BC_EVENT_HISTORY_CLEARED) {
     resetBcConversationTracking();
@@ -1203,6 +1419,8 @@ function createMountPoint() {
       trigger.setAttribute('aria-expanded', 'false');
       expandBottomAskBar();
       pushBcInteractionEvent(bcHasMessage ? 'bc widget close with message' : 'bc widget close without message');
+      if (drawerReturnFocusTarget?.isConnected) drawerReturnFocusTarget.focus();
+      drawerReturnFocusTarget = null;
     },
   });
 
@@ -1222,7 +1440,11 @@ function createMountPoint() {
 
   clearBtn.addEventListener('click', () => {
     pushBcInteractionEvent('bc widget clear');
-    clearBrandConciergeConversation().catch((e) => warn('Clear conversation failed', e?.message || e));
+    const clear =
+      activeConfig?.metadata?.namespace === BRAND_CONCIERGE_SEARCH_NAMESPACE
+        ? resetBrandConciergeSearchConversation
+        : clearBrandConciergeConversation;
+    clear().catch((e) => warn('Clear conversation failed', e?.message || e));
   });
 
   return dialog;
@@ -1301,6 +1523,10 @@ export function destroyBrandConcierge() {
   bcConversationId = null;
   bcMessageNumber = 0;
   bcHasMessage = false;
+  searchGeneration += 1;
+  rejectPendingSearchSubmission(new Error('Brand Concierge was destroyed.'));
+  clientEventListeners.clear();
+  drawerReturnFocusTarget = null;
   initPromise = null;
   initResolve = null;
   initReject = null;
@@ -1308,9 +1534,20 @@ export function destroyBrandConcierge() {
   resetBcEntryVariant();
 }
 
-export async function initBrandConcierge() {
+export async function initBrandConcierge({ namespace } = {}) {
+  const resolvedNamespace =
+    namespace ||
+    (isHomePage && getPathDetails().lang === 'en' && isFeatureEnabled('search-home')
+      ? BRAND_CONCIERGE_SEARCH_NAMESPACE
+      : undefined);
   ensureInitPromise();
-  if (initStarted) return initPromise;
+  if (initStarted) {
+    await initPromise;
+    if (resolvedNamespace && activeConfig?.metadata?.namespace !== resolvedNamespace) {
+      throw new Error('Brand Concierge initialized with a different conversation namespace.');
+    }
+    return initPromise;
+  }
   initStarted = true;
 
   try {
@@ -1318,7 +1555,7 @@ export async function initBrandConcierge() {
 
     const { bcAlloySdkUrl, bcDatastreamId, bcOrgId, bcWebClientUrl, bcEdgeDomain } = getConfig();
     activeLang = getPathDetails().lang;
-    activeConfig = await loadBrandConciergeConfig(activeLang);
+    activeConfig = await loadBrandConciergeConfig(activeLang, { namespace: resolvedNamespace });
     // If the English base sheet can't load, skip mounting rather than render an empty widget.
     if (!activeConfig) {
       cssLinkEl?.remove();
