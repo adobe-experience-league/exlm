@@ -206,6 +206,52 @@ export function createGateway({ config, cortex, community, fetchImpl = fetch }) 
       clearTimeout(timer);
     }
   });
+  // Local-preview voice: forward call starts to the loopback voice service. The room token is returned
+  // as-is and never logged; the service, not the browser, decides who the caller is.
+  if (config.voiceOrigin) {
+    const voiceOrigin = localOrigin(config.voiceOrigin);
+    app.post('/api/voice/session', async (req, res) => {
+      const requestId = randomUUID();
+      try {
+        const upstream = await fetchImpl(`${voiceOrigin}/api/voice/session`, {
+          method: 'POST',
+          redirect: 'error',
+          signal: AbortSignal.timeout(config.timeoutMs),
+        });
+        if (!upstream.ok) {
+          failure(res, 'UPSTREAM_UNAVAILABLE', requestId);
+          return;
+        }
+        res.set('Cache-Control', 'no-store').json(await upstream.json());
+      } catch {
+        failure(res, 'UPSTREAM_UNAVAILABLE', requestId);
+      }
+    });
+    // The page hands the Brand Concierge's summary to the voice session that is waiting for it.
+    app.post('/api/voice/answer', async (req, res) => {
+      const requestId = randomUUID();
+      try {
+        const upstream = await fetchImpl(`${voiceOrigin}/api/voice/answer`, {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ context_id: req.body?.context_id, text: req.body?.text }),
+          redirect: 'error',
+          signal: AbortSignal.timeout(config.timeoutMs),
+        });
+        if (upstream.status === 400) {
+          failure(res, 'INVALID_INPUT', requestId);
+          return;
+        }
+        if (!upstream.ok) {
+          failure(res, 'UPSTREAM_UNAVAILABLE', requestId);
+          return;
+        }
+        res.sendStatus(204);
+      } catch {
+        failure(res, 'UPSTREAM_UNAVAILABLE', requestId);
+      }
+    });
+  }
   app.use(async (req, res) => {
     if (!['GET', 'HEAD'].includes(req.method) || !safePath(req.originalUrl)) {
       res.sendStatus(404);
@@ -300,7 +346,13 @@ function start() {
   });
   const port = 3418;
   const app = createGateway({
-    config: { port, aemOrigin: 'http://127.0.0.1:3001', preview: true, timeoutMs: 60_000 },
+    config: {
+      port,
+      aemOrigin: 'http://127.0.0.1:3001',
+      voiceOrigin: process.env.VOICE_SERVICE_ORIGIN,
+      preview: true,
+      timeoutMs: 60_000,
+    },
     cortex,
     community,
   });

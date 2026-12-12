@@ -1175,4 +1175,8 @@ export default async function decorate(block) {
     });
     observer.observe(section, { attributes: true, attributeFilter: ['data-section-status'] });
   } else focusInput();
+  // Local-preview voice mode; absent unless the gateway's voice service is running.
+  import('./voice/voice-mount.js')
+    .then((voice) => voice.default(block))
+    .catch(() => {});
 }
