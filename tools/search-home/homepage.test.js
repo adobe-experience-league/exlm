@@ -10,6 +10,7 @@ test('only the English homepage with the feature flag activates search home', ()
   assert.equal(shouldActivateSearchHome({ isHomePage: false, lang: 'en', enabled: true }), false);
   assert.equal(shouldActivateSearchHome({ isHomePage: true, lang: 'de', enabled: true }), false);
   assert.equal(shouldActivateSearchHome({ isHomePage: true, lang: 'en', enabled: true }), true);
+  assert.equal(shouldActivateSearchHome({ isHomePage: true, lang: 'es', enabled: true }), true);
 });
 
 test('search presentation stays compact and reports section state', { timeout: 30000 }, async (t) => {

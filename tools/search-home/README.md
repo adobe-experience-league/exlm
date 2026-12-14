@@ -140,5 +140,16 @@ single focus-highlighted search shell with the Concierge pill's red-to-violet gr
 The redundant floating Concierge Ask a question entry is hidden only on this smart-search experience; inline follow-up and
 drawer reopening remain available. Its large hero collapses when results appear; AI Overview is a flat page section
 with the existing Concierge mount styled to blend into the page, not a separate purple card.
-Autosuggestions are intentionally deferred until a live suggestion
-provider is selected; example questions are not represented as popular or personalized suggestions.
+Preview-only extras (`blocks/search-home/search-home-extras.js`):
+
+- **Recent searches** live in the browser's `localStorage` (`search_home_history`, newest 8). Clicking the box lists them,
+  typing narrows them, and each can be removed or all cleared. Nothing leaves the device.
+- **Suggestions as you type** start at three characters: matching recent searches first, then page titles from the same
+  Cortex search the results use (after a 450 ms pause), keeping only titles that contain every typed word. They are
+  retrieval-based, not popular or personalized suggestions, and there is no profile or next-best-action input yet.
+- **Product shortcut:** when the typed text names a product (or a short alias such as AEP, AEM, CJA), the dropdown's first
+  option is "Go straight to the product: Adobe <name> - Open the documentation hub". Choosing it opens the product's
+  documentation hub in a new tab and leaves the search page as it was. The query-to-URL list is in
+  `scripts/search-home/product-match.js`; a product without a verified hub URL is left out.
+- **Feedback** thumbs under the AI Overview and under the results are stored locally (`search_home_feedback`) and also
+  dispatched as a `search-home:feedback` event on the block. Nothing is sent to a server yet.

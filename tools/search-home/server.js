@@ -279,7 +279,7 @@ export function createGateway({ config, cortex, community, fetchImpl = fetch }) 
       if (
         config.preview &&
         upstream.ok &&
-        ['/', '/en/', '/en'].includes(target.pathname) &&
+        ['/', '/en/', '/en', '/es/', '/es'].includes(target.pathname) &&
         contentType?.includes('text/html')
       ) {
         res.send(addPreviewFlag(await upstream.text()));

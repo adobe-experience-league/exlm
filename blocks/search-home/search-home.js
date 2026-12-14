@@ -8,6 +8,7 @@ import {
   openBrandConcierge,
   subscribeBrandConciergeEvents,
 } from '../../scripts/brand-concierge/brand-concierge.js';
+import mountSearchExtras from './search-home-extras.js';
 
 const GROUPS = [
   { id: 'feature', name: 'Feature' },
@@ -300,6 +301,7 @@ export default async function decorate(block) {
     communityLoading: false,
   };
   let currentQuery = '';
+  const extras = mountSearchExtras(block, { getQuery: () => currentQuery, api });
   let cachedPrimary;
   let generation = 0;
   let requestController;
@@ -1067,6 +1069,7 @@ export default async function decorate(block) {
     const reusePrimary = Boolean(primary && (preservePrimary || primary.query === nextQuery));
     currentQuery = nextQuery;
     if (!currentQuery) return;
+    extras.onSearch(currentQuery);
     generation += 1;
     aiPreparing = true;
     const requestGeneration = generation;

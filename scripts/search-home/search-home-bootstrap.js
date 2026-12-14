@@ -1,5 +1,7 @@
+const SEARCH_HOME_LANGS = ['en', 'es'];
+
 export function shouldActivateSearchHome({ isHomePage, lang, enabled }) {
-  return isHomePage && lang === 'en' && enabled;
+  return isHomePage && SEARCH_HOME_LANGS.includes(lang) && enabled;
 }
 
 export async function prepareSearchHome(main) {

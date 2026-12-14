@@ -750,7 +750,8 @@ async function loadEager(doc) {
   decorateTemplateAndTheme();
   const main = doc.querySelector('main');
   if (main) {
-    if (isHomePage && getPathDetails().lang === 'en' && isFeatureEnabled('search-home')) {
+    const onSearchHome = isHomePage || ['/es', '/es/'].includes(window.location.pathname);
+    if (onSearchHome && ['en', 'es'].includes(getPathDetails().lang) && isFeatureEnabled('search-home')) {
       const { prepareSearchHome } = await import('./search-home/search-home-bootstrap.js');
       await prepareSearchHome(main);
     }
