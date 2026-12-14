@@ -715,7 +715,8 @@ const navDecorator = async (navBlock, decoratorOptions) => {
   }
 
   // Use the configured sign-in check so embedded Community headers include their Community session state.
-  Promise.resolve(decoratorOptions.isUserSignedIn())
+  Promise.resolve()
+    .then(() => decoratorOptions.isUserSignedIn?.() ?? isSignedInUser())
     .then((signedIn) => isPLEligible(signedIn))
     .then((isMember) => {
       if (isMember) {
