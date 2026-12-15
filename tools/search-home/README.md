@@ -3,6 +3,8 @@
 This work is an unfinished, local-only integration. Do not enable the feature in production or expose the gateway
 publicly. Known issues has a clearly labeled, not-connected placeholder tab until the support API is available.
 
+Voice search (mic, `vpctl` install, secrets, run order): see [VOICE.md](./VOICE.md).
+
 The gateway reads `~/.config/exlm-search/.env`. It requires `CORTEX_BASE_URL`, `IMS_BASE_URL`,
 `CORTEX_CLIENT_ID`, `CORTEX_CLIENT_SECRET`, `CORTEX_SERVICE_CODE`, `COMMUNITY_API_BASE_URL`,
 `COMMUNITY_CLIENT_ID`, and `COMMUNITY_CLIENT_SECRET`. Do not copy credentials into this repository.
