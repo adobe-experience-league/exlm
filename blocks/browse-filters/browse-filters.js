@@ -573,6 +573,7 @@ function handleCoveoHeadlessSearch(
     searchInputKeydownHandler,
     searchInputEventHandler,
     clearSearchHandler,
+    batchStateUpdates,
   },
 ) {
   const filterResultsEl = createTag('div', { class: 'browse-filters-results' });
@@ -601,7 +602,15 @@ function handleCoveoHeadlessSearch(
   });
   searchInput.addEventListener('keydown', searchInputKeydownHandler);
   searchInput.addEventListener('input', searchInputEventHandler);
-  window.addEventListener('hashchange', handleUriHash);
+  // Restoring state from the URL (e.g. browser back/forward) must not push new history entries,
+  // otherwise the forward stack is discarded.
+  window.addEventListener('hashchange', () => {
+    if (typeof batchStateUpdates === 'function') {
+      batchStateUpdates(() => handleUriHash(), { replace: true });
+    } else {
+      handleUriHash();
+    }
+  });
   if (window.headlessResultsPerPage) {
     window.addEventListener('resize', () => {
       debounce(50, () => {
