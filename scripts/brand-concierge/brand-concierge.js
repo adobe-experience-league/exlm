@@ -7,6 +7,7 @@ import {
   getBrandConciergeDatastreamId,
   SUPPORTED_LOCALES,
 } from './brand-concierge-config.js';
+import fetchSiteConfig from '../config.js';
 import {
   applyBcEntryChrome,
   BC_ENTRY_EXPERIENCES,
@@ -1316,7 +1317,19 @@ export async function initBrandConcierge() {
   try {
     await loadBrandConciergeStylesheet();
 
-    const { bcAlloySdkUrl, bcDatastreamId, bcOrgId, bcWebClientUrl, bcEdgeDomain } = getConfig();
+    const { bcAlloySdkUrl, bcWebClientUrl, bcEdgeDomain } = getConfig();
+    const siteConfig = await fetchSiteConfig();
+    const bcSettings = siteConfig?.public?.brandConcierge;
+    const bcDatastreamId = bcSettings?.bcDatastreamId ?? bcSettings?.datastreamId ?? siteConfig?.bcDatastreamId;
+    const bcOrgId = bcSettings?.bcOrgId ?? bcSettings?.orgId ?? siteConfig?.bcOrgId;
+    if (
+      typeof bcDatastreamId !== 'string' ||
+      !bcDatastreamId.trim() ||
+      typeof bcOrgId !== 'string' ||
+      !bcOrgId.trim()
+    ) {
+      throw new Error('config is missing public.brandConcierge.bcDatastreamId or bcOrgId');
+    }
     activeLang = getPathDetails().lang;
     activeConfig = await loadBrandConciergeConfig(activeLang);
     // If the English base sheet can't load, skip mounting rather than render an empty widget.
