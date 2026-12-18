@@ -30,6 +30,7 @@ export default async function createFacetedSearch(block, config) {
     groupIds: groups.map(({ id }) => id),
     defaultSort: sortPolicy?.default ?? '',
     initial: { sort: initialSort },
+    clearKeywordOnClear: config.clearKeywordOnClear !== false,
   });
   const { type: sourceType = 'coveo', ...sourceOptions } = config.source || {};
   const sourceContext = { groups, initialSort, pageSize };
@@ -252,6 +253,7 @@ export default async function createFacetedSearch(block, config) {
   cleanups.push(
     store.subscribe((state, action) => {
       try {
+        config.beforeApply?.({ store, state, action });
         const selection = updateSort(state, action);
         const next = store.get();
         if (action === 'filter' || (action === 'keyword' && next.keyword)) {
@@ -329,7 +331,13 @@ export default async function createFacetedSearch(block, config) {
         return instance;
       }
     }
-    await source.init();
+    if (config.deferSourceInitialization) {
+      instance.ready = source.init().catch((error) => {
+        reportError(error);
+        instance.destroy();
+        throw error;
+      });
+    } else await source.init();
   } catch (error) {
     reportError(error);
     instance.destroy();

@@ -1,4 +1,4 @@
-export function createFilterStore({ groupIds, initial = {}, defaultSort = '' }) {
+export function createFilterStore({ groupIds, initial = {}, defaultSort = '', clearKeywordOnClear = true }) {
   let tags = []; // ordered: [{ groupId, value, label }]
   let keyword = initial.keyword || '';
   let sort = initial.sort ?? defaultSort;
@@ -76,7 +76,7 @@ export function createFilterStore({ groupIds, initial = {}, defaultSort = '' }) 
     },
     clear({ silent = false } = {}) {
       tags = [];
-      keyword = '';
+      if (clearKeywordOnClear) keyword = '';
       sort = defaultSort;
       page = 1;
       if (!silent) emit('clear');
