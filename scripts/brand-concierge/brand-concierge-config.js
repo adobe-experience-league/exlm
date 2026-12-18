@@ -254,8 +254,57 @@ const SHEET_BASE_PATH = window.hlx.codeBasePath;
 let locales = {};
 let localesPromise;
 let configLoaded = false;
+let bcPublicConfigPromise;
 
 export const SUPPORTED_LOCALES = new Set();
+
+/**
+ * Returns public Brand Concierge settings.
+ * Uses the config module cache when available, otherwise loads config.json.
+ * @returns {Promise<object>}
+ */
+export async function getBrandConciergePublicConfig() {
+  if (!bcPublicConfigPromise) {
+    bcPublicConfigPromise = (async () => {
+      let publicConfig;
+      try {
+        publicConfig = await fetchSiteConfig();
+      } catch {
+        publicConfig = null;
+      }
+
+      let conciergeSettings = publicConfig?.brandConcierge;
+
+      if (conciergeSettings && typeof conciergeSettings === 'object' && !Array.isArray(conciergeSettings)) {
+        return conciergeSettings;
+      }
+
+      const response = await fetch(`${window.hlx.codeBasePath}/config.json`, {
+        signal: AbortSignal.timeout(5000),
+      });
+      if (!response.ok) {
+        throw new Error(`config request failed: ${response.status}`);
+      }
+      const siteConfig = await response.json();
+      const fallbackPublicConfig = siteConfig?.public;
+      conciergeSettings = fallbackPublicConfig?.brandConcierge;
+
+      if (conciergeSettings && typeof conciergeSettings === 'object' && !Array.isArray(conciergeSettings)) {
+        window.config = fallbackPublicConfig;
+        return conciergeSettings;
+      }
+
+      throw new Error('config is missing public.brandConcierge');
+    })();
+  }
+
+  try {
+    return await bcPublicConfigPromise;
+  } catch (error) {
+    bcPublicConfigPromise = null;
+    throw error;
+  }
+}
 
 function getLocaleKey(lang) {
   if (!configLoaded) return 'en';
@@ -278,8 +327,8 @@ function applyEnglishLocaleFallback() {
 }
 
 async function fetchLocaleConfig() {
-  const config = await fetchSiteConfig();
-  const configuredLocales = config?.public?.brandConcierge?.locales;
+  const settings = await getBrandConciergePublicConfig();
+  const configuredLocales = settings.locales;
   if (!configuredLocales || typeof configuredLocales !== 'object' || Array.isArray(configuredLocales)) {
     throw new Error('config is missing public.brandConcierge.locales');
   }

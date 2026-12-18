@@ -5,9 +5,9 @@ import { openDrawer } from '../dialog/dialog.js';
 import {
   loadBrandConciergeConfig,
   getBrandConciergeDatastreamId,
+  getBrandConciergePublicConfig,
   SUPPORTED_LOCALES,
 } from './brand-concierge-config.js';
-import fetchSiteConfig from '../config.js';
 import {
   applyBcEntryChrome,
   BC_ENTRY_EXPERIENCES,
@@ -1318,10 +1318,9 @@ export async function initBrandConcierge() {
     await loadBrandConciergeStylesheet();
 
     const { bcAlloySdkUrl, bcWebClientUrl, bcEdgeDomain } = getConfig();
-    const siteConfig = await fetchSiteConfig();
-    const bcSettings = siteConfig?.public?.brandConcierge;
-    const bcDatastreamId = bcSettings?.bcDatastreamId ?? bcSettings?.datastreamId ?? siteConfig?.bcDatastreamId;
-    const bcOrgId = bcSettings?.bcOrgId ?? bcSettings?.orgId ?? siteConfig?.bcOrgId;
+    const bcSettings = await getBrandConciergePublicConfig();
+    const bcDatastreamId = bcSettings.bcDatastreamId ?? bcSettings.datastreamId;
+    const bcOrgId = bcSettings.bcOrgId ?? bcSettings.orgId;
     if (
       typeof bcDatastreamId !== 'string' ||
       !bcDatastreamId.trim() ||
