@@ -254,7 +254,6 @@ const SHEET_BASE_PATH = window.hlx.codeBasePath;
 let locales = {};
 let localesPromise;
 let configLoaded = false;
-let bcPublicConfigPromise;
 
 export const SUPPORTED_LOCALES = new Set();
 
@@ -264,46 +263,14 @@ export const SUPPORTED_LOCALES = new Set();
  * @returns {Promise<object>}
  */
 export async function getBrandConciergePublicConfig() {
-  if (!bcPublicConfigPromise) {
-    bcPublicConfigPromise = (async () => {
-      let publicConfig;
-      try {
-        publicConfig = await fetchSiteConfig();
-      } catch {
-        publicConfig = null;
-      }
+  const publicConfig = await fetchSiteConfig();
+  const conciergeSettings = publicConfig?.brandConcierge;
 
-      let conciergeSettings = publicConfig?.brandConcierge;
-
-      if (conciergeSettings && typeof conciergeSettings === 'object' && !Array.isArray(conciergeSettings)) {
-        return conciergeSettings;
-      }
-
-      const response = await fetch(`${window.hlx.codeBasePath}/config.json`, {
-        signal: AbortSignal.timeout(5000),
-      });
-      if (!response.ok) {
-        throw new Error(`config request failed: ${response.status}`);
-      }
-      const siteConfig = await response.json();
-      const fallbackPublicConfig = siteConfig?.public;
-      conciergeSettings = fallbackPublicConfig?.brandConcierge;
-
-      if (conciergeSettings && typeof conciergeSettings === 'object' && !Array.isArray(conciergeSettings)) {
-        window.config = fallbackPublicConfig;
-        return conciergeSettings;
-      }
-
-      throw new Error('config is missing public.brandConcierge');
-    })();
+  if (conciergeSettings && typeof conciergeSettings === 'object' && !Array.isArray(conciergeSettings)) {
+    return conciergeSettings;
   }
 
-  try {
-    return await bcPublicConfigPromise;
-  } catch (error) {
-    bcPublicConfigPromise = null;
-    throw error;
-  }
+  throw new Error('config is missing public.brandConcierge');
 }
 
 function getLocaleKey(lang) {

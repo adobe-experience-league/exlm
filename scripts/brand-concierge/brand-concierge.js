@@ -1319,8 +1319,7 @@ export async function initBrandConcierge() {
 
     const { bcAlloySdkUrl, bcWebClientUrl, bcEdgeDomain } = getConfig();
     const bcSettings = await getBrandConciergePublicConfig();
-    const bcDatastreamId = bcSettings.bcDatastreamId ?? bcSettings.datastreamId;
-    const bcOrgId = bcSettings.bcOrgId ?? bcSettings.orgId;
+    const { bcDatastreamId, bcOrgId } = bcSettings;
     if (
       typeof bcDatastreamId !== 'string' ||
       !bcDatastreamId.trim() ||
