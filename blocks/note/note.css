@@ -28,6 +28,13 @@
   }
 }
 
+/* UE richtext wraps description in <p>; global p/li use --exlm-font-size-content (body-l).
+   Pin body copy to the same size as .note so plain-cell and richtext Notes match (EXLM-4613). */
+.note :is(p, li, dd, dt) {
+  font-size: var(--spectrum-body-size-m);
+  line-height: inherit; /* match .note; avoid hardcoding 25.6px next to a tokenized font-size */
+}
+
 .note div a {
   font-size: var(--spectrum-body-size-m);
 }
