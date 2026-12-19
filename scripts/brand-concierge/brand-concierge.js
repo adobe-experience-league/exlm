@@ -23,6 +23,7 @@ const ALLOY_INSTANCE_NAME = 'alloyBC';
 const MOUNT_SELECTOR = '#brand-concierge-mount';
 const DIALOG_ID = 'bc-dialog';
 const TRIGGER_ID = 'bc-trigger';
+const BC_CONTINUE_PARAM = 'bc-continue';
 const BOTTOM_ASK_BAR_ID = 'bc-bottom-ask-bar';
 const HEADER_CLEAR_ID = 'bc-header-clear';
 const PANEL_DISCLAIMER_ID = 'bc-panel-disclaimer';
@@ -862,6 +863,48 @@ function handleBrandConciergeClientEvent(event) {
   scheduleScrollAfterSuggestion(mount);
 }
 
+function markConversationLink({ url, element, modifiers, linkType }) {
+  if (!element?.closest('.chat-history') || url.origin !== window.location.origin) return;
+  if (!element.closest('.concierge-message, .citations-section, .bc-multimodal-carousel')) return;
+  if (url.protocol !== 'https:' && url.protocol !== 'http:') return;
+
+  const anchor = element.closest('a[href]');
+  if (anchor) {
+    if (anchor.hasAttribute('download') || modifiers.altKey) return;
+    if (anchor.target.toLowerCase() !== '_blank' && !modifiers.ctrlKey && !modifiers.metaKey && modifiers.button !== 1)
+      return;
+  } else if (linkType !== 'card') {
+    return;
+  }
+
+  const originalHref = url.href;
+  url.searchParams.set(BC_CONTINUE_PARAM, '1');
+  if (anchor) {
+    // Let native navigation use the marked URL without leaving it on the response link.
+    window.setTimeout(() => {
+      if (anchor.href === url.href) anchor.href = originalHref;
+    });
+  }
+}
+
+function markMiddleClick(event) {
+  if (event.button !== 1) return;
+  const anchor = event.target.closest('a[href]');
+  if (!anchor || !URL.canParse(anchor.href)) return;
+
+  const url = new URL(anchor.href);
+  markConversationLink({ url, element: anchor, modifiers: event });
+  if (url.href !== anchor.href) anchor.href = url.href;
+}
+
+function consumeConversationLink() {
+  const url = new URL(window.location.href);
+  if (url.searchParams.get(BC_CONTINUE_PARAM) !== '1') return false;
+  url.searchParams.delete(BC_CONTINUE_PARAM);
+  window.history.replaceState(window.history.state, '', url);
+  return true;
+}
+
 function getBootstrapOptions() {
   // UI strings are rendered by ExL, not by the third-party BC SDK.
   const { stickySession = false, ui: _ui, ...stylingConfigurations } = activeConfig;
@@ -872,6 +915,7 @@ function getBootstrapOptions() {
     selector: MOUNT_SELECTOR,
     stickySession,
     onEvent: handleBrandConciergeClientEvent,
+    onLinkClick: markConversationLink,
   };
 }
 
@@ -1183,6 +1227,7 @@ function createMountPoint() {
 
   const mount = document.createElement('div');
   mount.id = 'brand-concierge-mount';
+  mount.addEventListener('auxclick', markMiddleClick);
 
   const clearBtn = document.createElement('button');
   clearBtn.id = HEADER_CLEAR_ID;
@@ -1249,7 +1294,7 @@ async function configureWebSdk(bcDatastreamId, bcOrgId, bcEdgeDomain) {
 function bootstrapWebClient() {
   if (typeof window.adobe?.concierge?.bootstrap !== 'function') {
     warn('bootstrap not available — confirm the datastream is enabled for Brand Concierge');
-    return;
+    return null;
   }
 
   log('bootstrap called', {
@@ -1257,7 +1302,7 @@ function bootstrapWebClient() {
     selector: MOUNT_SELECTOR,
   });
 
-  window.adobe.concierge.bootstrap(getBootstrapOptions());
+  return window.adobe.concierge.bootstrap(getBootstrapOptions());
 }
 
 /**
@@ -1363,7 +1408,9 @@ export async function initBrandConcierge() {
     await loadScript(bcWebClientUrl);
 
     log('[BC] Web Client loaded — calling bootstrap');
-    bootstrapWebClient();
+    const continueConversation = consumeConversationLink();
+    const bootstrap = bootstrapWebClient();
+    if (continueConversation) await bootstrap;
     log('[BC] bootstrapWebClient called');
     const bcMount = getBrandConciergeMount();
     watchScrollToBottomButton(bcMount);
@@ -1390,6 +1437,12 @@ export async function initBrandConcierge() {
 
     initResolve?.();
     initResolve = null;
+    if (continueConversation && bcMount?.querySelector('.chat-history .concierge-message')) {
+      bcHasMessage = true;
+      openBrandConcierge()
+        .then(() => scrollChatHistoryToBottom(bcMount))
+        .catch((e) => warn('Open continued conversation failed', e?.message || e));
+    }
   } catch (e) {
     error('[BC] failed to initialise', e?.message || e);
     initReject?.(e);
