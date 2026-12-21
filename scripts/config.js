@@ -14,8 +14,12 @@ export default function fetchSiteConfig() {
         return response.json();
       })
       .then((siteConfig) => {
-        window.config = siteConfig;
-        return siteConfig;
+        const publicConfig = siteConfig?.public;
+        if (!publicConfig || typeof publicConfig !== 'object' || Array.isArray(publicConfig)) {
+          throw new Error('config is missing public');
+        }
+        window.config = publicConfig;
+        return publicConfig;
       })
       .catch((error) => {
         configRequest = null;

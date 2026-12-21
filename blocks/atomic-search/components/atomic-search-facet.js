@@ -787,11 +787,11 @@ export default function atomicFacetHandler(block, placeholders, searchInterface)
         if (facets.length > 1 && parentFromUrl) {
           const childFacets = facets.filter((facet) => isHierarchicalFacetChildValue(parentFromUrl, facet.value));
           if (childFacets.length > 0 && childFacets.length === childFacets.filter((f) => f.state === 'idle').length) {
-            const childFacetKeys = childFacets.map((facet) => encodeURI(facet.value));
+            const childFacetKeys = childFacets.map((facet) => encodeURIComponent(facet.value));
             const parentCanonical =
               facets.find((f) => String(f.value).toLowerCase() === String(parentFromUrl).toLowerCase())?.value ??
               parentFromUrl;
-            const targetFacetKeys = [parentCanonical].concat(childFacetKeys);
+            const targetFacetKeys = [encodeURIComponent(parentCanonical)].concat(childFacetKeys);
             facetHashUpdates.push({ facetId, targetFacetKeys });
           }
         }

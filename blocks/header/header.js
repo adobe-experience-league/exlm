@@ -714,8 +714,9 @@ const navDecorator = async (navBlock, decoratorOptions) => {
     console.error('Error building mobile nav drawer/outside-click handling; desktop nav remains usable', err);
   }
 
-  // TODO: Remove isSignedInUser call and move signedIn check to isPLEligible function once cyclic dependency is resolved.
-  isSignedInUser()
+  // Use the configured sign-in check so embedded Community headers include their Community session state.
+  Promise.resolve()
+    .then(() => decoratorOptions.isUserSignedIn?.() ?? isSignedInUser())
     .then((signedIn) => isPLEligible(signedIn))
     .then((isMember) => {
       if (isMember) {

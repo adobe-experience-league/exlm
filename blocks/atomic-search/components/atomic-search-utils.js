@@ -155,8 +155,8 @@ const getFacetParamKeyFromSegment = (segment) => {
 function otherParameters(url, field) {
   const parameters = new URLSearchParams(url.hash.slice(1));
   parameters.delete(`f-${field}`);
-  parameters.delete('first');
-  if (parameters.get('sort') === 'relevancy') parameters.delete('sort');
+  parameters.delete('firstResult');
+  if (parameters.get('sortCriteria') === 'relevancy') parameters.delete('sortCriteria');
   parameters.sort();
   return parameters.toString();
 }

@@ -6,6 +6,10 @@
   padding: var(--spectrum-spacing-500) var(--spectrum-spacing-300) var(--spectrum-spacing-600);
 }
 
+.section.browse-courses-container.courses-signed-out {
+  padding-top: 0;
+}
+
 main .browse-courses .browse-courses-results-grid {
   min-height: 284px;
 }
