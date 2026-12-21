@@ -257,6 +257,22 @@ let configLoaded = false;
 
 export const SUPPORTED_LOCALES = new Set();
 
+/**
+ * Returns public Brand Concierge settings.
+ * Uses the config module cache when available, otherwise loads config.json.
+ * @returns {Promise<object>}
+ */
+export async function getBrandConciergePublicConfig() {
+  const publicConfig = await fetchSiteConfig();
+  const conciergeSettings = publicConfig?.brandConcierge;
+
+  if (conciergeSettings && typeof conciergeSettings === 'object' && !Array.isArray(conciergeSettings)) {
+    return conciergeSettings;
+  }
+
+  throw new Error('config is missing public.brandConcierge');
+}
+
 function getLocaleKey(lang) {
   if (!configLoaded) return 'en';
 
@@ -278,8 +294,8 @@ function applyEnglishLocaleFallback() {
 }
 
 async function fetchLocaleConfig() {
-  const config = await fetchSiteConfig();
-  const configuredLocales = config?.public?.brandConcierge?.locales;
+  const settings = await getBrandConciergePublicConfig();
+  const configuredLocales = settings.locales;
   if (!configuredLocales || typeof configuredLocales !== 'object' || Array.isArray(configuredLocales)) {
     throw new Error('config is missing public.brandConcierge.locales');
   }

@@ -73,6 +73,7 @@ export default function decorate(block) {
     isSignedInUser().then(async (isUserSignedIn) => {
       if (!isUserSignedIn) {
         block.classList.add('inprogress-courses-hidden');
+        block.closest('.section.browse-courses-container')?.classList.add('courses-signed-out');
         return;
       }
 

@@ -22,12 +22,10 @@ main .events-search {
   --fs-results-margin: 16px 0 40px;
 }
 
-/* With no results the filter header and the mobile toggle are hidden (existing events behaviour) */
-main .events-search.has-no-results .fs-filters-header {
-  display: none;
-}
-
-main .events-search.has-no-results .fs-mobile-filter-toggle {
+/* Hide filter chrome and result controls when no events match. */
+main .events-search.has-no-results .fs-filters-header,
+main .events-search.has-no-results .fs-mobile-filter-toggle,
+main .events-search.has-no-results .fs-toolbar-controls {
   display: none;
 }
 

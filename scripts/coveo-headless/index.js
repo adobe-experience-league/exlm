@@ -1,4 +1,5 @@
 import buildHeadlessSearchEngine from './engine.js';
+import { encodeFacetValues, normalizeFacetFragment } from './facet-fragment.js';
 import { fetchLanguagePlaceholders } from '../scripts.js';
 import { handleCoverSearchSubmit } from '../../blocks/browse-filters/browse-filter-utils.js';
 import { COVEO_SEARCH_CUSTOM_EVENTS } from '../search/search-utils.js';
@@ -201,7 +202,7 @@ export default async function initiateCoveoHeadlessSearch({
   // Needed when the query pipeline ignores aq for a Tab (Courses), so scope has to travel as a facet selection.
   const lockedFragmentParams = Object.entries(lockedFacets)
     .filter(([, values]) => values?.length)
-    .map(([field, values]) => `f-${field}=${values.map(encodeURIComponent).join(',')}`);
+    .map(([field, values]) => `f-${field}=${encodeFacetValues(values)}`);
   const allFacetFields = Array.from(new Set([...facetFields, ...Object.keys(lockedFacets)]));
   return new Promise((resolve, reject) => {
     // eslint-disable-next-line import/no-relative-packages
@@ -260,7 +261,7 @@ export default async function initiateCoveoHeadlessSearch({
         const { logSearchboxSubmit } = module.loadSearchAnalyticsActions(headlessSearchEngine);
 
         const fragmentForSynchronization = () => {
-          const rawFragment = fragment();
+          const rawFragment = normalizeFacetFragment(fragment());
           if (!tabId && !lockedFragmentParams.length && !hideAqFromUrl) return rawFragment;
 
           const lockedKeys = Object.keys(lockedFacets).map((field) => `f-${field}=`);

@@ -5,6 +5,7 @@ import { openDrawer } from '../dialog/dialog.js';
 import {
   loadBrandConciergeConfig,
   getBrandConciergeDatastreamId,
+  getBrandConciergePublicConfig,
   SUPPORTED_LOCALES,
 } from './brand-concierge-config.js';
 import {
@@ -1316,7 +1317,17 @@ export async function initBrandConcierge() {
   try {
     await loadBrandConciergeStylesheet();
 
-    const { bcAlloySdkUrl, bcDatastreamId, bcOrgId, bcWebClientUrl, bcEdgeDomain } = getConfig();
+    const { bcAlloySdkUrl, bcWebClientUrl, bcEdgeDomain } = getConfig();
+    const bcSettings = await getBrandConciergePublicConfig();
+    const { bcDatastreamId, bcOrgId } = bcSettings;
+    if (
+      typeof bcDatastreamId !== 'string' ||
+      !bcDatastreamId.trim() ||
+      typeof bcOrgId !== 'string' ||
+      !bcOrgId.trim()
+    ) {
+      throw new Error('config is missing public.brandConcierge.bcDatastreamId or bcOrgId');
+    }
     activeLang = getPathDetails().lang;
     activeConfig = await loadBrandConciergeConfig(activeLang);
     // If the English base sheet can't load, skip mounting rather than render an empty widget.

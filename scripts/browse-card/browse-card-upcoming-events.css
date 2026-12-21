@@ -72,7 +72,7 @@
   /* Offset is intentional: top bar flush left, bottom bar flush right. */
   .browse-card.upcoming-event-card .browse-card-figure .event-series-banner-no-speakers::before,
   .browse-card.event-upcoming-event-card .browse-card-figure .event-series-banner-no-speakers::before {
-    top: -5px;
+    top: -2px;
     left: 0;
     width: 90%;
   }
