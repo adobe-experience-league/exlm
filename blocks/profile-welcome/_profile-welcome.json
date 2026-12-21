@@ -1,0 +1,241 @@
+{
+  "definitions": [
+    {
+      "title": "Profile Welcome",
+      "id": "profile-welcome",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/franklin/components/block/v1/block",
+            "template": {
+              "name": "Profile Welcome",
+              "model": "profile-welcome",
+              "headingType": "h2",
+              "eyebrow": "Hey User! Welcome Back",
+              "heading": "Your Experience League just got more personal.",
+              "description": "Reaching your career goals has never been easier. Explore learning recommendations we made just for you based on your product interests, experience level, and role.",
+              "incompleteProfileText": "Complete your profile for a more personalized experience.",
+              "classes": ["", "cta1-primary"],
+              "cta1_linkText": "Manage profile"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "models": [
+    {
+      "id": "profile-welcome",
+      "fields": [
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "eyebrow",
+          "value": "",
+          "label": "Profile welcome block eyebrow text"
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "heading",
+          "value": "",
+          "label": "Profile welcome block heading"
+        },
+        {
+          "component": "select",
+          "valueType": "string",
+          "name": "headingType",
+          "value": "h2",
+          "label": "Heading Type",
+          "options": [
+            {
+              "name": "H1",
+              "value": "h1"
+            },
+            {
+              "name": "H2",
+              "value": "h2"
+            },
+            {
+              "name": "H3",
+              "value": "h3"
+            },
+            {
+              "name": "H4",
+              "value": "h4"
+            },
+            {
+              "name": "H5",
+              "value": "h5"
+            },
+            {
+              "name": "H6",
+              "value": "h6"
+            }
+          ]
+        },
+        {
+          "component": "richtext",
+          "valueType": "string",
+          "name": "description",
+          "value": "",
+          "label": "Profile welcome block description"
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "cta1_linkText",
+          "value": "",
+          "label": "CTA Text",
+          "description": "Text to be shown inside button."
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "cta1_link",
+          "value": "",
+          "label": "CTA Link",
+          "description": "What link to open when clicking the button."
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "incompleteProfileText",
+          "value": "",
+          "label": "Text to be shown for incomplete profile."
+        },
+        {
+          "component": "multiselect",
+          "name": "classes",
+          "label": "Style",
+          "description": "Options that affect block appearance and behavior.",
+          "valueType": "string",
+          "maxSize": 4,
+          "options": [
+            {
+              "name": "Block options",
+              "children": [
+                {
+                  "name": "Default",
+                  "value": ""
+                },
+                {
+                  "name": "Enable profile card",
+                  "value": "enable-profile-card"
+                }
+              ]
+            },
+            {
+              "name": "CTA Style",
+              "children": [
+                {
+                  "name": "Primary",
+                  "value": "cta1-primary"
+                },
+                {
+                  "name": "Secondary",
+                  "value": "cta1-secondary"
+                },
+                {
+                  "name": "Tertiary",
+                  "value": "cta1-tertiary"
+                },
+                {
+                  "name": "Custom",
+                  "value": "cta1-custom"
+                }
+              ]
+            },
+            {
+              "name": "CTA Custom Background Color (used only when CTA Style = Custom)",
+              "children": [
+                {
+                  "name": "Black",
+                  "value": "cta1-bg-spectrum-gray-900"
+                },
+                {
+                  "name": "White",
+                  "value": "cta1-bg-spectrum-gray-50"
+                },
+                {
+                  "name": "Gray",
+                  "value": "cta1-bg-spectrum-gray-700"
+                },
+                {
+                  "name": "Blue",
+                  "value": "cta1-bg-non-spectrum-custom-cta-blue"
+                },
+                {
+                  "name": "Green",
+                  "value": "cta1-bg-spectrum-green-700"
+                },
+                {
+                  "name": "Orange",
+                  "value": "cta1-bg-spectrum-orange-700"
+                },
+                {
+                  "name": "Red",
+                  "value": "cta1-bg-spectrum-red-700"
+                },
+                {
+                  "name": "Celery",
+                  "value": "cta1-bg-spectrum-celery-700"
+                },
+                {
+                  "name": "Chartreuse",
+                  "value": "cta1-bg-spectrum-chartreuse-700"
+                },
+                {
+                  "name": "Cyan",
+                  "value": "cta1-bg-spectrum-cyan-700"
+                },
+                {
+                  "name": "Fuchsia",
+                  "value": "cta1-bg-spectrum-fuchsia-700"
+                },
+                {
+                  "name": "Indigo",
+                  "value": "cta1-bg-spectrum-indigo-700"
+                },
+                {
+                  "name": "Magenta",
+                  "value": "cta1-bg-spectrum-magenta-700"
+                },
+                {
+                  "name": "Purple",
+                  "value": "cta1-bg-spectrum-purple-700"
+                },
+                {
+                  "name": "Seafoam",
+                  "value": "cta1-bg-spectrum-seafoam-700"
+                },
+                {
+                  "name": "Yellow",
+                  "value": "cta1-bg-spectrum-yellow-700"
+                },
+                {
+                  "name": "Adobe Red",
+                  "value": "cta1-bg-non-spectrum-adobe-red"
+                }
+              ]
+            },
+            {
+              "name": "CTA Custom Text Color (used only when CTA Style = Custom)",
+              "children": [
+                {
+                  "name": "White",
+                  "value": "cta1-text-white"
+                },
+                {
+                  "name": "Black",
+                  "value": "cta1-text-black"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "filters": []
+}

@@ -1,0 +1,282 @@
+{
+  "definitions": [
+    {
+      "title": "Text (No H1)",
+      "id": "columns-text-no-h1",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/franklin/components/text/v1/text",
+            "template": {
+              "text": "<p>Placeholder text</p>",
+              "filter": "columns-text-no-h1"
+            }
+          }
+        }
+      }
+    },
+    {
+      "title": "Title (No H1)",
+      "id": "columns-title",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/franklin/components/title/v1/title",
+            "template": {
+              "model": "columns-title",
+              "type": "h2"
+            }
+          }
+        }
+      }
+    },
+    {
+      "title": "Columns",
+      "id": "columns",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/franklin/components/columns/v1/columns",
+            "template": {}
+          }
+        }
+      }
+    }
+  ],
+  "models": [
+    {
+      "id": "columns-title",
+      "fields": [
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "jcr:title",
+          "value": "",
+          "label": "Text"
+        },
+        {
+          "component": "select",
+          "name": "type",
+          "value": "h2",
+          "label": "Type",
+          "valueType": "string",
+          "options": [
+            {
+              "name": "h2",
+              "value": "h2"
+            },
+            {
+              "name": "h3",
+              "value": "h3"
+            },
+            {
+              "name": "h4",
+              "value": "h4"
+            },
+            {
+              "name": "h5",
+              "value": "h5"
+            },
+            {
+              "name": "h6",
+              "value": "h6"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "columns",
+      "fields": [
+        {
+          "component": "text",
+          "valueType": "number",
+          "name": "columns",
+          "value": "",
+          "label": "Columns"
+        },
+        {
+          "component": "text",
+          "valueType": "number",
+          "name": "rows",
+          "value": "",
+          "label": "Rows"
+        },
+        {
+          "component": "multiselect",
+          "valueType": "string",
+          "name": "classes",
+          "label": "Style Type",
+          "description": "Choose one option per group. Compact title spacing sets cell top padding to 4px and removes H2–H6 top margins and nested Text top padding. Select a background color to highlight the first row or column. For accessibility, white text applies only on Adobe red. Row colors take precedence unless Column is selected.",
+          "options": [
+            {
+              "name": "Style Options",
+              "children": [
+                {
+                  "name": "Border w/ alternating rows",
+                  "value": "b-alt-row"
+                },
+                {
+                  "name": "Align to middle",
+                  "value": "align-middle"
+                }
+              ]
+            },
+            {
+              "name": "Title Spacing",
+              "children": [
+                {
+                  "name": "Default",
+                  "value": "table-text-alignment-default"
+                },
+                {
+                  "name": "Align text to top",
+                  "value": "table-text-alignment-top"
+                }
+              ]
+            },
+            {
+              "name": "Padding (values per side)",
+              "children": [
+                {
+                  "name": "Default",
+                  "value": "padding-comparison-default"
+                },
+                {
+                  "name": "Balanced (8px top/bottom and left/right)",
+                  "value": "padding-comparison-balanced"
+                },
+                {
+                  "name": "Most compact (4px top/bottom and left/right)",
+                  "value": "padding-comparison-most-compact"
+                }
+              ]
+            },
+            {
+              "name": "Column width",
+              "children": [
+                {
+                  "name": "Equal",
+                  "value": "column-width-equal"
+                },
+                {
+                  "name": "Fit to content",
+                  "value": "column-width-fit-content"
+                }
+              ]
+            },
+            {
+              "name": "First row background",
+              "children": [
+                {
+                  "name": "Very pale red",
+                  "value": "row-bg-ffeceb"
+                },
+                {
+                  "name": "Light pink-red",
+                  "value": "row-bg-ffcbc7"
+                },
+                {
+                  "name": "Adobe red",
+                  "value": "row-bg-eb1100"
+                }
+              ]
+            },
+            {
+              "name": "First row text",
+              "children": [
+                {
+                  "name": "Black (default)",
+                  "value": "row-text-black"
+                },
+                {
+                  "name": "White (only on Adobe red)",
+                  "value": "row-text-white"
+                }
+              ]
+            },
+            {
+              "name": "First column background",
+              "children": [
+                {
+                  "name": "Very pale red",
+                  "value": "column-bg-ffeceb"
+                },
+                {
+                  "name": "Light pink-red",
+                  "value": "column-bg-ffcbc7"
+                },
+                {
+                  "name": "Adobe red",
+                  "value": "column-bg-eb1100"
+                }
+              ]
+            },
+            {
+              "name": "First column text",
+              "children": [
+                {
+                  "name": "Black (default)",
+                  "value": "column-text-black"
+                },
+                {
+                  "name": "White (only on Adobe red)",
+                  "value": "column-text-white"
+                }
+              ]
+            },
+            {
+              "name": "Highlight precedence (used only when both backgrounds are selected)",
+              "children": [
+                {
+                  "name": "Row (default)",
+                  "value": "highlight-precedence-row"
+                },
+                {
+                  "name": "Column",
+                  "value": "highlight-precedence-column"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "filters": [
+    {
+      "id": "columns",
+      "components": []
+    },
+    {
+      "id": "column",
+      "components": ["columns-text-no-h1", "image", "button", "columns-title"]
+    },
+    {
+      "id": "columns-text-no-h1",
+      "rte": {
+        "toolbar": {
+          "format": ["bold", "italic"],
+          "blocks": ["paragraph", "h2", "h3", "h4", "h5", "h6", "code_block", "blockquote"],
+          "alignment": [],
+          "indentation": [],
+          "sr_script": ["superscript", "subscript"],
+          "list": ["bullet_list", "ordered_list"],
+          "insert": ["link"],
+          "advanced": [],
+          "extensions": [],
+          "editor": ["removeformat"]
+        },
+        "actions": {
+          "bullet_list": {
+            "wrapInParagraphs": true
+          },
+          "ordered_list": {
+            "wrapInParagraphs": true
+          }
+        }
+      },
+      "components": ["richtext"]
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "definitions": [
+    {
+      "title": "Drill In",
+      "id": "drill-in",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/franklin/components/block/v1/block",
+            "template": {
+              "name": "Drill In",
+              "model": "drill-in",
+              "filter": "drill-in",
+              "fileReference": "/content/dam/exlm/drill-in-default.png",
+              "fileReferenceAlt": "Drill In Image",
+              "item": {
+                "sling:resourceType": "core/franklin/components/block/v1/block/item",
+                "name": "Drill In Callout",
+                "model": "drill-in-callout",
+                "cardTitle": "Sample Card Title",
+                "cardDescription": "Sample card description text goes here."
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "title": "Drill In Callout",
+      "id": "drill-in-callout",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/franklin/components/block/v1/block/item",
+            "template": {
+              "name": "Drill In Callout",
+              "model": "drill-in-callout",
+              "cardTitle": "Sample Card Title",
+              "cardDescription": "Sample card description text goes here.",
+              "positionX": "50",
+              "positionY": "50"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "models": [
+    {
+      "id": "drill-in",
+      "fields": [
+        {
+          "component": "reference",
+          "valueType": "string",
+          "name": "fileReference",
+          "label": "Image",
+          "description": "The main image for the drill-in block",
+          "multi": false
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "fileReferenceAlt",
+          "value": "",
+          "label": "Image Alt Text",
+          "description": "A descriptive text of the image for accessibility"
+        }
+      ]
+    },
+    {
+      "id": "drill-in-callout",
+      "fields": [
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "cardTitle",
+          "value": "",
+          "label": "Card Title",
+          "description": "Title for the pop-out card"
+        },
+        {
+          "component": "richtext",
+          "valueType": "string",
+          "name": "cardDescription",
+          "value": "",
+          "label": "Card Description",
+          "description": "Description text for the pop-out card"
+        },
+        {
+          "component": "text",
+          "valueType": "number",
+          "name": "positionX",
+          "value": "50",
+          "label": "X Position",
+          "description": "Horizontal position of the callout, measured from the top-left corner (0–100%)"
+        },
+        {
+          "component": "text",
+          "valueType": "number",
+          "name": "positionY",
+          "value": "50",
+          "label": "Y Position",
+          "description": "Vertical position of the callout, measured from the top-left corner (0–100%)"
+        }
+      ]
+    }
+  ],
+  "filters": [
+    {
+      "id": "drill-in",
+      "components": ["drill-in-callout"]
+    }
+  ]
+}

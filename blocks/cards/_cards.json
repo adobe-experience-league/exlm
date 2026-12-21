@@ -1,0 +1,10 @@
+{
+  "definitions": [],
+  "models": [],
+  "filters": [
+    {
+      "id": "cards",
+      "components": ["card"]
+    }
+  ]
+}

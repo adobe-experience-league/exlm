@@ -6,3 +6,6 @@ package.json
 package-lock.json
 test/*
 tools/visual-tests/*
+build/*
+models/*
+blocks/*/_*.json

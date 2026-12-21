@@ -1,0 +1,342 @@
+{
+  "definitions": [
+    {
+      "title": "Marquee Video Full-Bleed",
+      "id": "marquee-video-full-bleed",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/franklin/components/block/v1/block",
+            "template": {
+              "name": "Marquee Video Full-Bleed",
+              "model": "marquee-video-full-bleed",
+              "title": "Your place for everything AI.",
+              "description": "<p>Discover all the ways AI can empower you to do your best work. Dig into articles, hands-on learning, events, and more to level up your capabilities and double down on your impact.</p>",
+              "classes": ["primary-cta-primary", "secondary-cta-secondary"],
+              "primaryCta_linkText": "CTA lorem ipsum",
+              "primaryCta_link": "#section-id",
+              "secondaryCta_linkText": "Take the quiz",
+              "secondaryCta_link": "#quiz"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "models": [
+    {
+      "id": "marquee-video-full-bleed",
+      "fields": [
+        {
+          "component": "multiselect",
+          "name": "classes",
+          "label": "Block options",
+          "valueType": "string",
+          "required": true,
+          "options": [
+            {
+              "name": "Theme",
+              "children": [
+                {
+                  "name": "Light",
+                  "value": "light"
+                },
+                {
+                  "name": "Dark",
+                  "value": "dark"
+                }
+              ]
+            },
+            {
+              "name": "Primary CTA Style",
+              "children": [
+                {
+                  "name": "Primary",
+                  "value": "primary-cta-primary"
+                },
+                {
+                  "name": "Secondary",
+                  "value": "primary-cta-secondary"
+                },
+                {
+                  "name": "Tertiary",
+                  "value": "primary-cta-tertiary"
+                },
+                {
+                  "name": "Custom",
+                  "value": "primary-cta-custom"
+                }
+              ]
+            },
+            {
+              "name": "Primary CTA Custom Background Color (used only when Primary CTA Style = Custom)",
+              "children": [
+                {
+                  "name": "Black",
+                  "value": "primary-cta-bg-spectrum-gray-900"
+                },
+                {
+                  "name": "White",
+                  "value": "primary-cta-bg-spectrum-gray-50"
+                },
+                {
+                  "name": "Gray",
+                  "value": "primary-cta-bg-spectrum-gray-700"
+                },
+                {
+                  "name": "Blue",
+                  "value": "primary-cta-bg-non-spectrum-custom-cta-blue"
+                },
+                {
+                  "name": "Green",
+                  "value": "primary-cta-bg-spectrum-green-700"
+                },
+                {
+                  "name": "Orange",
+                  "value": "primary-cta-bg-spectrum-orange-700"
+                },
+                {
+                  "name": "Red",
+                  "value": "primary-cta-bg-spectrum-red-700"
+                },
+                {
+                  "name": "Celery",
+                  "value": "primary-cta-bg-spectrum-celery-700"
+                },
+                {
+                  "name": "Chartreuse",
+                  "value": "primary-cta-bg-spectrum-chartreuse-700"
+                },
+                {
+                  "name": "Cyan",
+                  "value": "primary-cta-bg-spectrum-cyan-700"
+                },
+                {
+                  "name": "Fuchsia",
+                  "value": "primary-cta-bg-spectrum-fuchsia-700"
+                },
+                {
+                  "name": "Indigo",
+                  "value": "primary-cta-bg-spectrum-indigo-700"
+                },
+                {
+                  "name": "Magenta",
+                  "value": "primary-cta-bg-spectrum-magenta-700"
+                },
+                {
+                  "name": "Purple",
+                  "value": "primary-cta-bg-spectrum-purple-700"
+                },
+                {
+                  "name": "Seafoam",
+                  "value": "primary-cta-bg-spectrum-seafoam-700"
+                },
+                {
+                  "name": "Yellow",
+                  "value": "primary-cta-bg-spectrum-yellow-700"
+                },
+                {
+                  "name": "Adobe Red",
+                  "value": "primary-cta-bg-non-spectrum-adobe-red"
+                }
+              ]
+            },
+            {
+              "name": "Primary CTA Custom Text Color (used only when Primary CTA Style = Custom)",
+              "children": [
+                {
+                  "name": "White",
+                  "value": "primary-cta-text-white"
+                },
+                {
+                  "name": "Black",
+                  "value": "primary-cta-text-black"
+                }
+              ]
+            },
+            {
+              "name": "Secondary CTA Style",
+              "children": [
+                {
+                  "name": "Primary",
+                  "value": "secondary-cta-primary"
+                },
+                {
+                  "name": "Secondary",
+                  "value": "secondary-cta-secondary"
+                },
+                {
+                  "name": "Tertiary",
+                  "value": "secondary-cta-tertiary"
+                },
+                {
+                  "name": "Custom",
+                  "value": "secondary-cta-custom"
+                }
+              ]
+            },
+            {
+              "name": "Secondary CTA Custom Background Color (used only when Secondary CTA Style = Custom)",
+              "children": [
+                {
+                  "name": "Black",
+                  "value": "secondary-cta-bg-spectrum-gray-900"
+                },
+                {
+                  "name": "White",
+                  "value": "secondary-cta-bg-spectrum-gray-50"
+                },
+                {
+                  "name": "Gray",
+                  "value": "secondary-cta-bg-spectrum-gray-700"
+                },
+                {
+                  "name": "Blue",
+                  "value": "secondary-cta-bg-non-spectrum-custom-cta-blue"
+                },
+                {
+                  "name": "Green",
+                  "value": "secondary-cta-bg-spectrum-green-700"
+                },
+                {
+                  "name": "Orange",
+                  "value": "secondary-cta-bg-spectrum-orange-700"
+                },
+                {
+                  "name": "Red",
+                  "value": "secondary-cta-bg-spectrum-red-700"
+                },
+                {
+                  "name": "Celery",
+                  "value": "secondary-cta-bg-spectrum-celery-700"
+                },
+                {
+                  "name": "Chartreuse",
+                  "value": "secondary-cta-bg-spectrum-chartreuse-700"
+                },
+                {
+                  "name": "Cyan",
+                  "value": "secondary-cta-bg-spectrum-cyan-700"
+                },
+                {
+                  "name": "Fuchsia",
+                  "value": "secondary-cta-bg-spectrum-fuchsia-700"
+                },
+                {
+                  "name": "Indigo",
+                  "value": "secondary-cta-bg-spectrum-indigo-700"
+                },
+                {
+                  "name": "Magenta",
+                  "value": "secondary-cta-bg-spectrum-magenta-700"
+                },
+                {
+                  "name": "Purple",
+                  "value": "secondary-cta-bg-spectrum-purple-700"
+                },
+                {
+                  "name": "Seafoam",
+                  "value": "secondary-cta-bg-spectrum-seafoam-700"
+                },
+                {
+                  "name": "Yellow",
+                  "value": "secondary-cta-bg-spectrum-yellow-700"
+                },
+                {
+                  "name": "Adobe Red",
+                  "value": "secondary-cta-bg-non-spectrum-adobe-red"
+                }
+              ]
+            },
+            {
+              "name": "Secondary CTA Custom Text Color (used only when Secondary CTA Style = Custom)",
+              "children": [
+                {
+                  "name": "White",
+                  "value": "secondary-cta-text-white"
+                },
+                {
+                  "name": "Black",
+                  "value": "secondary-cta-text-black"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "title",
+          "value": "",
+          "label": "Title",
+          "description": "Sets the main title of the marquee-video-full-bleed block."
+        },
+        {
+          "component": "richtext",
+          "valueType": "string",
+          "name": "description",
+          "value": "",
+          "label": "Description",
+          "description": "Sets the description text."
+        },
+        {
+          "component": "reference",
+          "valueType": "string",
+          "name": "videoFile",
+          "label": "Video File (MP4)",
+          "description": "Select MP4 video file from DAM for desktop and tablet devices.",
+          "multi": false
+        },
+        {
+          "component": "reference",
+          "valueType": "string",
+          "name": "mobileImage",
+          "label": "Image (Mobile)",
+          "description": "Background image shown on mobile devices.",
+          "multi": false
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "mobileImageAlt",
+          "value": "",
+          "label": "Image (Mobile) Alt Text",
+          "description": "A descriptive text of the mobile image."
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "primaryCta_linkText",
+          "value": "",
+          "label": "Primary CTA Text",
+          "description": "Text to be shown inside primary button."
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "primaryCta_link",
+          "value": "",
+          "label": "Primary CTA Link",
+          "description": "Link for primary CTA. Use #SECTION-ID for jump links."
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "secondaryCta_linkText",
+          "value": "",
+          "label": "Secondary CTA Text",
+          "description": "Text to be shown inside secondary button."
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "secondaryCta_link",
+          "value": "",
+          "label": "Secondary CTA Link",
+          "description": "Link for secondary CTA.Use #SECTION-ID for jump links."
+        }
+      ]
+    }
+  ],
+  "filters": []
+}

@@ -1,0 +1,78 @@
+{
+  "definitions": [
+    {
+      "title": "Module",
+      "id": "module",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/franklin/components/block/v1/block",
+            "template": {
+              "name": "Module",
+              "model": "module",
+              "filter": "module",
+              "item": {
+                "sling:resourceType": "core/franklin/components/block/v1/block/item",
+                "name": "Step",
+                "model": "step",
+                "step_url": ""
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "title": "Step",
+      "id": "step",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/franklin/components/block/v1/block/item",
+            "template": {
+              "name": "Step",
+              "model": "step",
+              "step_url": ""
+            }
+          }
+        }
+      }
+    }
+  ],
+  "models": [
+    {
+      "id": "module",
+      "fields": []
+    },
+    {
+      "id": "step",
+      "fields": [
+        {
+          "component": "aem-content",
+          "valueType": "string",
+          "name": "step_url",
+          "value": "",
+          "label": "Step Page URL",
+          "description": "URL to the step",
+          "validation": {
+            "rootPath": "/content/exlm/global/en/courses"
+          }
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "title",
+          "value": "",
+          "label": "Step Page Title",
+          "description": "Page title of the step"
+        }
+      ]
+    }
+  ],
+  "filters": [
+    {
+      "id": "module",
+      "components": ["step"]
+    }
+  ]
+}

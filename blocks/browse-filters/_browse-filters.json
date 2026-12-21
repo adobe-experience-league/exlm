@@ -1,0 +1,176 @@
+{
+  "definitions": [
+    {
+      "title": "Browse Filters",
+      "id": "browse-filters",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/franklin/components/block/v1/block",
+            "template": {
+              "name": "Browse Filters",
+              "model": "browse-filters",
+              "headingType": "h2"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "models": [
+    {
+      "id": "browse-filters",
+      "fields": [
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "heading",
+          "value": "",
+          "label": "Topics heading",
+          "description": "Sets the headings for topics."
+        },
+        {
+          "component": "select",
+          "valueType": "string",
+          "name": "headingType",
+          "value": "h2",
+          "label": "Heading Type",
+          "options": [
+            {
+              "name": "H1",
+              "value": "h1"
+            },
+            {
+              "name": "H2",
+              "value": "h2"
+            },
+            {
+              "name": "H3",
+              "value": "h3"
+            },
+            {
+              "name": "H4",
+              "value": "h4"
+            },
+            {
+              "name": "H5",
+              "value": "h5"
+            },
+            {
+              "name": "H6",
+              "value": "h6"
+            }
+          ]
+        },
+        {
+          "component": "multiselect",
+          "valueType": "string",
+          "name": "contentTypes",
+          "label": "Filter by Content Type",
+          "description": "Select the content type(s).",
+          "options": [
+            {
+              "name": "Certification",
+              "value": "certification"
+            },
+            {
+              "name": "Communities",
+              "value": "community"
+            },
+            {
+              "name": "Courses",
+              "value": "course"
+            },
+            {
+              "name": "Documentation",
+              "value": "documentation"
+            },
+            {
+              "name": "On-Demand Event",
+              "value": "Event|On Demand Event"
+            },
+            {
+              "name": "Perspectives",
+              "value": "perspective"
+            },
+            {
+              "name": "Playlists",
+              "value": "playlist"
+            },
+            {
+              "name": "Troubleshooting",
+              "value": "troubleshooting"
+            },
+            {
+              "name": "Tutorials",
+              "value": "tutorial"
+            },
+            {
+              "name": "Upcoming Event",
+              "value": "Event|Upcoming Event"
+            }
+          ]
+        },
+        {
+          "component": "custom-aem-tag",
+          "name": "v2-products",
+          "label": "Product(s) v2",
+          "valueType": "string",
+          "description": "Optional - all are included if no selection is made.",
+          "dataSource": {
+            "type": "action",
+            "config": {
+              "name": "getTQTags",
+              "params": {
+                "taxonomyType": "product"
+              }
+            }
+          },
+          "extensionId": "exl-ue-extension"
+        },
+        {
+          "component": "custom-aem-tag",
+          "name": "v2-features",
+          "label": "Feature(s) v2",
+          "valueType": "string",
+          "description": "Select up to 15 features.",
+          "dataSource": {
+            "type": "action",
+            "config": {
+              "name": "getTQTags",
+              "params": {
+                "taxonomyType": "feature"
+              }
+            }
+          },
+          "options": {
+            "dependentField": {
+              "name": "v2-products",
+              "taxonomyType": "product"
+            },
+            "requiredTagsToEnable": ["v2-products"]
+          },
+          "extensionId": "exl-ue-extension"
+        },
+        {
+          "component": "custom-aem-tag",
+          "name": "v2-topics",
+          "label": "Topic(s) v2",
+          "valueType": "string",
+          "description": "Select up to 15 topics.",
+          "dataSource": {
+            "type": "action",
+            "config": {
+              "name": "getTQTags",
+              "params": {
+                "taxonomyType": "topic"
+              }
+            }
+          },
+          "extensionId": "exl-ue-extension"
+        }
+      ]
+    }
+  ],
+  "filters": []
+}

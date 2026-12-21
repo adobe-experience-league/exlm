@@ -1,0 +1,164 @@
+{
+  "definitions": [
+    {
+      "title": "Featured Cards",
+      "id": "featured-cards",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/franklin/components/block/v1/block",
+            "template": {
+              "name": "Featured Cards",
+              "model": "featured-cards",
+              "heading": "Heading text",
+              "headingType": "h2",
+              "description": "Lorem ipsum dolor sit amet",
+              "linkText": "Browse more learning content >",
+              "link": "/content/exlm/global/en",
+              "sortBy": "RELEVANCE"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "models": [
+    {
+      "id": "featured-cards",
+      "fields": [
+        {
+          "component": "text",
+          "name": "heading",
+          "value": "",
+          "label": "Heading",
+          "valueType": "string",
+          "description": "Sets the heading."
+        },
+        {
+          "component": "select",
+          "valueType": "string",
+          "name": "headingType",
+          "value": "h2",
+          "label": "Heading Type",
+          "options": [
+            {
+              "name": "H1",
+              "value": "h1"
+            },
+            {
+              "name": "H2",
+              "value": "h2"
+            },
+            {
+              "name": "H3",
+              "value": "h3"
+            },
+            {
+              "name": "H4",
+              "value": "h4"
+            },
+            {
+              "name": "H5",
+              "value": "h5"
+            },
+            {
+              "name": "H6",
+              "value": "h6"
+            }
+          ]
+        },
+        {
+          "component": "richtext",
+          "name": "description",
+          "value": "",
+          "label": "Description",
+          "valueType": "string",
+          "description": "Sets the description."
+        },
+        {
+          "component": "multiselect",
+          "valueType": "string",
+          "name": "contentTypes",
+          "label": "Content type(s)",
+          "description": "Select the content type(s).",
+          "options": [
+            {
+              "name": "Certification",
+              "value": "certification"
+            },
+            {
+              "name": "Communities",
+              "value": "community"
+            },
+            {
+              "name": "Courses",
+              "value": "course"
+            },
+            {
+              "name": "Documentation",
+              "value": "documentation"
+            },
+            {
+              "name": "On-Demand Event",
+              "value": "Event|On Demand Event"
+            },
+            {
+              "name": "Perspectives",
+              "value": "perspective"
+            },
+            {
+              "name": "Playlists",
+              "value": "playlist"
+            },
+            {
+              "name": "Troubleshooting",
+              "value": "troubleshooting"
+            },
+            {
+              "name": "Tutorials",
+              "value": "tutorial"
+            }
+          ]
+        },
+        {
+          "component": "text",
+          "name": "linkText",
+          "value": "",
+          "label": "Link Text",
+          "valueType": "string",
+          "description": "Sets the text for link."
+        },
+        {
+          "component": "text",
+          "name": "keyword",
+          "value": "",
+          "label": "Keyword",
+          "valueType": "string",
+          "description": "Keyword for filtering the featured card data"
+        },
+        {
+          "component": "radio-group",
+          "name": "sortBy",
+          "value": "RELEVANCE",
+          "label": "Sort by",
+          "valueType": "string",
+          "options": [
+            {
+              "name": "Relevance",
+              "value": "RELEVANCE"
+            },
+            {
+              "name": "Most recent",
+              "value": "MOST_RECENT"
+            },
+            {
+              "name": "Most popular",
+              "value": "MOST_POPULAR"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "filters": []
+}

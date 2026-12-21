@@ -1,0 +1,51 @@
+{
+  "definitions": [
+    {
+      "title": "Search",
+      "id": "search",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/franklin/components/block/v1/block",
+            "template": {
+              "name": "Search",
+              "model": "search"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "models": [
+    {
+      "id": "search",
+      "fields": [
+        {
+          "component": "richtext",
+          "valueType": "string",
+          "name": "link",
+          "value": "<a href=\"/en/search\">Search</a>",
+          "label": "Seach Link/Text",
+          "description": "Should be a link to the search page. The text should be the search label."
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "placeholder",
+          "value": "Search Experience League",
+          "label": "Placeholder Text",
+          "description": "Text to be shown as a placeholder in the search input field."
+        },
+        {
+          "component": "richtext",
+          "valueType": "string",
+          "name": "list",
+          "value": "<ul><li>All:All</li><li>Certification:Certification</li><li>Community:Community</li><li>Courses:Course</li><li>Documentation:Documentation</li><li>Events:Event</li><li>Perspectives:Perspective</li><li>Playlists:Playlist</li><li>Troubleshooting:Troubleshooting</li><li>Tutorials:Tutorial</li></ul>",
+          "label": "Seach Dropdown list",
+          "description": "a list of items shown in the search dropdown"
+        }
+      ]
+    }
+  ],
+  "filters": []
+}

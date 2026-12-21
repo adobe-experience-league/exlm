@@ -1,0 +1,50 @@
+{
+  "definitions": [],
+  "models": [],
+  "filters": [
+    {
+      "id": "empty",
+      "components": []
+    },
+    {
+      "id": "rte-custom-options",
+      "components": [],
+      "rte": {
+        "format": ["bold", "italic", "underline"],
+        "alignment": [],
+        "indentation": [],
+        "sr_script": ["superscript", "subscript"],
+        "list": [],
+        "insert": ["link"],
+        "advanced": [],
+        "extensions": [],
+        "editor": ["removeformat"],
+        "blocks": []
+      }
+    },
+    {
+      "id": "rte-no-headings",
+      "components": [],
+      "rte": {
+        "toolbar": {
+          "format": ["bold", "italic", "underline"],
+          "blocks": ["paragraph"],
+          "alignment": [],
+          "indentation": [],
+          "sr_script": ["superscript", "subscript"],
+          "list": ["bullet_list", "ordered_list"],
+          "insert": ["link"],
+          "editor": ["removeformat"]
+        },
+        "actions": {
+          "bullet_list": {
+            "wrapInParagraphs": true
+          },
+          "ordered_list": {
+            "wrapInParagraphs": true
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,430 @@
+{
+  "groups": [
+    {
+      "title": "Default Content",
+      "id": "default",
+      "components": [
+        {
+          "...": "./_button.json#/definitions/button"
+        },
+        {
+          "...": "./_image.json#/definitions/image"
+        },
+        {
+          "...": "./_text.json#/definitions/text"
+        },
+        {
+          "...": "../blocks/columns/_columns.json#/definitions/columns-text-no-h1"
+        },
+        {
+          "...": "./_title.json#/definitions/title"
+        },
+        {
+          "...": "../blocks/columns/_columns.json#/definitions/columns-title"
+        }
+      ]
+    },
+    {
+      "title": "Containers",
+      "id": "sections",
+      "components": [
+        {
+          "...": "./_section.json#/definitions/article-content-section"
+        },
+        {
+          "...": "./_section.json#/definitions/article-header-section"
+        },
+        {
+          "...": "./_section.json#/definitions/browse-rail-section"
+        },
+        {
+          "...": "./_section.json#/definitions/courses-section"
+        },
+        {
+          "...": "./_section.json#/definitions/course-hub-section"
+        },
+        {
+          "...": "./_section.json#/definitions/profile-section"
+        },
+        {
+          "...": "./_section.json#/definitions/profile-bottom-section"
+        },
+        {
+          "...": "./_section.json#/definitions/section"
+        },
+        {
+          "...": "./_section.json#/definitions/section-test"
+        },
+        {
+          "...": "./_section.json#/definitions/sign-up-flow-section"
+        },
+        {
+          "...": "./_section.json#/definitions/tab-section"
+        },
+        {
+          "...": "./_section.json#/definitions/list-section"
+        },
+        {
+          "...": "./_section.json#/definitions/sticky-nav-section"
+        },
+        {
+          "...": "./_section.json#/definitions/premium-learning-section"
+        }
+      ]
+    },
+    {
+      "title": "Blocks",
+      "id": "blocks",
+      "components": [
+        {
+          "...": "../blocks/accordion-group/_accordion-group.json#/definitions/accordion-group"
+        },
+        {
+          "...": "../blocks/accordion/_accordion.json#/definitions/accordion"
+        },
+        {
+          "...": "../blocks/adls-cards/_adls-cards.json#/definitions/adls-cards"
+        },
+        {
+          "...": "../blocks/adobe-account-card/_adobe-account-card.json#/definitions/adobe-account-card"
+        },
+        {
+          "...": "../blocks/adobe-logo/_adobe-logo.json#/definitions/adobe-logo"
+        },
+        {
+          "...": "../blocks/announcement-ribbon/_announcement-ribbon.json#/definitions/announcement-ribbon"
+        },
+        {
+          "...": "../blocks/article-marquee/_article-marquee.json#/definitions/article-marquee"
+        },
+        {
+          "...": "../blocks/atomic-search/_atomic-search.json#/definitions/atomic-search"
+        },
+        {
+          "...": "../blocks/author-bio/_author-bio.json#/definitions/author-bio"
+        },
+        {
+          "...": "../blocks/author-summary/_author-summary.json#/definitions/author-summary"
+        },
+        {
+          "...": "../blocks/authorable-card/_authorable-card.json#/definitions/authorable-card"
+        },
+        {
+          "...": "../blocks/authorable-card/_authorable-card.json#/definitions/authored-card"
+        },
+        {
+          "...": "../blocks/awards/_awards.json#/definitions/awards"
+        },
+        {
+          "...": "../blocks/block-quote/_block-quote.json#/definitions/block-quote"
+        },
+        {
+          "...": "../blocks/bookmarks/_bookmarks.json#/definitions/bookmarks"
+        },
+        {
+          "...": "../blocks/brand/_brand.json#/definitions/brand"
+        },
+        {
+          "...": "../blocks/browse-courses/_browse-courses.json#/definitions/browse-courses"
+        },
+        {
+          "...": "../blocks/browse-filters/_browse-filters.json#/definitions/browse-filters"
+        },
+        {
+          "...": "../blocks/browse-rail/_browse-rail.json#/definitions/browse-rail"
+        },
+        {
+          "...": "../blocks/callout/_callout.json#/definitions/callout"
+        },
+        {
+          "...": "../blocks/carousel/_carousel.json#/definitions/carousel"
+        },
+        {
+          "...": "../blocks/list-item/_list-item.json#/definitions/list-item"
+        },
+        {
+          "...": "../blocks/list-item/_list-item.json#/definitions/list-content"
+        },
+        {
+          "...": "../blocks/code/_code.json#/definitions/code"
+        },
+        {
+          "...": "../blocks/columns/_columns.json#/definitions/columns"
+        },
+        {
+          "...": "../blocks/course-awards/_course-awards.json#/definitions/course-awards"
+        },
+        {
+          "...": "../blocks/course-breakdown/_course-breakdown.json#/definitions/course-breakdown"
+        },
+        {
+          "...": "../blocks/course-completion/_course-completion.json#/definitions/course-completion"
+        },
+        {
+          "...": "../blocks/course-breakdown/_course-breakdown.json#/definitions/course-breakdown-item"
+        },
+        {
+          "...": "../blocks/course-marquee/_course-marquee.json#/definitions/course-marquee"
+        },
+        {
+          "...": "../blocks/course-recap/_course-recap.json#/definitions/course-recap"
+        },
+        {
+          "...": "../blocks/curated-cards/_curated-cards.json#/definitions/curated-cards"
+        },
+        {
+          "...": "../blocks/data-and-email-consent/_data-and-email-consent.json#/definitions/data-and-email-consent"
+        },
+        {
+          "...": "../blocks/detailed-teaser/_detailed-teaser.json#/definitions/detailed-teaser"
+        },
+        {
+          "...": "../blocks/drill-in/_drill-in.json#/definitions/drill-in"
+        },
+        {
+          "...": "../blocks/drill-in/_drill-in.json#/definitions/drill-in-callout"
+        },
+        {
+          "...": "../blocks/email-card/_email-card.json#/definitions/email-card"
+        },
+        {
+          "...": "../blocks/events/_events.json#/definitions/events"
+        },
+        {
+          "...": "../blocks/events/_events.json#/definitions/event-item"
+        },
+        {
+          "...": "../blocks/events-cards/_events-cards.json#/definitions/events-cards"
+        },
+        {
+          "...": "../blocks/events-search/_events-search.json#/definitions/events-search"
+        },
+        {
+          "...": "../blocks/perspectives-search/_perspectives-search.json#/definitions/perspectives-search"
+        },
+        {
+          "...": "../blocks/featured-authors/_featured-authors.json#/definitions/featured-authors"
+        },
+        {
+          "...": "../blocks/featured-advocates/_featured-advocates.json#/definitions/featured-advocates"
+        },
+        {
+          "...": "../blocks/featured-advocates/_featured-advocates.json#/definitions/featured-advocate-item"
+        },
+        {
+          "...": "../blocks/champion-detail/_champion-detail.json#/definitions/champion-detail"
+        },
+        {
+          "...": "../blocks/champion-content/_champion-content.json#/definitions/champion-content"
+        },
+        {
+          "...": "../blocks/featured-cards/_featured-cards.json#/definitions/featured-cards"
+        },
+        {
+          "...": "../blocks/featured-content/_featured-content.json#/definitions/featured-content"
+        },
+        {
+          "...": "../blocks/flip-card/_flip-card.json#/definitions/flip-card"
+        },
+        {
+          "...": "../blocks/flip-card/_flip-card.json#/definitions/flip-card-item"
+        },
+        {
+          "...": "../blocks/footer-breadcrumb/_footer-breadcrumb.json#/definitions/footer-breadcrumb"
+        },
+        {
+          "...": "../blocks/footer-copyrights/_footer-copyrights.json#/definitions/footer-copyrights"
+        },
+        {
+          "...": "../blocks/footer-item/_footer-item.json#/definitions/footer-item"
+        },
+        {
+          "...": "../blocks/grid-cards/_grid-cards.json#/definitions/grid-cards"
+        },
+        {
+          "...": "../blocks/grid-cards/_grid-cards.json#/definitions/grid-card"
+        },
+        {
+          "...": "../blocks/html-app/_html-app.json#/definitions/html-app"
+        },
+        {
+          "...": "../blocks/icon-block/_icon-block.json#/definitions/icon-block"
+        },
+        {
+          "...": "../blocks/icon-block/_icon-block.json#/definitions/icon-card"
+        },
+        {
+          "...": "../blocks/iframe-app/_iframe-app.json#/definitions/iframe-app"
+        },
+        {
+          "...": "../blocks/inline-survey/_inline-survey.json#/definitions/inline-survey"
+        },
+        {
+          "...": "../blocks/inprogress-courses/_inprogress-courses.json#/definitions/inprogress-courses"
+        },
+        {
+          "...": "../blocks/language-selector/_language-selector.json#/definitions/language-selector"
+        },
+        {
+          "...": "../blocks/marquee/_marquee.json#/definitions/marquee"
+        },
+        {
+          "...": "../blocks/marquee-video-full-bleed/_marquee-video-full-bleed.json#/definitions/marquee-video-full-bleed"
+        },
+        {
+          "...": "../blocks/media/_media.json#/definitions/media"
+        },
+        {
+          "...": "../blocks/media-panel/_media-panel.json#/definitions/media-panel"
+        },
+        {
+          "...": "../blocks/module/_module.json#/definitions/module"
+        },
+        {
+          "...": "../blocks/module-meta/_module-meta.json#/definitions/module-meta"
+        },
+        {
+          "...": "../blocks/nav/_nav.json#/definitions/nav"
+        },
+        {
+          "...": "../blocks/note/_note.json#/definitions/note"
+        },
+        {
+          "...": "../blocks/aligned-text/_aligned-text.json#/definitions/aligned-text"
+        },
+        {
+          "...": "../blocks/notification-banner/_notification-banner.json#/definitions/notification-banner"
+        },
+        {
+          "...": "../blocks/personalized-content-placeholder/_personalized-content-placeholder.json#/definitions/personalized-content-placeholder"
+        },
+        {
+          "...": "../blocks/premium-learning-bookmarks/_premium-learning-bookmarks.json#/definitions/premium-learning-bookmarks"
+        },
+        {
+          "...": "../blocks/premium-learning-profile-badges/_premium-learning-profile-badges.json#/definitions/premium-learning-profile-badges"
+        },
+        {
+          "...": "../blocks/playlist-browse/_playlist-browse.json#/definitions/playlist-browse"
+        },
+        {
+          "...": "../blocks/playlist-embed/_playlist-embed.json#/definitions/playlist-embed"
+        },
+        {
+          "...": "../blocks/premium-learning-active-content/_premium-learning-active-content.json#/definitions/premium-learning-active-content"
+        },
+        {
+          "...": "../blocks/premium-learning-browse-cards/_premium-learning-browse-cards.json#/definitions/premium-learning-browse-cards"
+        },
+        {
+          "...": "../blocks/premium-learning-recommended-content/_premium-learning-recommended-content.json#/definitions/premium-learning-recommended-content"
+        },
+        {
+          "...": "../blocks/premium-learning-search/_premium-learning-search.json#/definitions/premium-learning-search"
+        },
+        {
+          "...": "../blocks/premium-learning-suggested-content/_premium-learning-suggested-content.json#/definitions/premium-learning-suggested-content"
+        },
+        {
+          "...": "../blocks/product-grid/_product-grid.json#/definitions/product-grid"
+        },
+        {
+          "...": "../blocks/product-interests/_product-interests.json#/definitions/product-interests"
+        },
+        {
+          "...": "../blocks/profile-menu/_profile-menu.json#/definitions/profile-menu"
+        },
+        {
+          "...": "../blocks/profile-welcome/_profile-welcome.json#/definitions/profile-welcome"
+        },
+        {
+          "...": "../blocks/qualtrics/_qualtrics.json#/definitions/qualtrics"
+        },
+        {
+          "...": "../blocks/question/_question.json#/definitions/question"
+        },
+        {
+          "...": "../blocks/quiz/_quiz.json#/definitions/quiz"
+        },
+        {
+          "...": "../blocks/quiz-scorecard/_quiz-scorecard.json#/definitions/quiz-scorecard"
+        },
+        {
+          "...": "../blocks/recently-reviewed/_recently-reviewed.json#/definitions/recently-reviewed"
+        },
+        {
+          "...": "../blocks/recommendation-marquee/_recommendation-marquee.json#/definitions/recommendation-marquee"
+        },
+        {
+          "...": "../blocks/recommended-content/_recommended-content.json#/definitions/recommended-content"
+        },
+        {
+          "...": "../blocks/recommended-courses/_recommended-courses.json#/definitions/recommended-courses"
+        },
+        {
+          "...": "../blocks/role-and-industry/_role-and-industry.json#/definitions/role-and-industry"
+        },
+        {
+          "...": "../blocks/search/_search.json#/definitions/search"
+        },
+        {
+          "...": "../blocks/secondary-search/_secondary-search.json#/definitions/secondary-search"
+        },
+        {
+          "...": "../blocks/sign-in/_sign-in.json#/definitions/sign-in"
+        },
+        {
+          "...": "../blocks/sign-up/_sign-up.json#/definitions/sign-up"
+        },
+        {
+          "...": "../blocks/slides/_slides.json#/definitions/slides"
+        },
+        {
+          "...": "../blocks/social/_social.json#/definitions/social"
+        },
+        {
+          "...": "../blocks/social-share/_social-share.json#/definitions/social-share"
+        },
+        {
+          "...": "../blocks/module/_module.json#/definitions/step"
+        },
+        {
+          "...": "../blocks/sticky-nav/_sticky-nav.json#/definitions/sticky-nav"
+        },
+        {
+          "...": "../blocks/sticky-nav/_sticky-nav.json#/definitions/sticky-nav-item"
+        },
+        {
+          "...": "../blocks/tabbed-cards/_tabbed-cards.json#/definitions/tabbed-cards"
+        },
+        {
+          "...": "../blocks/tabs/_tabs.json#/definitions/tabs"
+        },
+        {
+          "...": "../blocks/tabs/_tabs.json#/definitions/tab"
+        },
+        {
+          "...": "../blocks/tags/_tags.json#/definitions/article-tags"
+        },
+        {
+          "...": "../blocks/teaser/_teaser.json#/definitions/teaser"
+        },
+        {
+          "...": "../blocks/topic-results/_topic-results.json#/definitions/topic-results"
+        },
+        {
+          "...": "../blocks/upcoming-event/_upcoming-event.json#/definitions/upcoming-event"
+        },
+        {
+          "...": "../blocks/upcoming-event-v2/_upcoming-event-v2.json#/definitions/upcoming-event-v2"
+        },
+        {
+          "...": "../blocks/user-profile-card/_user-profile-card.json#/definitions/user-profile-card"
+        },
+        {
+          "...": "../blocks/video-embed/_video-embed.json#/definitions/video-embed"
+        }
+      ]
+    }
+  ]
+}

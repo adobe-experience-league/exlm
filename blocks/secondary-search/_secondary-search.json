@@ -1,0 +1,83 @@
+{
+  "definitions": [
+    {
+      "title": "Secondary Search",
+      "id": "secondary-search",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/franklin/components/block/v1/block",
+            "template": {
+              "name": "Secondary Search",
+              "model": "secondary-search",
+              "headingType": "h2"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "models": [
+    {
+      "id": "secondary-search",
+      "fields": [
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "heading",
+          "value": "",
+          "label": "Heading",
+          "description": "Sets the title for Secondary Search"
+        },
+        {
+          "component": "select",
+          "valueType": "string",
+          "name": "headingType",
+          "value": "h2",
+          "label": "Heading Type",
+          "options": [
+            {
+              "name": "H1",
+              "value": "h1"
+            },
+            {
+              "name": "H2",
+              "value": "h2"
+            },
+            {
+              "name": "H3",
+              "value": "h3"
+            },
+            {
+              "name": "H4",
+              "value": "h4"
+            },
+            {
+              "name": "H5",
+              "value": "h5"
+            },
+            {
+              "name": "H6",
+              "value": "h6"
+            }
+          ]
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "searchBar",
+          "value": "",
+          "label": "Search Bar Placeholder Text"
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "link",
+          "value": "",
+          "label": "Search Page URL"
+        }
+      ]
+    }
+  ],
+  "filters": []
+}

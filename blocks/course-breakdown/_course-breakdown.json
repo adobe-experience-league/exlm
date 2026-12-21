@@ -1,0 +1,187 @@
+{
+  "definitions": [
+    {
+      "title": "Course Breakdown",
+      "id": "course-breakdown",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/franklin/components/block/v1/block",
+            "template": {
+              "name": "Course Breakdown",
+              "model": "course-breakdown",
+              "filter": "course-breakdown",
+              "title": "In this Course",
+              "titleType": "h1",
+              "moduleTimeText": "1 Hour",
+              "courseInfoTitle": "Skills you'll gain from this Course",
+              "courseInfoTitleType": "h2",
+              "courseInfoDescription": "Course Info Description",
+              "courseCompletionPage": "",
+              "item": {
+                "sling:resourceType": "core/franklin/components/block/v1/block/item",
+                "name": "Course Breakdown Item",
+                "model": "course-breakdown-item",
+                "skill_track_url": "/content/exlm/global/en/courses/"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "title": "Course Breakdown Item",
+      "id": "course-breakdown-item",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/franklin/components/block/v1/block/item",
+            "template": {
+              "name": "Course Breakdown Item",
+              "model": "course-breakdown-item",
+              "skill_track_url": "/content/exlm/global/en/courses/"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "models": [
+    {
+      "id": "course-breakdown",
+      "fields": [
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "title",
+          "value": "",
+          "label": "Title",
+          "description": "Title for the course breakdown"
+        },
+        {
+          "component": "select",
+          "valueType": "string",
+          "name": "titleType",
+          "value": "h1",
+          "label": "Title Type",
+          "options": [
+            {
+              "name": "H1",
+              "value": "h1"
+            },
+            {
+              "name": "H2",
+              "value": "h2"
+            },
+            {
+              "name": "H3",
+              "value": "h3"
+            },
+            {
+              "name": "H4",
+              "value": "h4"
+            },
+            {
+              "name": "H5",
+              "value": "h5"
+            },
+            {
+              "name": "H6",
+              "value": "h6"
+            }
+          ]
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "moduleTimeText",
+          "value": "",
+          "label": "Module Time",
+          "description": "Time Taken to Complete the module"
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "courseInfoTitle",
+          "value": "",
+          "label": "Course info Title",
+          "description": "Title for the course Breadown info section"
+        },
+        {
+          "component": "select",
+          "valueType": "string",
+          "name": "courseInfoTitleType",
+          "value": "h2",
+          "label": "Course info Title Type",
+          "options": [
+            {
+              "name": "H1",
+              "value": "h1"
+            },
+            {
+              "name": "H2",
+              "value": "h2"
+            },
+            {
+              "name": "H3",
+              "value": "h3"
+            },
+            {
+              "name": "H4",
+              "value": "h4"
+            },
+            {
+              "name": "H5",
+              "value": "h5"
+            },
+            {
+              "name": "H6",
+              "value": "h6"
+            }
+          ]
+        },
+        {
+          "component": "richtext",
+          "valueType": "string",
+          "name": "courseInfoDescription",
+          "value": "",
+          "label": "Course info Description",
+          "description": "Description for the course Breadown info section"
+        },
+        {
+          "component": "aem-content",
+          "valueType": "string",
+          "name": "courseCompletionPage",
+          "value": "",
+          "label": "Course Completion Page",
+          "description": "URL to the course completion page",
+          "validation": {
+            "rootPath": "/content/exlm/global/en/courses"
+          }
+        }
+      ]
+    },
+    {
+      "id": "course-breakdown-item",
+      "fields": [
+        {
+          "component": "aem-content",
+          "valueType": "string",
+          "name": "skill_track_url",
+          "value": "",
+          "label": "Module Page URL",
+          "description": "URL to the Module",
+          "validation": {
+            "rootPath": "/content/exlm/global/en/courses"
+          }
+        }
+      ]
+    }
+  ],
+  "filters": [
+    {
+      "id": "course-breakdown",
+      "components": ["course-breakdown-item"]
+    }
+  ]
+}

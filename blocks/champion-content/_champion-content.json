@@ -1,0 +1,122 @@
+{
+  "definitions": [
+    {
+      "title": "Champion Content",
+      "id": "champion-content",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/franklin/components/block/v1/block/item",
+            "template": {
+              "name": "Champion Content",
+              "model": "champion-content"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "models": [
+    {
+      "id": "champion-content",
+      "fields": [
+        {
+          "component": "reference",
+          "valueType": "string",
+          "name": "eyebrowIcon",
+          "label": "Eyebrow Icon",
+          "description": "Small icon shown beside the Content Type label.",
+          "required": true
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "eyebrowIconAlt",
+          "value": "",
+          "label": "Eyebrow Icon Description",
+          "description": "A descriptive text of the icon will be shown as tooltip."
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "contentType",
+          "value": "",
+          "label": "Content Type",
+          "required": true
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "title",
+          "value": "",
+          "label": "Title",
+          "required": true
+        },
+        {
+          "component": "richtext",
+          "valueType": "string",
+          "name": "description",
+          "value": "",
+          "label": "Description",
+          "description": "Optional."
+        },
+        {
+          "component": "boolean",
+          "valueType": "boolean",
+          "name": "showByline",
+          "label": "Show Byline?",
+          "description": "Displays \"By {Champion Name}\" just above the footer text."
+        },
+        {
+          "component": "reference",
+          "valueType": "string",
+          "name": "footerIcon",
+          "label": "Footer Icon",
+          "description": "Small icon shown beside the Footer Text.",
+          "required": true
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "footerIconAlt",
+          "value": "",
+          "label": "Footer Icon Description",
+          "description": "A descriptive text of the icon will be shown as tooltip."
+        },
+        {
+          "component": "richtext",
+          "valueType": "string",
+          "name": "footerText",
+          "value": "",
+          "label": "Footer Text",
+          "description": "e.g. \"5 min read\", \"Solved by {name}\"",
+          "required": true
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "linkText",
+          "value": "",
+          "label": "CTA Text",
+          "description": "Text to be shown for the CTA link.",
+          "required": true
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "link",
+          "value": "",
+          "label": "CTA Link",
+          "description": "URL to open when the CTA is clicked.",
+          "required": true
+        }
+      ]
+    }
+  ],
+  "filters": [
+    {
+      "id": "champion-content",
+      "components": ["champion-content"]
+    }
+  ]
+}

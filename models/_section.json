@@ -1,0 +1,1210 @@
+{
+  "definitions": [
+    {
+      "title": "Editable Article Content Section",
+      "id": "article-content-section",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/franklin/components/section/v1/section",
+            "template": {
+              "filter": "article-content-section",
+              "name": "Article Content Section",
+              "model": "article-content-section",
+              "style": "article-content-section,default",
+              "text1": {
+                "sling:resourceType": "core/franklin/components/text/v1/text",
+                "name": "Text",
+                "model": "text",
+                "filter": "text",
+                "text": "<p>[Insert page summary here. 1-2 sentences are recommended for the page summary.]<br><br>To configure the page title, article author(s), and tags, navigate to Page-level properties by clicking Content Tree -&gt; Page -&gt; Properties. (remove this with text)</p>"
+              },
+              "article-tags": {
+                "sling:resourceType": "core/franklin/components/block/v1/block",
+                "name": "Tags",
+                "model": "article-tags"
+              },
+              "text2": {
+                "sling:resourceType": "core/franklin/components/text/v1/text",
+                "name": "Text",
+                "model": "text",
+                "filter": "text",
+                "text": "<p>[Insert article body content here. Add additional blocks below as needed]</p>"
+              },
+              "social-share": {
+                "sling:resourceType": "core/franklin/components/block/v1/block",
+                "name": "Social Share",
+                "model": "social-share",
+                "social network": ["facebook", "twitter", "linkedin"]
+              },
+              "author-summary": {
+                "sling:resourceType": "core/franklin/components/block/v1/block",
+                "name": "Author Summary",
+                "model": "author-summary"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "title": "Editable Article Header Section",
+      "id": "article-header-section",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/franklin/components/section/v1/section",
+            "template": {
+              "filter": "article-header-section",
+              "name": "Article Header Section",
+              "model": "article-header-section",
+              "style": "article-header-section",
+              "article-marquee": {
+                "sling:resourceType": "core/franklin/components/block/v1/block",
+                "name": "Article Marquee",
+                "model": "article-marquee",
+                "classes": "marquee-straight"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "title": "Editable Browse Rail Section",
+      "id": "browse-rail-section",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/franklin/components/section/v1/section",
+            "template": {
+              "filter": "browse-rail-section",
+              "name": "Browse Rail Section",
+              "model": "browse-rail-section",
+              "style": "browse-rail-section",
+              "browserail": {
+                "sling:resourceType": "core/franklin/components/block/v1/block",
+                "name": "Browse Rail",
+                "model": "browse-rail",
+                "navigation": "<ul><li><a href='/content/exlm/global/en/browse.html'>Title with Link</a><br><ul><li><a href='/content/exlm/global/en/browse.html'>Subtitle with link</a></li></ul></li><li>Title with no link<ul><li>Subtitle with no link</li></ul></li></ul>"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "title": "Courses Section",
+      "id": "courses-section",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/franklin/components/section/v1/section",
+            "template": {
+              "filter": "courses-section",
+              "name": "Courses Section",
+              "model": "courses-section",
+              "style": "courses-section,default"
+            }
+          }
+        }
+      }
+    },
+    {
+      "title": "Course Hub Section",
+      "id": "course-hub-section",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/franklin/components/section/v1/section",
+            "template": {
+              "filter": "course-hub-section",
+              "name": "Course Hub Section",
+              "model": "course-hub-section",
+              "style": "course-hub-section,default"
+            }
+          }
+        }
+      }
+    },
+    {
+      "title": "Profile Section",
+      "id": "profile-section",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/franklin/components/section/v1/section",
+            "template": {
+              "name": "Profile Section",
+              "model": "profile-section",
+              "style": "profile-section,default",
+              "filter": "profile-section"
+            }
+          }
+        }
+      }
+    },
+    {
+      "title": "Profile Bottom Section",
+      "id": "profile-bottom-section",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/franklin/components/section/v1/section",
+            "template": {
+              "name": "Profile Bottom Section",
+              "model": "profile-bottom-section",
+              "style": "profile-bottom-section,default",
+              "filter": "profile-bottom-section"
+            }
+          }
+        }
+      }
+    },
+    {
+      "title": "Section",
+      "id": "section",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/franklin/components/section/v1/section",
+            "template": {
+              "name": "Section",
+              "model": "section",
+              "style": "default",
+              "filter": "section"
+            }
+          }
+        }
+      }
+    },
+    {
+      "title": "Section (Test)",
+      "id": "section-test",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/franklin/components/section/v1/section",
+            "template": {
+              "name": "Section",
+              "model": "section",
+              "style": "default",
+              "filter": "section-test"
+            }
+          }
+        }
+      }
+    },
+    {
+      "title": "Sign Up Flow Section",
+      "id": "sign-up-flow-section",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/franklin/components/section/v1/section",
+            "template": {
+              "name": "Sign Up Flow Section",
+              "model": "sign-up-flow-section",
+              "style": "sign-up-flow-section",
+              "filter": "sign-up-flow-section"
+            }
+          }
+        }
+      }
+    },
+    {
+      "title": "Tab Section",
+      "id": "tab-section",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/franklin/components/section/v1/section",
+            "template": {
+              "name": "Tab Section",
+              "model": "tab-section",
+              "filter": "tab-section",
+              "style": "tab-section"
+            }
+          }
+        }
+      }
+    },
+    {
+      "title": "List Section",
+      "id": "list-section",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/franklin/components/section/v1/section",
+            "template": {
+              "name": "List Section",
+              "model": "list-section",
+              "filter": "list-section",
+              "style": "list-section",
+              "list-type": "ul"
+            }
+          }
+        }
+      }
+    },
+    {
+      "title": "Sticky Nav Section",
+      "id": "sticky-nav-section",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/franklin/components/section/v1/section",
+            "template": {
+              "name": "Sticky Nav Section",
+              "model": "sticky-nav-section",
+              "filter": "sticky-nav-section",
+              "style": "sticky-nav-section"
+            }
+          }
+        }
+      }
+    },
+    {
+      "title": "Premium Learning Section",
+      "id": "premium-learning-section",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/franklin/components/section/v1/section",
+            "template": {
+              "name": "Premium Learning Section",
+              "model": "premium-learning-section",
+              "style": "premium-learning-section,default",
+              "filter": "premium-learning-section"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "models": [
+    {
+      "id": "section",
+      "fields": [
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "id",
+          "value": "",
+          "label": "Section ID (Optional)",
+          "description": "Optional. A page-unique ID for links directly to this section, without #. Please use kebab-case: lowercase words separated by hyphens, e.g. section-id."
+        },
+        {
+          "component": "select",
+          "name": "style",
+          "value": "",
+          "label": "Background Color",
+          "description": "Section background color",
+          "valueType": "string",
+          "options": [
+            {
+              "name": "Default",
+              "value": "default"
+            },
+            {
+              "name": "White",
+              "value": "bg-white"
+            },
+            {
+              "name": "Dark Gray",
+              "value": "bg-dark-gray"
+            }
+          ]
+        },
+        {
+          "component": "boolean",
+          "valueType": "boolean",
+          "name": "center-aligned",
+          "label": "Align the default blocks in this section to the center.",
+          "description": "Enabling this option will align the default blocks in this section to the center."
+        },
+        {
+          "component": "boolean",
+          "valueType": "boolean",
+          "name": "always-show",
+          "label": "Do NOT hide on browse filter results?",
+          "description": "When browse-filter block is used, on browse-filter results, all sections below the browse-filter is hidden. Above toggle makes an exception to show this section even if the browse filter results are displayed."
+        },
+        {
+          "component": "boolean",
+          "valueType": "boolean",
+          "name": "new-tab",
+          "label": "Open Links in a New Tab?",
+          "description": "Enabling this option will open all links in the blocks within this section in a new tab."
+        }
+      ]
+    },
+    {
+      "id": "tab-section",
+      "fields": [
+        {
+          "component": "select",
+          "name": "style",
+          "value": "",
+          "label": "Style",
+          "description": "The section style",
+          "valueType": "string",
+          "hidden": true,
+          "options": []
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "title",
+          "value": "",
+          "label": "Tab heading"
+        }
+      ]
+    },
+    {
+      "id": "list-section",
+      "fields": [
+        {
+          "component": "select",
+          "name": "list-type",
+          "value": "",
+          "label": "List Type",
+          "description": "Type of list to display",
+          "valueType": "string",
+          "options": [
+            {
+              "name": "Unordered List",
+              "value": "ul"
+            },
+            {
+              "name": "Ordered List",
+              "value": "ol"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "browse-rail-section",
+      "fields": [
+        {
+          "component": "select",
+          "name": "style",
+          "value": "",
+          "label": "Style",
+          "description": "The section style",
+          "valueType": "string",
+          "hidden": true,
+          "options": []
+        }
+      ]
+    },
+    {
+      "id": "courses-section",
+      "fields": [
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "id",
+          "value": "",
+          "label": "Section ID (Optional)",
+          "description": "Optional. A page-unique ID for links directly to this section, without #. Please use kebab-case: lowercase words separated by hyphens, e.g. section-id."
+        },
+        {
+          "component": "select",
+          "name": "style",
+          "value": "",
+          "label": "Background Color",
+          "description": "Section background color",
+          "valueType": "string",
+          "options": [
+            {
+              "name": "Default",
+              "value": "courses-section,default"
+            },
+            {
+              "name": "White",
+              "value": "courses-section,bg-white"
+            },
+            {
+              "name": "Dark Gray",
+              "value": "courses-section,bg-dark-gray"
+            }
+          ]
+        },
+        {
+          "component": "boolean",
+          "valueType": "boolean",
+          "name": "center-aligned",
+          "label": "Align the default blocks in this section to the center.",
+          "description": "Enabling this option will align the default blocks in this section to the center."
+        }
+      ]
+    },
+    {
+      "id": "course-hub-section",
+      "fields": [
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "id",
+          "value": "",
+          "label": "Section ID (Optional)",
+          "description": "Optional. A page-unique ID for links directly to this section, without #. Please use kebab-case: lowercase words separated by hyphens, e.g. section-id."
+        },
+        {
+          "component": "select",
+          "name": "style",
+          "value": "",
+          "label": "Background Color",
+          "description": "Section background color",
+          "valueType": "string",
+          "options": [
+            {
+              "name": "Default",
+              "value": "course-hub-section,default"
+            },
+            {
+              "name": "White",
+              "value": "course-hub-section,bg-white"
+            },
+            {
+              "name": "Dark Gray",
+              "value": "course-hub-section,bg-dark-gray"
+            }
+          ]
+        },
+        {
+          "component": "boolean",
+          "valueType": "boolean",
+          "name": "center-aligned",
+          "label": "Align the default blocks in this section to the center.",
+          "description": "Enabling this option will align the default blocks in this section to the center."
+        }
+      ]
+    },
+    {
+      "id": "article-header-section",
+      "fields": [
+        {
+          "component": "select",
+          "name": "style",
+          "value": "",
+          "label": "Style",
+          "description": "The section style",
+          "valueType": "string",
+          "hidden": true,
+          "options": []
+        }
+      ]
+    },
+    {
+      "id": "article-content-section",
+      "fields": [
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "id",
+          "value": "",
+          "label": "Section ID (Optional)",
+          "description": "Optional. A page-unique ID for links directly to this section, without #. Please use kebab-case: lowercase words separated by hyphens, e.g. section-id."
+        },
+        {
+          "component": "select",
+          "name": "style",
+          "value": "",
+          "label": "Background Color",
+          "description": "Section background color",
+          "valueType": "string",
+          "options": [
+            {
+              "name": "Default",
+              "value": "article-content-section,default"
+            },
+            {
+              "name": "White",
+              "value": "article-content-section,bg-white"
+            },
+            {
+              "name": "Dark Gray",
+              "value": "article-content-section,bg-dark-gray"
+            }
+          ]
+        },
+        {
+          "component": "boolean",
+          "valueType": "boolean",
+          "name": "center-aligned",
+          "label": "Align the default blocks in this section to the center.",
+          "description": "Enabling this option will align the default blocks in this section to the center."
+        }
+      ]
+    },
+    {
+      "id": "profile-section",
+      "fields": [
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "id",
+          "value": "",
+          "label": "Section ID (Optional)",
+          "description": "Optional. A page-unique ID for links directly to this section, without #. Please use kebab-case: lowercase words separated by hyphens, e.g. section-id."
+        },
+        {
+          "component": "select",
+          "name": "style",
+          "value": "",
+          "label": "Background Color",
+          "description": "Section background color",
+          "valueType": "string",
+          "options": [
+            {
+              "name": "Default",
+              "value": "profile-section,default"
+            },
+            {
+              "name": "White",
+              "value": "profile-section,bg-white"
+            },
+            {
+              "name": "Dark Gray",
+              "value": "profile-section,bg-dark-gray"
+            }
+          ]
+        },
+        {
+          "component": "boolean",
+          "valueType": "boolean",
+          "name": "two-column-layout",
+          "label": "Enable two-column layout for this section?",
+          "description": "This will enable two-column layout for this particular section."
+        },
+        {
+          "component": "boolean",
+          "valueType": "boolean",
+          "name": "center-aligned",
+          "label": "Align the default blocks in this section to the center.",
+          "description": "Enabling this option will align the default blocks in this section to the center."
+        }
+      ]
+    },
+    {
+      "id": "profile-bottom-section",
+      "fields": [
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "id",
+          "value": "",
+          "label": "Section ID (Optional)",
+          "description": "Optional. A page-unique ID for links directly to this section, without #. Please use kebab-case: lowercase words separated by hyphens, e.g. section-id."
+        },
+        {
+          "component": "select",
+          "name": "style",
+          "value": "",
+          "label": "Background Color",
+          "description": "Section background color",
+          "valueType": "string",
+          "options": [
+            {
+              "name": "Default",
+              "value": "profile-bottom-section,default"
+            },
+            {
+              "name": "White",
+              "value": "profile-bottom-section,bg-white"
+            },
+            {
+              "name": "Dark Gray",
+              "value": "profile-bottom-section,bg-dark-gray"
+            }
+          ]
+        },
+        {
+          "component": "boolean",
+          "valueType": "boolean",
+          "name": "center-aligned",
+          "label": "Align the default blocks in this section to the center.",
+          "description": "Enabling this option will align the default blocks in this section to the center."
+        }
+      ]
+    },
+    {
+      "id": "sign-up-flow-section",
+      "fields": [
+        {
+          "component": "select",
+          "name": "style",
+          "value": "",
+          "label": "Background Color",
+          "description": "Section background color",
+          "valueType": "string",
+          "options": [
+            {
+              "name": "Default",
+              "value": "default"
+            },
+            {
+              "name": "White",
+              "value": "bg-white"
+            },
+            {
+              "name": "Dark Gray",
+              "value": "bg-dark-gray"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "premium-learning-section",
+      "fields": [
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "id",
+          "value": "",
+          "label": "Section ID (Optional)",
+          "description": "Optional. A page-unique ID for links directly to this section, without #. Please use kebab-case: lowercase words separated by hyphens, e.g. section-id."
+        },
+        {
+          "component": "select",
+          "name": "style",
+          "value": "",
+          "label": "Background Color",
+          "description": "Section background color",
+          "valueType": "string",
+          "options": [
+            {
+              "name": "Default",
+              "value": "premium-learning-section,default"
+            },
+            {
+              "name": "White",
+              "value": "premium-learning-section,bg-white"
+            },
+            {
+              "name": "Dark Gray",
+              "value": "premium-learning-section,bg-dark-gray"
+            }
+          ]
+        },
+        {
+          "component": "boolean",
+          "valueType": "boolean",
+          "name": "center-aligned",
+          "label": "Align the default blocks in this section to the center.",
+          "description": "Enabling this option will align the default blocks in this section to the center."
+        }
+      ]
+    },
+    {
+      "id": "sticky-nav-section",
+      "fields": [
+        {
+          "component": "select",
+          "name": "style",
+          "value": "",
+          "label": "Style",
+          "description": "The section style",
+          "valueType": "string",
+          "hidden": true,
+          "options": []
+        }
+      ]
+    }
+  ],
+  "filters": [
+    {
+      "id": "main",
+      "components": ["section", "tab-section", "list-section", "sticky-nav-section", "premium-learning-section"]
+    },
+    {
+      "id": "main-browse",
+      "components": [
+        "section",
+        "browse-rail-section",
+        "tab-section",
+        "list-section",
+        "sticky-nav-section",
+        "premium-learning-section"
+      ]
+    },
+    {
+      "id": "main-article",
+      "components": [
+        "article-content-section",
+        "article-header-section",
+        "section",
+        "tab-section",
+        "list-section",
+        "sticky-nav-section",
+        "premium-learning-section"
+      ]
+    },
+    {
+      "id": "main-profile",
+      "components": ["section", "profile-section", "profile-bottom-section", "premium-learning-section"]
+    },
+    {
+      "id": "main-signup",
+      "components": ["sign-up-flow-section"]
+    },
+    {
+      "id": "main-courses",
+      "components": [
+        "section",
+        "courses-section",
+        "tab-section",
+        "list-section",
+        "sticky-nav-section",
+        "premium-learning-section"
+      ]
+    },
+    {
+      "id": "main-course-hub",
+      "components": [
+        "section",
+        "course-hub-section",
+        "tab-section",
+        "list-section",
+        "sticky-nav-section",
+        "premium-learning-section"
+      ]
+    },
+    {
+      "id": "main-test",
+      "components": ["section", "section-test"]
+    },
+    {
+      "id": "section",
+      "components": [
+        "text",
+        "aligned-text",
+        "image",
+        "button",
+        "title",
+        "columns",
+        "icon-block",
+        "curated-cards",
+        "premium-learning-active-content",
+        "premium-learning-suggested-content",
+        "premium-learning-browse-cards",
+        "premium-learning-recommended-content",
+        "premium-learning-search",
+        "teaser",
+        "detailed-teaser",
+        "marquee-video-full-bleed",
+        "marquee",
+        "carousel",
+        "sign-up",
+        "video-embed",
+        "iframe-app",
+        "html-app",
+        "secondary-search",
+        "accordion-group",
+        "media",
+        "media-panel",
+        "authorable-card",
+        "events",
+        "featured-cards",
+        "events-cards",
+        "events-search",
+        "perspectives-search",
+        "adls-cards",
+        "tabbed-cards",
+        "tabs",
+        "recommended-courses",
+        "recommended-content",
+        "recommendation-marquee",
+        "block-quote",
+        "callout",
+        "featured-authors",
+        "featured-advocates",
+        "champion-detail",
+        "inline-survey",
+        "featured-content",
+        "browse-filters",
+        "topic-results",
+        "announcement-ribbon",
+        "qualtrics",
+        "upcoming-event",
+        "upcoming-event-v2",
+        "notification-banner",
+        "code",
+        "playlist-browse",
+        "atomic-search",
+        "module-meta",
+        "module",
+        "quiz",
+        "drill-in",
+        "flip-card",
+        "course-breakdown",
+        "course-marquee",
+        "course-completion",
+        "course-awards",
+        "inprogress-courses",
+        "browse-courses",
+        "course-recap",
+        "slides",
+        "quiz-scorecard",
+        "grid-cards",
+        "playlist-embed",
+        "premium-learning-profile-badges"
+      ]
+    },
+    {
+      "id": "section-test",
+      "components": [
+        "adobe-account-card",
+        "article-marquee",
+        "article-tags",
+        "author-bio",
+        "author-summary",
+        "awards",
+        "bookmarks",
+        "data-and-email-consent",
+        "email-card",
+        "note",
+        "personalized-content-placeholder",
+        "premium-learning-bookmarks",
+        "product-interests",
+        "profile-welcome",
+        "recently-reviewed",
+        "role-and-industry",
+        "social-share",
+        "user-profile-card"
+      ]
+    },
+    {
+      "id": "profile-bottom-section",
+      "components": [
+        "text",
+        "aligned-text",
+        "image",
+        "button",
+        "title",
+        "columns",
+        "icon-block",
+        "curated-cards",
+        "teaser",
+        "detailed-teaser",
+        "marquee-video-full-bleed",
+        "marquee",
+        "carousel",
+        "sign-up",
+        "video-embed",
+        "iframe-app",
+        "html-app",
+        "secondary-search",
+        "accordion-group",
+        "media",
+        "media-panel",
+        "authorable-card",
+        "events",
+        "featured-cards",
+        "events-cards",
+        "adls-cards",
+        "tabbed-cards",
+        "tabs",
+        "recommended-courses",
+        "recommended-content",
+        "recommendation-marquee",
+        "block-quote",
+        "callout",
+        "featured-authors",
+        "inline-survey",
+        "featured-content",
+        "browse-filters",
+        "topic-results",
+        "announcement-ribbon",
+        "qualtrics",
+        "upcoming-event",
+        "upcoming-event-v2"
+      ]
+    },
+    {
+      "id": "section-article",
+      "components": [
+        "text",
+        "aligned-text",
+        "image",
+        "button",
+        "title",
+        "columns",
+        "icon-block",
+        "curated-cards",
+        "teaser",
+        "detailed-teaser",
+        "marquee-video-full-bleed",
+        "marquee",
+        "carousel",
+        "sign-up",
+        "video-embed",
+        "secondary-search",
+        "accordion-group",
+        "media",
+        "media-panel",
+        "authorable-card",
+        "events",
+        "featured-cards",
+        "events-cards",
+        "adls-cards",
+        "tabbed-cards",
+        "tabs",
+        "recommended-courses",
+        "recommended-content",
+        "recommendation-marquee",
+        "block-quote",
+        "callout",
+        "featured-authors",
+        "inline-survey",
+        "featured-content",
+        "browse-filters",
+        "perspectives-search",
+        "topic-results",
+        "article-tags",
+        "qualtrics",
+        "code",
+        "announcement-ribbon",
+        "playlist-embed"
+      ]
+    },
+    {
+      "id": "tab-section",
+      "components": [
+        "text",
+        "aligned-text",
+        "image",
+        "button",
+        "title",
+        "columns",
+        "icon-block",
+        "teaser",
+        "detailed-teaser",
+        "video-embed",
+        "media",
+        "media-panel",
+        "block-quote",
+        "callout",
+        "note"
+      ]
+    },
+    {
+      "id": "list-section",
+      "components": ["list-item"]
+    },
+    {
+      "id": "sticky-nav-section",
+      "components": ["sticky-nav"]
+    },
+    {
+      "id": "section-browse",
+      "components": [
+        "text",
+        "aligned-text",
+        "image",
+        "button",
+        "title",
+        "columns",
+        "icon-block",
+        "curated-cards",
+        "teaser",
+        "detailed-teaser",
+        "marquee-video-full-bleed",
+        "marquee",
+        "sign-up",
+        "video-embed",
+        "secondary-search",
+        "accordion-group",
+        "media",
+        "media-panel",
+        "authorable-card",
+        "events",
+        "browse-filters",
+        "featured-cards",
+        "events-cards",
+        "adls-cards",
+        "tabbed-cards",
+        "tabs",
+        "recommended-courses",
+        "recommended-content",
+        "recommendation-marquee",
+        "block-quote",
+        "callout",
+        "qualtrics",
+        "announcement-ribbon"
+      ]
+    },
+    {
+      "id": "section-author-bio",
+      "components": ["author-bio"]
+    },
+    {
+      "id": "section-header",
+      "components": [
+        "adobe-logo",
+        "brand",
+        "nav",
+        "search",
+        "language-selector",
+        "sign-in",
+        "profile-menu",
+        "product-grid"
+      ]
+    },
+    {
+      "id": "section-footer",
+      "components": ["footer-breadcrumb", "footer-item", "social", "footer-copyrights"]
+    },
+    {
+      "id": "profile-section",
+      "components": [
+        "text",
+        "aligned-text",
+        "title",
+        "button",
+        "image",
+        "adobe-account-card",
+        "data-and-email-consent",
+        "role-and-industry",
+        "user-profile-card",
+        "email-card",
+        "product-interests",
+        "product-experience-level",
+        "bookmarks",
+        "awards",
+        "course-awards",
+        "profile-welcome",
+        "recommended-content",
+        "recommendation-marquee",
+        "personalized-content-placeholder",
+        "announcement-ribbon",
+        "recently-reviewed",
+        "qualtrics",
+        "premium-learning-profile-badges"
+      ]
+    },
+    {
+      "id": "courses-section",
+      "components": [
+        "text",
+        "aligned-text",
+        "title",
+        "button",
+        "image",
+        "announcement-ribbon",
+        "module-meta",
+        "module",
+        "quiz",
+        "drill-in",
+        "flip-card",
+        "course-breakdown",
+        "course-marquee",
+        "course-completion",
+        "course-awards",
+        "course-recap",
+        "inprogress-courses",
+        "browse-courses",
+        "quiz-scorecard",
+        "playlist-embed"
+      ]
+    },
+    {
+      "id": "course-hub-section",
+      "components": [
+        "text",
+        "aligned-text",
+        "title",
+        "button",
+        "image",
+        "announcement-ribbon",
+        "marquee-video-full-bleed",
+        "marquee",
+        "inprogress-courses",
+        "browse-courses"
+      ]
+    },
+    {
+      "id": "sign-up-flow-section",
+      "components": [
+        "text",
+        "aligned-text",
+        "title",
+        "button",
+        "image",
+        "adobe-account-card",
+        "data-and-email-consent",
+        "role-and-industry",
+        "user-profile-card",
+        "product-interests",
+        "product-experience-level",
+        "icon-block"
+      ]
+    },
+    {
+      "id": "article-content-section",
+      "components": [
+        "text",
+        "aligned-text",
+        "image",
+        "button",
+        "title",
+        "cards",
+        "columns",
+        "icon-block",
+        "curated-cards",
+        "teaser",
+        "detailed-teaser",
+        "marquee-video-full-bleed",
+        "marquee",
+        "carousel",
+        "sign-up",
+        "video-embed",
+        "media",
+        "media-panel",
+        "block-quote",
+        "callout",
+        "article-tags",
+        "author-summary",
+        "social-share",
+        "featured-authors",
+        "inline-survey",
+        "featured-content",
+        "note",
+        "qualtrics",
+        "code",
+        "announcement-ribbon",
+        "slides",
+        "playlist-embed"
+      ]
+    },
+    {
+      "id": "browse-rail-section",
+      "components": ["browse-rail"]
+    },
+    {
+      "id": "article-header-section",
+      "components": []
+    },
+    {
+      "id": "premium-learning-section",
+      "components": [
+        "text",
+        "aligned-text",
+        "title",
+        "button",
+        "image",
+        "premium-learning-search",
+        "premium-learning-browse-cards",
+        "premium-learning-active-content",
+        "premium-learning-suggested-content",
+        "premium-learning-recommended-content",
+        "premium-learning-bookmarks",
+        "premium-learning-profile-badges"
+      ]
+    }
+  ]
+}

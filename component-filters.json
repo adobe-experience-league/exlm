@@ -4,6 +4,46 @@
     "components": []
   },
   {
+    "id": "rte-custom-options",
+    "components": [],
+    "rte": {
+      "format": ["bold", "italic", "underline"],
+      "alignment": [],
+      "indentation": [],
+      "sr_script": ["superscript", "subscript"],
+      "list": [],
+      "insert": ["link"],
+      "advanced": [],
+      "extensions": [],
+      "editor": ["removeformat"],
+      "blocks": []
+    }
+  },
+  {
+    "id": "rte-no-headings",
+    "components": [],
+    "rte": {
+      "toolbar": {
+        "format": ["bold", "italic", "underline"],
+        "blocks": ["paragraph"],
+        "alignment": [],
+        "indentation": [],
+        "sr_script": ["superscript", "subscript"],
+        "list": ["bullet_list", "ordered_list"],
+        "insert": ["link"],
+        "editor": ["removeformat"]
+      },
+      "actions": {
+        "bullet_list": {
+          "wrapInParagraphs": true
+        },
+        "ordered_list": {
+          "wrapInParagraphs": true
+        }
+      }
+    }
+  },
+  {
     "id": "main",
     "components": ["section", "tab-section", "list-section", "sticky-nav-section", "premium-learning-section"]
   },
@@ -493,14 +533,6 @@
     ]
   },
   {
-    "id": "columns",
-    "components": []
-  },
-  {
-    "id": "column",
-    "components": ["columns-text-no-h1", "image", "button", "columns-title"]
-  },
-  {
     "id": "text",
     "rte": {
       "toolbar": {
@@ -526,30 +558,8 @@
     "components": ["richtext"]
   },
   {
-    "id": "columns-text-no-h1",
-    "rte": {
-      "toolbar": {
-        "format": ["bold", "italic"],
-        "blocks": ["paragraph", "h2", "h3", "h4", "h5", "h6", "code_block", "blockquote"],
-        "alignment": [],
-        "indentation": [],
-        "sr_script": ["superscript", "subscript"],
-        "list": ["bullet_list", "ordered_list"],
-        "insert": ["link"],
-        "advanced": [],
-        "extensions": [],
-        "editor": ["removeformat"]
-      },
-      "actions": {
-        "bullet_list": {
-          "wrapInParagraphs": true
-        },
-        "ordered_list": {
-          "wrapInParagraphs": true
-        }
-      }
-    },
-    "components": ["richtext"]
+    "id": "accordion",
+    "components": ["accordion"]
   },
   {
     "id": "aligned-text",
@@ -578,8 +588,70 @@
     "components": ["richtext"]
   },
   {
+    "id": "authorable-card",
+    "components": ["authored-card"]
+  },
+  {
     "id": "cards",
     "components": ["card"]
+  },
+  {
+    "id": "champion-content",
+    "components": ["champion-content"]
+  },
+  {
+    "id": "columns",
+    "components": []
+  },
+  {
+    "id": "column",
+    "components": ["columns-text-no-h1", "image", "button", "columns-title"]
+  },
+  {
+    "id": "columns-text-no-h1",
+    "rte": {
+      "toolbar": {
+        "format": ["bold", "italic"],
+        "blocks": ["paragraph", "h2", "h3", "h4", "h5", "h6", "code_block", "blockquote"],
+        "alignment": [],
+        "indentation": [],
+        "sr_script": ["superscript", "subscript"],
+        "list": ["bullet_list", "ordered_list"],
+        "insert": ["link"],
+        "advanced": [],
+        "extensions": [],
+        "editor": ["removeformat"]
+      },
+      "actions": {
+        "bullet_list": {
+          "wrapInParagraphs": true
+        },
+        "ordered_list": {
+          "wrapInParagraphs": true
+        }
+      }
+    },
+    "components": ["richtext"]
+  },
+  {
+    "id": "course-breakdown",
+    "components": ["course-breakdown-item"]
+  },
+  {
+    "id": "drill-in",
+    "components": ["drill-in-callout"]
+  },
+  {
+    "id": "events",
+    "components": ["event-item"]
+  },
+  {
+    "id": "featured-advocates",
+    "components": ["featured-advocate-item"]
+  },
+  {
+    "id": "flip-card",
+    "components": ["flip-card-item"]
   },
   {
     "id": "grid-cards",
@@ -590,35 +662,11 @@
     "components": ["icon-card"]
   },
   {
-    "id": "teaser",
-    "components": ["teaser", "detailed-teaser", "media"]
+    "id": "list-item",
+    "components": ["list-content", "code", "note", "video-embed"]
   },
   {
     "id": "media-panel",
-    "components": []
-  },
-  {
-    "id": "accordion",
-    "components": ["accordion"]
-  },
-  {
-    "id": "champion-content",
-    "components": ["champion-content"]
-  },
-  {
-    "id": "featured-advocates",
-    "components": ["featured-advocate-item"]
-  },
-  {
-    "id": "authorable-card",
-    "components": ["authored-card"]
-  },
-  {
-    "id": "tab",
-    "components": ["tab"]
-  },
-  {
-    "id": "topic-results",
     "components": []
   },
   {
@@ -630,67 +678,19 @@
     "components": ["question"]
   },
   {
-    "id": "drill-in",
-    "components": ["drill-in-callout"]
-  },
-  {
-    "id": "flip-card",
-    "components": ["flip-card-item"]
-  },
-  {
-    "id": "events",
-    "components": ["event-item"]
-  },
-  {
-    "id": "course-breakdown",
-    "components": ["course-breakdown-item"]
-  },
-  {
-    "id": "list-item",
-    "components": ["list-content", "code", "note", "video-embed"]
-  },
-  {
     "id": "sticky-nav",
     "components": ["sticky-nav-item"]
   },
   {
-    "id": "rte-custom-options",
-    "components": [],
-    "rte": {
-      "format": ["bold", "italic", "underline"],
-      "alignment": [],
-      "indentation": [],
-      "sr_script": ["superscript", "subscript"],
-      "list": [],
-      "insert": ["link"],
-      "advanced": [],
-      "extensions": [],
-      "editor": ["removeformat"],
-      "blocks": []
-    }
+    "id": "tab",
+    "components": ["tab"]
   },
   {
-    "id": "rte-no-headings",
-    "components": [],
-    "rte": {
-      "toolbar": {
-        "format": ["bold", "italic", "underline"],
-        "blocks": ["paragraph"],
-        "alignment": [],
-        "indentation": [],
-        "sr_script": ["superscript", "subscript"],
-        "list": ["bullet_list", "ordered_list"],
-        "insert": ["link"],
-        "editor": ["removeformat"]
-      },
-      "actions": {
-        "bullet_list": {
-          "wrapInParagraphs": true
-        },
-        "ordered_list": {
-          "wrapInParagraphs": true
-        }
-      }
-    }
+    "id": "teaser",
+    "components": ["teaser", "detailed-teaser", "media"]
+  },
+  {
+    "id": "topic-results",
+    "components": []
   }
 ]

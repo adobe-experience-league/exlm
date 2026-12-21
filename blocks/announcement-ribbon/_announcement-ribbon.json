@@ -1,0 +1,542 @@
+{
+  "definitions": [
+    {
+      "title": "Announcement Ribbon",
+      "id": "announcement-ribbon",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/franklin/components/block/v1/block",
+            "template": {
+              "name": "Announcement Ribbon",
+              "model": "announcement-ribbon",
+              "filter": "rte-custom-options",
+              "title": "Announcement Ribbon Title",
+              "titleType": "h3",
+              "description": "Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt",
+              "customHexCode": "FFFFFF",
+              "classes": ["light", "cta1-primary", "cta2-primary"]
+            }
+          }
+        }
+      }
+    }
+  ],
+  "models": [
+    {
+      "id": "announcement-ribbon",
+      "fields": [
+        {
+          "component": "reference",
+          "valueType": "string",
+          "name": "iconImage",
+          "label": "Icon Image",
+          "description": "Sets the Icon Image",
+          "multi": false
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "iconImageAlt",
+          "label": "Icon Image Alt Text",
+          "description": "Sets the icon image's alternative text"
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "title",
+          "value": "",
+          "label": "Heading"
+        },
+        {
+          "component": "select",
+          "valueType": "string",
+          "name": "titleType",
+          "value": "h3",
+          "label": "Heading Type",
+          "options": [
+            {
+              "name": "H1",
+              "value": "h1"
+            },
+            {
+              "name": "H2",
+              "value": "h2"
+            },
+            {
+              "name": "H3",
+              "value": "h3"
+            },
+            {
+              "name": "H4",
+              "value": "h4"
+            },
+            {
+              "name": "H5",
+              "value": "h5"
+            },
+            {
+              "name": "H6",
+              "value": "h6"
+            }
+          ]
+        },
+        {
+          "component": "richtext",
+          "valueType": "string",
+          "name": "description",
+          "value": "",
+          "label": "Description"
+        },
+        {
+          "component": "multiselect",
+          "name": "classes",
+          "label": "Block options",
+          "valueType": "string",
+          "required": true,
+          "maxSize": 12,
+          "options": [
+            {
+              "name": "Theme",
+              "children": [
+                {
+                  "name": "Light",
+                  "value": "light"
+                },
+                {
+                  "name": "Dark",
+                  "value": "dark"
+                }
+              ]
+            },
+            {
+              "name": "Size Variant",
+              "children": [
+                {
+                  "name": "Small (Default)",
+                  "value": "small"
+                },
+                {
+                  "name": "Medium",
+                  "value": "medium"
+                }
+              ]
+            },
+            {
+              "name": "Display Preferences",
+              "children": [
+                {
+                  "name": "Banner for Adobe employee only?",
+                  "value": "internal-banner"
+                }
+              ]
+            },
+            {
+              "name": "Features",
+              "children": [
+                {
+                  "name": "Dismissable",
+                  "value": "dismissable"
+                }
+              ]
+            },
+            {
+              "name": "Style Options",
+              "children": [
+                {
+                  "name": "Add a background image",
+                  "value": "fill-image"
+                }
+              ]
+            },
+            {
+              "name": "Background Color",
+              "children": [
+                {
+                  "name": "Gray",
+                  "value": "bg-spectrum-gray-700"
+                },
+                {
+                  "name": "Blue",
+                  "value": "bg-spectrum-blue-700"
+                },
+                {
+                  "name": "Green",
+                  "value": "bg-spectrum-green-700"
+                },
+                {
+                  "name": "Orange",
+                  "value": "bg-spectrum-orange-700"
+                },
+                {
+                  "name": "Red",
+                  "value": "bg-spectrum-red-700"
+                },
+                {
+                  "name": "Celery",
+                  "value": "bg-spectrum-celery-700"
+                },
+                {
+                  "name": "Chartreuse",
+                  "value": "bg-spectrum-chartreuse-700"
+                },
+                {
+                  "name": "Cyan",
+                  "value": "bg-spectrum-cyan-700"
+                },
+                {
+                  "name": "Fuchsia",
+                  "value": "bg-spectrum-fuchsia-700"
+                },
+                {
+                  "name": "Indigo",
+                  "value": "bg-spectrum-indigo-700"
+                },
+                {
+                  "name": "Magenta",
+                  "value": "bg-spectrum-magenta-700"
+                },
+                {
+                  "name": "Purple",
+                  "value": "bg-spectrum-purple-700"
+                },
+                {
+                  "name": "Seafoam",
+                  "value": "bg-spectrum-seafoam-700"
+                },
+                {
+                  "name": "Yellow",
+                  "value": "bg-spectrum-yellow-700"
+                },
+                {
+                  "name": "Adobe Red",
+                  "value": "bg-non-spectrum-adobe-red"
+                },
+                {
+                  "name": "Custom",
+                  "value": "custom"
+                }
+              ]
+            },
+            {
+              "name": "First CTA Style",
+              "children": [
+                {
+                  "name": "Primary",
+                  "value": "cta1-primary"
+                },
+                {
+                  "name": "Secondary",
+                  "value": "cta1-secondary"
+                },
+                {
+                  "name": "Tertiary",
+                  "value": "cta1-tertiary"
+                },
+                {
+                  "name": "Custom",
+                  "value": "cta1-custom"
+                }
+              ]
+            },
+            {
+              "name": "First CTA Custom Background Color (used only when First CTA Style = Custom)",
+              "children": [
+                {
+                  "name": "Black",
+                  "value": "cta1-bg-spectrum-gray-900"
+                },
+                {
+                  "name": "White",
+                  "value": "cta1-bg-spectrum-gray-50"
+                },
+                {
+                  "name": "Gray",
+                  "value": "cta1-bg-spectrum-gray-700"
+                },
+                {
+                  "name": "Blue",
+                  "value": "cta1-bg-non-spectrum-custom-cta-blue"
+                },
+                {
+                  "name": "Green",
+                  "value": "cta1-bg-spectrum-green-700"
+                },
+                {
+                  "name": "Orange",
+                  "value": "cta1-bg-spectrum-orange-700"
+                },
+                {
+                  "name": "Red",
+                  "value": "cta1-bg-spectrum-red-700"
+                },
+                {
+                  "name": "Celery",
+                  "value": "cta1-bg-spectrum-celery-700"
+                },
+                {
+                  "name": "Chartreuse",
+                  "value": "cta1-bg-spectrum-chartreuse-700"
+                },
+                {
+                  "name": "Cyan",
+                  "value": "cta1-bg-spectrum-cyan-700"
+                },
+                {
+                  "name": "Fuchsia",
+                  "value": "cta1-bg-spectrum-fuchsia-700"
+                },
+                {
+                  "name": "Indigo",
+                  "value": "cta1-bg-spectrum-indigo-700"
+                },
+                {
+                  "name": "Magenta",
+                  "value": "cta1-bg-spectrum-magenta-700"
+                },
+                {
+                  "name": "Purple",
+                  "value": "cta1-bg-spectrum-purple-700"
+                },
+                {
+                  "name": "Seafoam",
+                  "value": "cta1-bg-spectrum-seafoam-700"
+                },
+                {
+                  "name": "Yellow",
+                  "value": "cta1-bg-spectrum-yellow-700"
+                },
+                {
+                  "name": "Adobe Red",
+                  "value": "cta1-bg-non-spectrum-adobe-red"
+                }
+              ]
+            },
+            {
+              "name": "First CTA Custom Text Color (used only when First CTA Style = Custom)",
+              "children": [
+                {
+                  "name": "White",
+                  "value": "cta1-text-white"
+                },
+                {
+                  "name": "Black",
+                  "value": "cta1-text-black"
+                }
+              ]
+            },
+            {
+              "name": "Second CTA Style",
+              "children": [
+                {
+                  "name": "Primary",
+                  "value": "cta2-primary"
+                },
+                {
+                  "name": "Secondary",
+                  "value": "cta2-secondary"
+                },
+                {
+                  "name": "Tertiary",
+                  "value": "cta2-tertiary"
+                },
+                {
+                  "name": "Custom",
+                  "value": "cta2-custom"
+                }
+              ]
+            },
+            {
+              "name": "Second CTA Custom Background Color (used only when Second CTA Style = Custom)",
+              "children": [
+                {
+                  "name": "Black",
+                  "value": "cta2-bg-spectrum-gray-900"
+                },
+                {
+                  "name": "White",
+                  "value": "cta2-bg-spectrum-gray-50"
+                },
+                {
+                  "name": "Gray",
+                  "value": "cta2-bg-spectrum-gray-700"
+                },
+                {
+                  "name": "Blue",
+                  "value": "cta2-bg-non-spectrum-custom-cta-blue"
+                },
+                {
+                  "name": "Green",
+                  "value": "cta2-bg-spectrum-green-700"
+                },
+                {
+                  "name": "Orange",
+                  "value": "cta2-bg-spectrum-orange-700"
+                },
+                {
+                  "name": "Red",
+                  "value": "cta2-bg-spectrum-red-700"
+                },
+                {
+                  "name": "Celery",
+                  "value": "cta2-bg-spectrum-celery-700"
+                },
+                {
+                  "name": "Chartreuse",
+                  "value": "cta2-bg-spectrum-chartreuse-700"
+                },
+                {
+                  "name": "Cyan",
+                  "value": "cta2-bg-spectrum-cyan-700"
+                },
+                {
+                  "name": "Fuchsia",
+                  "value": "cta2-bg-spectrum-fuchsia-700"
+                },
+                {
+                  "name": "Indigo",
+                  "value": "cta2-bg-spectrum-indigo-700"
+                },
+                {
+                  "name": "Magenta",
+                  "value": "cta2-bg-spectrum-magenta-700"
+                },
+                {
+                  "name": "Purple",
+                  "value": "cta2-bg-spectrum-purple-700"
+                },
+                {
+                  "name": "Seafoam",
+                  "value": "cta2-bg-spectrum-seafoam-700"
+                },
+                {
+                  "name": "Yellow",
+                  "value": "cta2-bg-spectrum-yellow-700"
+                },
+                {
+                  "name": "Adobe Red",
+                  "value": "cta2-bg-non-spectrum-adobe-red"
+                }
+              ]
+            },
+            {
+              "name": "Second CTA Custom Text Color (used only when Second CTA Style = Custom)",
+              "children": [
+                {
+                  "name": "White",
+                  "value": "cta2-text-white"
+                },
+                {
+                  "name": "Black",
+                  "value": "cta2-text-black"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "condition": {
+            "some": [
+              {
+                "var": "classes"
+              },
+              {
+                "===": [
+                  {
+                    "var": ""
+                  },
+                  "fill-image"
+                ]
+              }
+            ]
+          },
+          "component": "reference",
+          "valueType": "string",
+          "name": "fileReference",
+          "label": "Image",
+          "description": "The background image",
+          "multi": false
+        },
+        {
+          "condition": {
+            "some": [
+              {
+                "var": "classes"
+              },
+              {
+                "===": [
+                  {
+                    "var": ""
+                  },
+                  "fill-image"
+                ]
+              }
+            ]
+          },
+          "component": "text",
+          "valueType": "string",
+          "name": "fileReferenceAlt",
+          "value": "",
+          "label": "Image Alt Text",
+          "description": "A descriptive text of the image for accessibility"
+        },
+        {
+          "condition": {
+            "some": [
+              {
+                "var": "classes"
+              },
+              {
+                "===": [
+                  {
+                    "var": ""
+                  },
+                  "custom"
+                ]
+              }
+            ]
+          },
+          "component": "text",
+          "valueType": "string",
+          "name": "customHexCode",
+          "value": "",
+          "label": "Custom Hexcode",
+          "description": "Enter the custom hex code, such as FFFFFF (without the # symbol)."
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "cta1_linkText",
+          "value": "",
+          "label": "First CTA Text",
+          "description": "Text to be shown inside button."
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "cta1_link",
+          "value": "",
+          "label": "First CTA Link",
+          "description": "What link to open when clicking the button."
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "cta2_linkText",
+          "value": "",
+          "label": "Second CTA Text",
+          "description": "Text to be shown inside button."
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "cta2_link",
+          "value": "",
+          "label": "Second CTA Link",
+          "description": "What link to open when clicking the button."
+        }
+      ]
+    }
+  ],
+  "filters": []
+}

@@ -39,6 +39,24 @@ The action is the entry point for all HTML delivered to https://aem.live service
 | `npm run format`  | Format code                            |
 | `npm run lint`    | Run JS/CSS linters                     |
 
+## Universal Editor configuration
+
+UE configuration follows the [xwalk boilerplate](https://github.com/adobe-rnd/aem-boilerplate-xwalk) distributed JSON pattern:
+
+- Edit `blocks/<block>/_<block>.json` for a block's `definitions`, `models`, and `filters`, including nested items.
+- Edit shared page metadata, default content, sections/template containers, and RTE filters under `models/`.
+- Register definitions in `models/_component-definition.json` using explicit ID references to preserve component palette order.
+- Block models and filters are discovered automatically by wildcard references in their manifests; no individual registration is needed. Shared partials remain explicitly referenced.
+- Generated top-level models and filters follow shared-reference order then sorted block paths. Field order within models and allowed-component order within filters are preserved.
+- Update the relevant allowed-component filter in its source partial when registering a new block.
+- Run `npm run build:json` to regenerate the three root `component-*.json` files, then `npm run test:ue` to verify that every source entry is included exactly once and the outputs are current. Do not edit the generated files directly.
+- For the commit workflow, edit UE sources, stage the changes, and commit. When UE source changes are staged (including deletions), the Husky hook automatically builds/formats root JSONs, runs `npm run test:ue`, and stages generated outputs only after both succeed. No manual build/test commands are needed for this commit workflow; run them manually when you need updated outputs or validation before committing.
+- The hook rejects unstaged/untracked UE source or output changes rather than accidentally including them. If tests fail after generation, the commit is blocked and generated outputs remain in the working tree; fix the failure and stage or stash those changes before retrying.
+- Unrelated commits skip UE generation/tests. Existing staged-file checks still run on every commit; the full `npm run quality` gate remains in PR CI, not this UE hook. Automated UE tests do not replace authenticated authoring QA.
+
+The root JSON URLs consumed by UE remain unchanged; no browser-side build is added.
+For authoring QA, open existing pages for each template in an authenticated Universal Editor session, verify page/section properties and the add-component palette, and edit/save representative simple and nested blocks (for example teaser, columns, tabs, and accordion). Confirm previewed pages still render as before.
+
 ## Copilot PR review
 
 [Copilot PR Review](.github/workflows/copilot-review.yaml) reviews non-draft PRs automatically, including fork PRs.
