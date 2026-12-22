@@ -138,7 +138,7 @@ export default async function ProfileRail(block) {
     }
   });
 
-  const inActiveLinks = block.querySelectorAll('.profile-rail-links > li > a:not(.active)');
+  const inActiveLinks = block.querySelectorAll('.profile-rail-links li a:not(.active)');
   const profileRailOverlay = document.createElement('div');
   profileRailOverlay.classList.add('profile-rail-overlay', 'hidden');
   inActiveLinks.forEach((link) => {
@@ -146,16 +146,18 @@ export default async function ProfileRail(block) {
   });
   block.append(profileRailOverlay);
 
+  const activeNavLinkSelector = '.profile-rail-links li a.active';
   document.addEventListener('click', (event) => {
-    if (event.target.closest('.profile-rail-links > li > a.active')) {
+    const activeNavLink = event.target.closest(activeNavLinkSelector);
+    if (activeNavLink) {
       if (!window.matchMedia('(min-width: 1024)').matches) {
         event.preventDefault();
-        event.target.classList.toggle('overlay-active');
+        activeNavLink.classList.toggle('overlay-active');
         profileRailOverlay.classList.toggle('hidden');
       }
     } else {
       profileRailOverlay.classList.add('hidden');
-      block.querySelector('.profile-rail-links > li > a.active')?.classList.remove('overlay-active');
+      block.querySelector(activeNavLinkSelector)?.classList.remove('overlay-active');
     }
   });
 
