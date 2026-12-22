@@ -1,0 +1,179 @@
+{
+  "definitions": [
+    {
+      "title": "Code",
+      "id": "code",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/franklin/components/block/v1/block",
+            "template": {
+              "name": "Code",
+              "model": "code"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "models": [
+    {
+      "id": "code",
+      "fields": [
+        {
+          "component": "multiselect",
+          "name": "classes",
+          "label": "Block Options",
+          "description": "Options that affect block appearance and behavior.",
+          "valueType": "string",
+          "required": true,
+          "maxSize": 3,
+          "options": [
+            {
+              "name": "Code Language",
+              "children": [
+                {
+                  "name": "None",
+                  "value": "language-none"
+                },
+                {
+                  "name": "JSON",
+                  "value": "language-json"
+                },
+                {
+                  "name": "Javascript",
+                  "value": "language-javascript"
+                },
+                {
+                  "name": "Markdown",
+                  "value": "language-markdown"
+                },
+                {
+                  "name": "HTML",
+                  "value": "language-html"
+                },
+                {
+                  "name": "Java",
+                  "value": "language-java"
+                },
+                {
+                  "name": "CSS",
+                  "value": "language-css"
+                },
+                {
+                  "name": "Python",
+                  "value": "language-python"
+                },
+                {
+                  "name": "Markup",
+                  "value": "language-markup"
+                },
+                {
+                  "name": "JSON5",
+                  "value": "language-json5"
+                },
+                {
+                  "name": "JSONP",
+                  "value": "language-jsonp"
+                },
+                {
+                  "name": "Git",
+                  "value": "language-git"
+                },
+                {
+                  "name": "GraphQL",
+                  "value": "language-graphql"
+                },
+                {
+                  "name": "HTTP",
+                  "value": "language-http"
+                },
+                {
+                  "name": "HTTP Pulbic-Key-Pins",
+                  "value": "language-hpkp"
+                },
+                {
+                  "name": "HTTPS",
+                  "value": "language-https"
+                },
+                {
+                  "name": "R",
+                  "value": "language-r"
+                },
+                {
+                  "name": "React JSX",
+                  "value": "language-jsx"
+                },
+                {
+                  "name": "React TSX",
+                  "value": "language-tsx"
+                }
+              ]
+            },
+            {
+              "name": "Style Options",
+              "children": [
+                {
+                  "name": "Enable line numbering",
+                  "value": "line-numbers"
+                },
+                {
+                  "name": "Enable adjustable code block height",
+                  "value": "expandable"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "component": "richtext",
+          "valueType": "string",
+          "name": "code",
+          "value": "",
+          "label": "Code",
+          "description": "Enter the code and ensure the text is wrapped inside a preformatted <pre> tag."
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "start-line",
+          "value": "",
+          "label": "Line numbering",
+          "description": "Add a number to start the numbering the code on a number other than 1."
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "highlight",
+          "value": "",
+          "label": "Line highlighting",
+          "description": "Add number to highlight rows within a code block. E.g. 1-3, 6 will highlight lines 1 through 3 and 6."
+        },
+        {
+          "condition": {
+            "some": [
+              {
+                "var": "classes"
+              },
+              {
+                "===": [
+                  {
+                    "var": ""
+                  },
+                  "expandable"
+                ]
+              }
+            ]
+          },
+          "component": "text",
+          "valueType": "string",
+          "name": "initial-code-lines",
+          "value": "",
+          "label": "Default code lines to display",
+          "description": "Set how many code lines are visible before expanding to show more."
+        }
+      ]
+    }
+  ],
+  "filters": []
+}

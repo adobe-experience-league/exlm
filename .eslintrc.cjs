@@ -24,6 +24,13 @@ module.exports = {
   },
   overrides: [
     {
+      files: ['build/**/*.js', '.husky/*.mjs'],
+      env: { node: true },
+      rules: {
+        'import/no-extraneous-dependencies': ['error', { devDependencies: true }],
+      },
+    },
+    {
       // Node-side build/test tooling, not browser app code: console output is the point,
       // __dirname is the standard ESM idiom, and recording/generation scripts intentionally
       // await one block/variation at a time in a shared browser session.

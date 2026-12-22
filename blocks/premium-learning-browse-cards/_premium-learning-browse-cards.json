@@ -1,0 +1,130 @@
+{
+  "definitions": [
+    {
+      "title": "Premium Learning Browse Cards",
+      "id": "premium-learning-browse-cards",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/franklin/components/block/v1/block",
+            "template": {
+              "name": "Premium Learning Browse Cards",
+              "model": "premium-learning-browse-cards",
+              "headingType": "h2",
+              "contentType": "premium-learning-course"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "models": [
+    {
+      "id": "premium-learning-browse-cards",
+      "fields": [
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "title",
+          "value": "",
+          "label": "Title",
+          "description": "Sets the title for the Premium learning browse cards block."
+        },
+        {
+          "component": "select",
+          "valueType": "string",
+          "name": "titleType",
+          "value": "h3",
+          "label": "Title Heading Type",
+          "options": [
+            {
+              "name": "H1",
+              "value": "h1"
+            },
+            {
+              "name": "H2",
+              "value": "h2"
+            },
+            {
+              "name": "H3",
+              "value": "h3"
+            },
+            {
+              "name": "H4",
+              "value": "h4"
+            },
+            {
+              "name": "H5",
+              "value": "h5"
+            },
+            {
+              "name": "H6",
+              "value": "h6"
+            }
+          ]
+        },
+        {
+          "component": "richtext",
+          "valueType": "string",
+          "name": "description",
+          "value": "",
+          "label": "Long Description",
+          "description": "Sets the description of Premium learning browse cards block."
+        },
+        {
+          "component": "multiselect",
+          "valueType": "string",
+          "name": "contentType",
+          "value": "premium-learning-course",
+          "label": "Learning Type",
+          "description": "Select which premium learning learning type(s) to display",
+          "required": true,
+          "options": [
+            {
+              "name": "Premium Learning Course",
+              "value": "premium-learning-course"
+            },
+            {
+              "name": "Premium Learning Cohort",
+              "value": "premium-learning-cohort"
+            }
+          ]
+        },
+        {
+          "component": "custom-aem-tag",
+          "name": "pl-tq-product",
+          "label": "Product(s) v2",
+          "valueType": "string",
+          "description": "Select the product for which courses/cohorts should be displayed. Optional - all are included if no selection is made.",
+          "dataSource": {
+            "type": "action",
+            "config": {
+              "name": "getTQTags",
+              "params": {
+                "taxonomyType": "product"
+              }
+            }
+          },
+          "extensionId": "exl-ue-extension"
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "cta_linkText",
+          "value": "",
+          "label": "View More Text",
+          "description": "Text to be shown as the link."
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "cta_link",
+          "value": "",
+          "label": "View More Link",
+          "description": "This link will be displayed only if the selected product has more than 4 results"
+        }
+      ]
+    }
+  ],
+  "filters": []
+}

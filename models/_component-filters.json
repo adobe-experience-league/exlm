@@ -1,0 +1,14 @@
+[
+  {
+    "...": "./_filters.json#/filters"
+  },
+  {
+    "...": "./_section.json#/filters"
+  },
+  {
+    "...": "./_text.json#/filters"
+  },
+  {
+    "...": "../blocks/*/_*.json#/filters"
+  }
+]

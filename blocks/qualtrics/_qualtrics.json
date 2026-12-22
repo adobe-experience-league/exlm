@@ -1,0 +1,35 @@
+{
+  "definitions": [
+    {
+      "title": "Qualtrics",
+      "id": "qualtrics",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/franklin/components/block/v1/block",
+            "template": {
+              "name": "Qualtrics",
+              "model": "qualtrics"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "models": [
+    {
+      "id": "qualtrics",
+      "fields": [
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "qualtrics-selector",
+          "value": "",
+          "label": "Qualtrics selector",
+          "description": "Enter the 'Qualtrics selector'."
+        }
+      ]
+    }
+  ],
+  "filters": []
+}

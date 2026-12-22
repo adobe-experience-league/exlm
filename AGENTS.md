@@ -80,6 +80,19 @@ Each block should stay **self-contained** and export a default async `decorate(b
 
 When changing structure or selectors, check **existing pages** and the [pull request template](.github/pull_request_template.md) test URL list.
 
+### Universal Editor configuration
+
+- **Agents must edit block-level sources**, not the generated root `component-definition.json`, `component-models.json`, or `component-filters.json`.
+- Each UE-configured block owns `blocks/<block>/_<block>.json` with `definitions`, `models`, and `filters` arrays. Keep nested item definitions/models/filters with their parent block.
+- Shared page metadata, default content, sections/template containers, and RTE filters live in `models/_*.json`. Column-specific default-content variants belong to `blocks/columns/_columns.json`.
+- Keep explicit ID references in `models/_component-definition.json` to preserve the component palette order; register new definitions there.
+- The model and filter manifests explicitly reference shared partials and automatically discover block entries with `../blocks/*/_*.json#/models` and `../blocks/*/_*.json#/filters`. New block models/filters need no individual manifest registration. Update the relevant allowed-component filters when adding a component.
+- Top-level model/filter order follows shared references then sorted block paths. Preserve field order within models and component order within filters.
+- Run `npm run build:json` when updated local outputs are needed before committing. Review generated changes for missing/duplicate entries and unintended field or filter changes. Commit sources, manifests, and all three generated root JSONs together.
+- The pre-commit hook automatically builds/formats root JSONs and stages outputs after a successful build for staged UE source additions, edits, renames, or deletions. Developers can edit, stage, and commit without manually running the build. Unrelated commits skip this pipeline; full quality checks remain in PR CI.
+- Stage or stash all other UE source/output changes first; partially staged UE changes are rejected to avoid committing unstaged work. Build failures block the commit. No dedicated UE consistency tests run automatically; successful generation does not establish semantic validity or complete source coverage.
+- Preserve existing IDs, field order, defaults, templates, and filter memberships during configuration-only refactors. Validate authoring of pages, templates, and nested blocks in an authenticated UE environment when changing authoring behavior.
+
 ### `scripts.js` critical path
 
 `scripts/scripts.js` is on the critical path. **Do not add heavy top-level imports** there; load nonessential code with dynamic `import()` as done elsewhere in the file.

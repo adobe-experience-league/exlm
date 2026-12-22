@@ -1,0 +1,497 @@
+{
+  "definitions": [],
+  "models": [
+    {
+      "id": "page-metadata",
+      "fields": [
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "jcr:title",
+          "label": "Page Title",
+          "description": "Sets the title of the page in page meta."
+        },
+        {
+          "component": "date-time",
+          "valueType": "date-time",
+          "name": "content-modified-time",
+          "label": "Custom Last Updated Date",
+          "description": "Overrides the last content update date of the page in page metadata.",
+          "placeholder": "YYYY-MM-DD HH:mm:ss"
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "cq:translationMethod",
+          "label": "Page Translation method",
+          "description": "Displays the translation method applied to this page.",
+          "readOnly": true
+        },
+        {
+          "component": "aem-content",
+          "valueType": "string",
+          "name": "signout-redirect-url",
+          "label": "Sign out Redirect URL",
+          "validation": {
+            "rootPath": "/content/exlm/global"
+          }
+        }
+      ]
+    },
+    {
+      "id": "article-metadata",
+      "fields": [
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "jcr:title",
+          "label": "Page Title",
+          "description": "Sets the title of the page in page meta."
+        },
+        {
+          "component": "aem-content",
+          "valueType": "string[]",
+          "value": [],
+          "name": "author-bio-page",
+          "multi": true,
+          "label": "Author Bio page URL",
+          "validation": {
+            "rootPath": "/content/exlm/global/en/perspectives/authors"
+          }
+        },
+        {
+          "component": "custom-aem-tag",
+          "name": "tq-products",
+          "label": "Product(s) v2",
+          "valueType": "string",
+          "description": "Sets the Top Quadrant products(s) tags in page meta.",
+          "dataSource": {
+            "type": "action",
+            "config": {
+              "name": "getTQTags",
+              "params": {
+                "taxonomyType": "product",
+                "validation": true
+              }
+            }
+          },
+          "extensionId": "exl-ue-extension"
+        },
+        {
+          "component": "tq-action-button",
+          "name": "generateTQTags",
+          "label": "Generate TQ Tags",
+          "valueType": "string",
+          "extensionId": "exl-ue-extension",
+          "options": {
+            "requiredTagsToEnable": ["tq-products"]
+          }
+        },
+        {
+          "component": "custom-aem-tag",
+          "name": "tq-roles",
+          "label": "Role(s) v2",
+          "valueType": "string",
+          "description": "Sets the Top Quadrant role(s) tags in page meta.",
+          "dataSource": {
+            "type": "action",
+            "config": {
+              "name": "getTQTags",
+              "params": {
+                "taxonomyType": "role",
+                "validation": true
+              }
+            }
+          },
+          "extensionId": "exl-ue-extension"
+        },
+        {
+          "component": "custom-aem-tag",
+          "name": "tq-levels",
+          "label": "Experience Level(s) v2",
+          "valueType": "string",
+          "description": "Sets the Top Quadrant level(s) tags in page meta.",
+          "dataSource": {
+            "type": "action",
+            "config": {
+              "name": "getTQTags",
+              "params": {
+                "taxonomyType": "level",
+                "validation": true
+              }
+            }
+          },
+          "extensionId": "exl-ue-extension"
+        },
+        {
+          "component": "custom-aem-tag",
+          "name": "tq-features",
+          "label": "Feature(s) v2",
+          "valueType": "string",
+          "description": "Sets the Top Quadrant feature(s) tags in page meta.",
+          "dataSource": {
+            "type": "action",
+            "config": {
+              "name": "getTQTags",
+              "params": {
+                "taxonomyType": "feature",
+                "validation": true
+              }
+            }
+          },
+          "options": {
+            "dependentField": {
+              "name": "tq-products",
+              "taxonomyType": "product"
+            },
+            "requiredTagsToEnable": ["tq-products"]
+          },
+          "extensionId": "exl-ue-extension"
+        },
+        {
+          "component": "custom-aem-tag",
+          "name": "tq-subfeatures",
+          "label": "Sub Feature(s) v2",
+          "valueType": "string",
+          "description": "Sets the Top Quadrant subfeature(s) tags in page meta.",
+          "dataSource": {
+            "type": "action",
+            "config": {
+              "name": "getTQTags",
+              "params": {
+                "taxonomyType": "subfeature",
+                "validation": true
+              }
+            }
+          },
+          "options": {
+            "dependentField": {
+              "name": "tq-features",
+              "taxonomyType": "feature"
+            },
+            "requiredTagsToEnable": ["tq-features"]
+          },
+          "extensionId": "exl-ue-extension"
+        },
+        {
+          "component": "custom-aem-tag",
+          "name": "tq-industries",
+          "label": "Industries v2",
+          "valueType": "string",
+          "description": "Sets the Top Quadrant industries tags in page meta.",
+          "dataSource": {
+            "type": "action",
+            "config": {
+              "name": "getTQTags",
+              "params": {
+                "taxonomyType": "industry",
+                "validation": true
+              }
+            }
+          },
+          "extensionId": "exl-ue-extension"
+        },
+        {
+          "component": "custom-aem-tag",
+          "name": "tq-topics",
+          "label": "Topic(s) v2",
+          "valueType": "string",
+          "description": "Sets the Top Quadrant topic(s) tags in page meta.",
+          "dataSource": {
+            "type": "action",
+            "config": {
+              "name": "getTQTags",
+              "params": {
+                "taxonomyType": "topic",
+                "validation": true
+              }
+            }
+          },
+          "extensionId": "exl-ue-extension"
+        },
+        {
+          "component": "date-time",
+          "valueType": "date-time",
+          "name": "content-modified-time",
+          "label": "Custom Last Updated Date",
+          "description": "Overrides the last content update date of the page in page metadata.",
+          "placeholder": "YYYY-MM-DD HH:mm:ss"
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "cq:translationMethod",
+          "label": "Page Translation method",
+          "description": "Displays the translation method applied to this page.",
+          "readOnly": true
+        },
+        {
+          "component": "aem-content",
+          "valueType": "string",
+          "name": "signout-redirect-url",
+          "label": "Sign out Redirect URL",
+          "validation": {
+            "rootPath": "/content/exlm/global"
+          }
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "redpen-properties",
+          "label": "RedPen Properties",
+          "description": "Full RedPen score API response for this page, set automatically when scoring is run from the RedPen panel.",
+          "readOnly": true,
+          "hidden": true
+        }
+      ]
+    },
+    {
+      "id": "author-metadata",
+      "fields": [
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "jcr:title",
+          "label": "Page Title",
+          "description": "Sets the title of the page in page meta."
+        }
+      ]
+    },
+    {
+      "id": "course-metadata",
+      "fields": [
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "jcr:title",
+          "label": "Page Title",
+          "description": "Sets the title of the page in page meta."
+        },
+        {
+          "component": "aem-content",
+          "valueType": "string[]",
+          "value": [],
+          "name": "instructor-page",
+          "multi": true,
+          "label": "Instructor page URL",
+          "validation": {
+            "rootPath": "/content/exlm/global/en/courses/instructors"
+          }
+        },
+        {
+          "component": "custom-aem-tag",
+          "name": "tq-products",
+          "label": "Product(s) v2",
+          "valueType": "string",
+          "description": "Sets the Top Quadrant products(s) tags in page meta.",
+          "dataSource": {
+            "type": "action",
+            "config": {
+              "name": "getTQTags",
+              "params": {
+                "taxonomyType": "product",
+                "validation": true
+              }
+            }
+          },
+          "extensionId": "exl-ue-extension"
+        },
+        {
+          "component": "tq-action-button",
+          "name": "generateTQTags",
+          "label": "Generate TQ Tags",
+          "valueType": "string",
+          "extensionId": "exl-ue-extension",
+          "options": {
+            "requiredTagsToEnable": ["tq-products"]
+          }
+        },
+        {
+          "component": "custom-aem-tag",
+          "name": "tq-roles",
+          "label": "Role(s) v2",
+          "valueType": "string",
+          "description": "Sets the Top Quadrant role(s) tags in page meta.",
+          "dataSource": {
+            "type": "action",
+            "config": {
+              "name": "getTQTags",
+              "params": {
+                "taxonomyType": "role",
+                "validation": true
+              }
+            }
+          },
+          "extensionId": "exl-ue-extension"
+        },
+        {
+          "component": "custom-aem-tag",
+          "name": "tq-levels",
+          "label": "Experience Level(s) v2",
+          "valueType": "string",
+          "description": "Sets the Top Quadrant level(s) tags in page meta.",
+          "dataSource": {
+            "type": "action",
+            "config": {
+              "name": "getTQTags",
+              "params": {
+                "taxonomyType": "level",
+                "validation": true
+              }
+            }
+          },
+          "extensionId": "exl-ue-extension"
+        },
+        {
+          "component": "custom-aem-tag",
+          "name": "tq-features",
+          "label": "Feature(s) v2",
+          "valueType": "string",
+          "description": "Sets the Top Quadrant feature(s) tags in page meta.",
+          "dataSource": {
+            "type": "action",
+            "config": {
+              "name": "getTQTags",
+              "params": {
+                "taxonomyType": "feature",
+                "validation": true
+              }
+            }
+          },
+          "options": {
+            "dependentField": {
+              "name": "tq-products",
+              "taxonomyType": "product"
+            },
+            "requiredTagsToEnable": ["tq-products"]
+          },
+          "extensionId": "exl-ue-extension"
+        },
+        {
+          "component": "custom-aem-tag",
+          "name": "tq-subfeatures",
+          "label": "Sub Feature(s) v2",
+          "valueType": "string",
+          "description": "Sets the Top Quadrant subfeature(s) tags in page meta.",
+          "dataSource": {
+            "type": "action",
+            "config": {
+              "name": "getTQTags",
+              "params": {
+                "taxonomyType": "subfeature",
+                "validation": true
+              }
+            }
+          },
+          "options": {
+            "dependentField": {
+              "name": "tq-features",
+              "taxonomyType": "feature"
+            },
+            "requiredTagsToEnable": ["tq-features"]
+          },
+          "extensionId": "exl-ue-extension"
+        },
+        {
+          "component": "custom-aem-tag",
+          "name": "tq-industries",
+          "label": "Industries v2",
+          "valueType": "string",
+          "description": "Sets the Top Quadrant industries tags in page meta.",
+          "dataSource": {
+            "type": "action",
+            "config": {
+              "name": "getTQTags",
+              "params": {
+                "taxonomyType": "industry",
+                "validation": true
+              }
+            }
+          },
+          "extensionId": "exl-ue-extension"
+        },
+        {
+          "component": "custom-aem-tag",
+          "name": "tq-topics",
+          "label": "Topic(s) v2",
+          "valueType": "string",
+          "description": "Sets the Top Quadrant topic(s) tags in page meta.",
+          "dataSource": {
+            "type": "action",
+            "config": {
+              "name": "getTQTags",
+              "params": {
+                "taxonomyType": "topic",
+                "validation": true
+              }
+            }
+          },
+          "extensionId": "exl-ue-extension"
+        },
+        {
+          "component": "date-time",
+          "valueType": "date-time",
+          "name": "content-modified-time",
+          "label": "Custom Last Updated Date",
+          "description": "Overrides the last content update date of the page in page metadata.",
+          "placeholder": "YYYY-MM-DD HH:mm:ss"
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "cq:translationMethod",
+          "label": "Page Translation method",
+          "description": "Displays the translation method applied to this page.",
+          "readOnly": true
+        },
+        {
+          "component": "aem-content",
+          "valueType": "string",
+          "name": "signout-redirect-url",
+          "label": "Sign out Redirect URL",
+          "validation": {
+            "rootPath": "/content/exlm/global"
+          }
+        }
+      ]
+    },
+    {
+      "id": "course-hub-metadata",
+      "fields": [
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "jcr:title",
+          "label": "Page Title",
+          "description": "Sets the title of the page in page meta."
+        },
+        {
+          "component": "date-time",
+          "valueType": "date-time",
+          "name": "content-modified-time",
+          "label": "Custom Last Updated Date",
+          "description": "Overrides the last content update date of the page in page metadata.",
+          "placeholder": "YYYY-MM-DD HH:mm:ss"
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "cq:translationMethod",
+          "label": "Page Translation method",
+          "description": "Displays the translation method applied to this page.",
+          "readOnly": true
+        },
+        {
+          "component": "aem-content",
+          "valueType": "string",
+          "name": "signout-redirect-url",
+          "label": "Sign out Redirect URL",
+          "validation": {
+            "rootPath": "/content/exlm/global"
+          }
+        }
+      ]
+    }
+  ],
+  "filters": []
+}

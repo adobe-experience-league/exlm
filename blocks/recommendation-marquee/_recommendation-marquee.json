@@ -1,0 +1,503 @@
+{
+  "definitions": [
+    {
+      "title": "Recommendation Marquee",
+      "id": "recommendation-marquee",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/franklin/components/block/v1/block",
+            "template": {
+              "name": "Recommendation Marquee",
+              "model": "recommendation-marquee",
+              "roles": ["profile_context"],
+              "filterProductBy": "all_adobe_products",
+              "headingType": "h2"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "models": [
+    {
+      "id": "recommendation-marquee",
+      "fields": [
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "heading",
+          "value": "",
+          "label": "Heading",
+          "description": "Sets the heading."
+        },
+        {
+          "component": "select",
+          "valueType": "string",
+          "name": "headingType",
+          "value": "h2",
+          "label": "Heading Type",
+          "options": [
+            {
+              "name": "H1",
+              "value": "h1"
+            },
+            {
+              "name": "H2",
+              "value": "h2"
+            },
+            {
+              "name": "H3",
+              "value": "h3"
+            },
+            {
+              "name": "H4",
+              "value": "h4"
+            },
+            {
+              "name": "H5",
+              "value": "h5"
+            },
+            {
+              "name": "H6",
+              "value": "h6"
+            }
+          ]
+        },
+        {
+          "component": "richtext",
+          "valueType": "string",
+          "name": "description",
+          "value": "",
+          "label": "Description",
+          "description": "Sets the description."
+        },
+        {
+          "component": "select",
+          "name": "cardOne",
+          "value": "",
+          "label": "Card One",
+          "description": "Recommendation results will be placed on the page based on content type by order selected, if no content type is selected will be dynamic based on profile context.",
+          "valueType": "string",
+          "options": [
+            {
+              "name": "Default",
+              "value": ""
+            },
+            {
+              "name": "Certification",
+              "value": "certification"
+            },
+            {
+              "name": "Communities",
+              "value": "community"
+            },
+            {
+              "name": "Courses",
+              "value": "course"
+            },
+            {
+              "name": "Documentation",
+              "value": "documentation"
+            },
+            {
+              "name": "On-Demand Event",
+              "value": "Event|On Demand Event"
+            },
+            {
+              "name": "Playlists",
+              "value": "playlist"
+            },
+            {
+              "name": "Perspectives",
+              "value": "perspective"
+            },
+            {
+              "name": "Troubleshooting",
+              "value": "troubleshooting"
+            },
+            {
+              "name": "Tutorials",
+              "value": "tutorial"
+            }
+          ]
+        },
+        {
+          "component": "select",
+          "name": "cardTwo",
+          "value": "",
+          "label": "Card Two",
+          "description": "Recommendation results will be placed on the page based on content type by order selected, if no content type is selected will be dynamic based on profile context.",
+          "valueType": "string",
+          "options": [
+            {
+              "name": "Default",
+              "value": ""
+            },
+            {
+              "name": "Certification",
+              "value": "certification"
+            },
+            {
+              "name": "Communities",
+              "value": "community"
+            },
+            {
+              "name": "Courses",
+              "value": "course"
+            },
+            {
+              "name": "Documentation",
+              "value": "documentation"
+            },
+            {
+              "name": "On-Demand Event",
+              "value": "Event|On Demand Event"
+            },
+            {
+              "name": "Playlists",
+              "value": "playlist"
+            },
+            {
+              "name": "Perspectives",
+              "value": "perspective"
+            },
+            {
+              "name": "Troubleshooting",
+              "value": "troubleshooting"
+            },
+            {
+              "name": "Tutorials",
+              "value": "tutorial"
+            },
+            {
+              "name": "Upcoming Event",
+              "value": "Event|Upcoming Event"
+            }
+          ]
+        },
+        {
+          "component": "select",
+          "name": "cardThree",
+          "value": "",
+          "label": "Card Three",
+          "description": "Recommendation results will be placed on the page based on content type by order selected, if no content type is selected will be dynamic based on profile context.",
+          "valueType": "string",
+          "options": [
+            {
+              "name": "Default",
+              "value": ""
+            },
+            {
+              "name": "Certification",
+              "value": "certification"
+            },
+            {
+              "name": "Communities",
+              "value": "community"
+            },
+            {
+              "name": "Courses",
+              "value": "course"
+            },
+            {
+              "name": "Documentation",
+              "value": "documentation"
+            },
+            {
+              "name": "On-Demand Event",
+              "value": "Event|On Demand Event"
+            },
+            {
+              "name": "Playlists",
+              "value": "playlist"
+            },
+            {
+              "name": "Perspectives",
+              "value": "perspective"
+            },
+            {
+              "name": "Troubleshooting",
+              "value": "troubleshooting"
+            },
+            {
+              "name": "Tutorials",
+              "value": "tutorial"
+            },
+            {
+              "name": "Upcoming Event",
+              "value": "Event|Upcoming Event"
+            }
+          ]
+        },
+        {
+          "component": "select",
+          "name": "cardFour",
+          "value": "",
+          "label": "Card Four",
+          "description": "Recommendation results will be placed on the page based on content type by order selected, if no content type is selected will be dynamic based on profile context.",
+          "valueType": "string",
+          "options": [
+            {
+              "name": "Default",
+              "value": ""
+            },
+            {
+              "name": "Certification",
+              "value": "certification"
+            },
+            {
+              "name": "Communities",
+              "value": "community"
+            },
+            {
+              "name": "Courses",
+              "value": "course"
+            },
+            {
+              "name": "Documentation",
+              "value": "documentation"
+            },
+            {
+              "name": "On-Demand Event",
+              "value": "Event|On Demand Event"
+            },
+            {
+              "name": "Playlists",
+              "value": "playlist"
+            },
+            {
+              "name": "Perspectives",
+              "value": "perspective"
+            },
+            {
+              "name": "Troubleshooting",
+              "value": "troubleshooting"
+            },
+            {
+              "name": "Tutorials",
+              "value": "tutorial"
+            },
+            {
+              "name": "Upcoming Event",
+              "value": "Event|Upcoming Event"
+            }
+          ]
+        },
+        {
+          "component": "select",
+          "name": "cardFive",
+          "value": "",
+          "label": "Card Five",
+          "description": "Recommendation results will be placed on the page based on content type by order selected, if no content type is selected will be dynamic based on profile context.",
+          "valueType": "string",
+          "options": [
+            {
+              "name": "Default",
+              "value": ""
+            },
+            {
+              "name": "Certification",
+              "value": "certification"
+            },
+            {
+              "name": "Communities",
+              "value": "community"
+            },
+            {
+              "name": "Courses",
+              "value": "course"
+            },
+            {
+              "name": "Documentation",
+              "value": "documentation"
+            },
+            {
+              "name": "On-Demand Event",
+              "value": "Event|On Demand Event"
+            },
+            {
+              "name": "Playlists",
+              "value": "playlist"
+            },
+            {
+              "name": "Perspectives",
+              "value": "perspective"
+            },
+            {
+              "name": "Troubleshooting",
+              "value": "troubleshooting"
+            },
+            {
+              "name": "Tutorials",
+              "value": "tutorial"
+            },
+            {
+              "name": "Upcoming Event",
+              "value": "Event|Upcoming Event"
+            }
+          ]
+        },
+        {
+          "component": "radio-group",
+          "name": "filterProductBy",
+          "value": "",
+          "label": "Filter Product By:",
+          "valueType": "string",
+          "options": [
+            {
+              "name": "All Adobe Products ",
+              "value": "all_adobe_products"
+            },
+            {
+              "name": "Profile Context",
+              "value": "profile_context"
+            },
+            {
+              "name": "Specific Products",
+              "value": "specific_products"
+            }
+          ]
+        },
+        {
+          "component": "radio-group",
+          "name": "sortBy",
+          "value": "",
+          "label": "Sort by",
+          "valueType": "string",
+          "options": [
+            {
+              "name": "Relevance",
+              "value": "RELEVANCE"
+            },
+            {
+              "name": "Most recent",
+              "value": "MOST_RECENT"
+            },
+            {
+              "name": "Most popular",
+              "value": "MOST_POPULAR"
+            }
+          ]
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "resultText",
+          "value": "",
+          "label": "Result text",
+          "description": "Sets the result text."
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "linkText",
+          "value": "",
+          "label": "Link text",
+          "description": "Sets the text for link."
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "link",
+          "value": "",
+          "label": "Link URL",
+          "description": "Sets the text url."
+        },
+        {
+          "component": "select",
+          "name": "classes",
+          "label": "Block options",
+          "description": "Options that affect block appearance and behavior.",
+          "valueType": "string",
+          "value": "",
+          "options": [
+            {
+              "name": "Default",
+              "value": ""
+            },
+            {
+              "name": "Default to Coveo",
+              "value": "coveo-only"
+            }
+          ]
+        },
+        {
+          "condition": {
+            "===": [
+              {
+                "var": "filterProductBy"
+              },
+              "specific_products"
+            ]
+          },
+          "component": "custom-aem-tag",
+          "name": "product-tq",
+          "label": "Product(s) v2",
+          "valueType": "string",
+          "description": "Optional - all are included if no selection is made.",
+          "dataSource": {
+            "type": "action",
+            "config": {
+              "name": "getTQTags",
+              "params": {
+                "taxonomyType": "product"
+              }
+            }
+          },
+          "extensionId": "exl-ue-extension"
+        },
+        {
+          "condition": {
+            "===": [
+              {
+                "var": "filterProductBy"
+              },
+              "specific_products"
+            ]
+          },
+          "component": "custom-aem-tag",
+          "name": "feature-tq",
+          "label": "Feature(s) v2",
+          "valueType": "string",
+          "description": "Optional - all are included if no selection is made.",
+          "dataSource": {
+            "type": "action",
+            "config": {
+              "name": "getTQTags",
+              "params": {
+                "taxonomyType": "feature"
+              }
+            }
+          },
+          "options": {
+            "dependentField": {
+              "name": "product-tq",
+              "taxonomyType": "product"
+            },
+            "requiredTagsToEnable": ["product-tq"]
+          },
+          "extensionId": "exl-ue-extension"
+        },
+        {
+          "component": "custom-aem-tag",
+          "name": "role-tq",
+          "label": "Role(s) v2",
+          "valueType": "string",
+          "description": "Optional - roles from profile will be picked if no selection is made.",
+          "dataSource": {
+            "type": "action",
+            "config": {
+              "name": "getTQTags",
+              "params": {
+                "taxonomyType": "role"
+              }
+            }
+          },
+          "extensionId": "exl-ue-extension"
+        }
+      ]
+    }
+  ],
+  "filters": []
+}

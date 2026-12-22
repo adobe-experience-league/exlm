@@ -3,6 +3,7 @@
 
 npm run check:branch-name
 npx lint-staged
+node .husky/pre-commit.mjs || exit $?
 
 # Soft reminder: encourage running the EDS `code-review` skill (or a manual self-review)
 # before committing. This NEVER blocks the commit; lint-staged above is the hard gate.

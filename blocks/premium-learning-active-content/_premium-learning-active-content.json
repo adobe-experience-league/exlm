@@ -1,0 +1,81 @@
+{
+  "definitions": [
+    {
+      "title": "Premium Learning Active Content",
+      "id": "premium-learning-active-content",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/franklin/components/block/v1/block",
+            "template": {
+              "name": "Premium Learning Active Content",
+              "model": "premium-learning-active-content",
+              "heading": "Continue your cohort",
+              "headingType": "h2",
+              "description": "View your active enrolled cohorts",
+              "cta_Type": "primary",
+              "cta_linkText": "View all Active Cohorts"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "models": [
+    {
+      "id": "premium-learning-active-content",
+      "fields": [
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "title",
+          "value": "",
+          "label": "Title",
+          "description": "Sets the title for the Premium learning Active cohorts block."
+        },
+        {
+          "component": "select",
+          "valueType": "string",
+          "name": "titleType",
+          "value": "h3",
+          "label": "Title Heading Type",
+          "options": [
+            {
+              "name": "H1",
+              "value": "h1"
+            },
+            {
+              "name": "H2",
+              "value": "h2"
+            },
+            {
+              "name": "H3",
+              "value": "h3"
+            },
+            {
+              "name": "H4",
+              "value": "h4"
+            },
+            {
+              "name": "H5",
+              "value": "h5"
+            },
+            {
+              "name": "H6",
+              "value": "h6"
+            }
+          ]
+        },
+        {
+          "component": "richtext",
+          "valueType": "string",
+          "name": "description",
+          "value": "",
+          "label": "Long Description",
+          "description": "Sets the description of Premium learning browse cards block."
+        }
+      ]
+    }
+  ],
+  "filters": []
+}

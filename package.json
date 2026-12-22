@@ -5,6 +5,10 @@
   "description": "Adobe Experience League",
   "type": "module",
   "scripts": {
+    "build:json": "npm run build:json:models && npm run build:json:definitions && npm run build:json:filters",
+    "build:json:models": "merge-json-cli -i models/_component-models.json -o component-models.json && prettier --write component-models.json",
+    "build:json:definitions": "merge-json-cli -i models/_component-definition.json -o component-definition.json && prettier --write component-definition.json",
+    "build:json:filters": "merge-json-cli -i models/_component-filters.json -o component-filters.json && prettier --write component-filters.json",
     "lint:js": "eslint .",
     "lint:css": "stylelint **.css -f verbose",
     "lint:css:fix": "stylelint **.css -f verbose --fix",
@@ -52,6 +56,7 @@
     "husky": "^8.0.3",
     "js-yaml": "^4.1.0",
     "lint-staged": "^14.0.1",
+    "merge-json-cli": "1.0.4",
     "prettier": "^3.0.3",
     "stylelint": "^16.12.0",
     "stylelint-config-standard": "^36.0.1",

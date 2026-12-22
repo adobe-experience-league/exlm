@@ -1,0 +1,247 @@
+{
+  "definitions": [
+    {
+      "title": "ADLS Cards",
+      "id": "adls-cards",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/franklin/components/block/v1/block",
+            "template": {
+              "name": "ADLS Cards",
+              "model": "adls-cards",
+              "classes": ["header-left"],
+              "headingType": "h2",
+              "sortby": "recommended"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "models": [
+    {
+      "id": "adls-cards",
+      "fields": [
+        {
+          "component": "multiselect",
+          "name": "classes",
+          "label": "Block Options",
+          "description": "Options that affect block appearance and behavior.",
+          "valueType": "string",
+          "required": true,
+          "maxSize": 1,
+          "options": [
+            {
+              "name": "Header Alignment",
+              "children": [
+                {
+                  "name": "Left",
+                  "value": "header-left"
+                },
+                {
+                  "name": "Center",
+                  "value": "header-center"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "heading",
+          "value": "",
+          "label": "Heading",
+          "description": "Sets the heading."
+        },
+        {
+          "component": "select",
+          "valueType": "string",
+          "name": "headingType",
+          "value": "h2",
+          "label": "Heading Type",
+          "options": [
+            {
+              "name": "H1",
+              "value": "h1"
+            },
+            {
+              "name": "H2",
+              "value": "h2"
+            },
+            {
+              "name": "H3",
+              "value": "h3"
+            },
+            {
+              "name": "H4",
+              "value": "h4"
+            },
+            {
+              "name": "H5",
+              "value": "h5"
+            },
+            {
+              "name": "H6",
+              "value": "h6"
+            }
+          ]
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "tooltip",
+          "value": "",
+          "label": "Tooltip",
+          "description": "Sets the tooltip."
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "linkText",
+          "value": "",
+          "label": "Link text",
+          "description": "Sets the text for link."
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "link",
+          "value": "",
+          "label": "Link URL",
+          "description": "Sets the text url."
+        },
+        {
+          "component": "multiselect",
+          "valueType": "string",
+          "name": "solutions",
+          "label": "Solution(s)",
+          "description": "All are included if no selection is made",
+          "options": [
+            {
+              "name": "AEM Assets",
+              "value": "AEM Assets"
+            },
+            {
+              "name": "AEM Forms",
+              "value": "AEM Forms"
+            },
+            {
+              "name": "AEM Sites",
+              "value": "AEM Sites"
+            },
+            {
+              "name": "Analytics",
+              "value": "Analytics"
+            },
+            {
+              "name": "Audience Manager",
+              "value": "Audience Manager"
+            },
+            {
+              "name": "Campaign Classic",
+              "value": "Campaign Classic"
+            },
+            {
+              "name": "Campaign Standard",
+              "value": "Campaign Standard"
+            },
+            {
+              "name": "Commerce",
+              "value": "Commerce"
+            },
+            {
+              "name": "Content Supply Chain",
+              "value": "Content Supply Chain"
+            },
+            {
+              "name": "Customer Journey Analytics",
+              "value": "Customer Journey Analytics"
+            },
+            {
+              "name": "Experience Cloud Integrations",
+              "value": "Experience Cloud Integrations"
+            },
+            {
+              "name": "Experience Platform",
+              "value": "Experience Platform"
+            },
+            {
+              "name": "Journey Optimizer",
+              "value": "Journey Optimizer"
+            },
+            {
+              "name": "Marketo Engage",
+              "value": "Marketo Engage"
+            },
+            {
+              "name": "Real-Time CDP",
+              "value": "Real-Time CDP"
+            },
+            {
+              "name": "Target",
+              "value": "Target"
+            },
+            {
+              "name": "Workfront",
+              "value": "Workfront"
+            }
+          ]
+        },
+        {
+          "component": "multiselect",
+          "valueType": "string",
+          "name": "roles",
+          "label": "Role(s)",
+          "description": "All are included if no selection is made",
+          "options": [
+            {
+              "name": "Administrator",
+              "value": "Administrator"
+            },
+            {
+              "name": "Architect",
+              "value": "Architect"
+            },
+            {
+              "name": "Business User",
+              "value": "Business User"
+            },
+            {
+              "name": "Creative",
+              "value": "Creative"
+            },
+            {
+              "name": "Developer",
+              "value": "Developer"
+            }
+          ]
+        },
+        {
+          "component": "radio-group",
+          "name": "sortby",
+          "value": "recommended",
+          "label": "Sort by",
+          "description": "'Sorts baseed on the Options",
+          "valueType": "string",
+          "options": [
+            {
+              "name": "Recommended",
+              "value": "recommended"
+            },
+            {
+              "name": "Alphabetical (A-Z)",
+              "value": "ascending"
+            },
+            {
+              "name": "Alphabetical (Z-A)",
+              "value": "descending"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "filters": []
+}
