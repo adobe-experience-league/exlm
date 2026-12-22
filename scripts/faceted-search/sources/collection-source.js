@@ -26,6 +26,7 @@ export default function createCollectionSource({
   getLoadKey = () => '',
   getValues = (item, groupId) => item[groupId],
   getSearchText = (item) => `${item.title || ''} ${item.description || ''}`,
+  matchesKeyword = (item, keyword) => String(getSearchText(item)).toLocaleLowerCase().includes(keyword),
   sort = sortItems,
   url,
 }) {
@@ -76,9 +77,7 @@ export default function createCollectionSource({
         cacheKey = key;
       }
       const keyword = requestState.keyword.toLocaleLowerCase();
-      const searched = keyword
-        ? items.filter((item) => String(getSearchText(item)).toLocaleLowerCase().includes(keyword))
-        : items;
+      const searched = keyword ? items.filter((item) => matchesKeyword(item, keyword)) : items;
       const matches = (item, except) =>
         groups.every(({ id }) => {
           const wanted = requestState.filters[id] || [];

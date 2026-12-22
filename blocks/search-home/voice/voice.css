@@ -1,0 +1,178 @@
+/* Local-preview voice mode for search-home. Loaded by voice-shared.js, so it only exists when voice does. */
+
+/* The audio-lines button inside the search bar, before the send button: grey at rest, brand gradient while a session runs */
+.search-home-form > .search-home-voice-btn {
+  position: relative;
+  margin-right: 4px;
+  background: transparent;
+  transition: background 0.15s;
+}
+
+.search-home-form > .search-home-voice-btn:hover {
+  background: #f0eef5;
+}
+
+.search-home-form > .search-home-voice-btn:focus-visible {
+  outline: 2px solid #1473e6;
+  outline-offset: 2px;
+}
+
+.search-home-voice-icon {
+  stroke: #767676;
+  transition: stroke 0.2s;
+}
+
+#search-home-voice-gradient-host {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+#search-home-voice-gradient stop:nth-child(1) {
+  stop-color: var(--bc-gradient-start, #d73220);
+}
+
+#search-home-voice-gradient stop:nth-child(2) {
+  stop-color: var(--bc-gradient-mid, #d92361);
+}
+
+#search-home-voice-gradient stop:nth-child(3) {
+  stop-color: var(--bc-gradient-end, #7155fa);
+}
+
+/* The same button inside the Brand Concierge conversation, next to its send button */
+.search-home-voice-btn-concierge {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+
+.search-home-voice-btn-concierge:hover {
+  background: #f0eef5;
+}
+
+.search-home-voice-btn-concierge:focus-visible {
+  outline: 2px solid #1473e6;
+  outline-offset: 2px;
+}
+
+.search-home-voice-btn[data-state='connecting'],
+.search-home-voice-btn[data-state='listening'],
+.search-home-voice-btn[data-state='speaking'] {
+  background: #f6f3ff;
+}
+
+.search-home-voice-btn[data-state='connecting'] .search-home-voice-icon,
+.search-home-voice-btn[data-state='listening'] .search-home-voice-icon,
+.search-home-voice-btn[data-state='speaking'] .search-home-voice-icon {
+  stroke: url('#search-home-voice-gradient');
+}
+
+.search-home-voice-btn[data-state='connecting'] {
+  cursor: progress;
+}
+
+.search-home-voice-btn[data-state='connecting'] .search-home-voice-icon {
+  opacity: 0.6;
+}
+
+/* While the agent speaks its reply, the lines move like a waveform */
+.search-home-voice-btn[data-state='speaking'] .search-home-voice-icon path {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: search-home-voice-wave 0.9s ease-in-out infinite;
+}
+
+.search-home-voice-btn[data-state='speaking'] .search-home-voice-icon path:nth-of-type(2) {
+  animation-delay: 0.12s;
+}
+
+.search-home-voice-btn[data-state='speaking'] .search-home-voice-icon path:nth-of-type(3) {
+  animation-delay: 0.24s;
+}
+
+.search-home-voice-btn[data-state='speaking'] .search-home-voice-icon path:nth-of-type(4) {
+  animation-delay: 0.36s;
+}
+
+.search-home-voice-btn[data-state='speaking'] .search-home-voice-icon path:nth-of-type(5) {
+  animation-delay: 0.48s;
+}
+
+.search-home-voice-btn[data-state='speaking'] .search-home-voice-icon path:nth-of-type(6) {
+  animation-delay: 0.6s;
+}
+
+@keyframes search-home-voice-wave {
+  0%,
+  100% {
+    transform: scaleY(0.5);
+  }
+
+  50% {
+    transform: scaleY(1.15);
+  }
+}
+
+/* The voice's summary, above the Concierge's detailed answer, typed out as it is spoken */
+.search-home-voice-summary {
+  margin: 8px 0 16px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  border-left: 3px solid #eb1000;
+  background: #fff5f3;
+}
+
+.search-home-voice-summary-label {
+  margin: 0 0 4px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #eb1000;
+}
+
+.search-home-voice-summary-text {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: #2c2c2c;
+}
+
+.search-home-voice-summary.is-pending .search-home-voice-summary-text::after {
+  content: 'Getting the summary…';
+  color: #6e6e6e;
+}
+
+.search-home-voice-summary.is-live .search-home-voice-summary-text::after {
+  content: '';
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin-left: 2px;
+  vertical-align: text-bottom;
+  background: #eb1000;
+  animation: search-home-voice-caret 1s steps(1) infinite;
+}
+
+@keyframes search-home-voice-caret {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .search-home-voice-btn[data-state='speaking'] .search-home-voice-icon path,
+  .search-home-voice-summary.is-live .search-home-voice-summary-text::after {
+    animation: none;
+  }
+}
