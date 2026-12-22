@@ -23,6 +23,8 @@
 .profile-rail .profile-rail-links li > p {
   margin: 0;
   flex: 1;
+  font-size: 0;
+  line-height: 0;
 }
 
 .profile-rail .profile-rail-overlay a {
