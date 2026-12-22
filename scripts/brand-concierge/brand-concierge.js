@@ -17,6 +17,7 @@ import {
   syncHeaderBcReady,
 } from './brand-concierge-entry-target.js';
 import { pushBcWidgetImpressionEvent, pushBcInteractionEvent } from '../analytics/lib-analytics.js';
+import addBrandConciergePageContext from './brand-concierge-page-context.js';
 
 // Separate alloy instance avoids conflicting with the Launch-owned window.alloy.
 const ALLOY_INSTANCE_NAME = 'alloyBC';
@@ -916,6 +917,7 @@ function getBootstrapOptions() {
     stickySession,
     onEvent: handleBrandConciergeClientEvent,
     onLinkClick: markConversationLink,
+    onBeforeEventSend: addBrandConciergePageContext,
   };
 }
 
