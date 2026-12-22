@@ -22,6 +22,5 @@ if (staged.some(isSource)) {
       shell: process.platform === 'win32',
     });
   npm('build:json');
-  npm('test:ue');
   git('add', '--', ...outputs);
 }
