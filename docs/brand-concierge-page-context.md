@@ -4,7 +4,7 @@ This opt-in pilot implements the web-agent callback from the **Ambient Context
 Client Integration Guide**, sections 6.1 and 6.2. It does not configure BCOS or
 enable page context in production.
 
-## Enable on stage
+## Enable on stage or the approved branch preview
 
 Use an existing documentation article, for example:
 
@@ -12,11 +12,18 @@ Use an existing documentation article, for example:
 https://experienceleague-stage.adobe.com/en/docs/experience-manager-cloud-service/content/overview/introduction?bc-page-context=on
 ```
 
+The approved branch preview also supports documentation/tutorial articles:
+
+```text
+https://bc-page-context--exlm--adobe-experience-league.aem.page/en/docs/experience-manager-learn/sites/page-authoring/page-authoring-overview-feature-video-use?bc-page-context=on
+```
+
 The callback runs only with `bc-page-context=on` on the stage CDN, ExL stage
 `aem`/`hlx` preview/live hosts, or the local development hosts `localhost`,
-`127.0.0.1` and `experienceleague-local.adobe.com`. It does nothing on production
-CDN or production preview hosts, even with the parameter. Ordinary development
-preview hosts are not enabled. The parameter is not automatically carried across
+`127.0.0.1` and `experienceleague-local.adobe.com`, plus the exact branch hostname
+`bc-page-context--exlm--adobe-experience-league.aem.page`. It does nothing on production
+CDN or production preview hosts, even with the parameter. Other development
+preview hosts and the homepage are not enabled. The parameter is not automatically carried across
 navigation: opt in again on each test page.
 
 The existing Web SDK 2.31.1 and `stickyConversationSession: true` are unchanged.
@@ -42,7 +49,7 @@ Page name also populates `web.webPageDetails.name`. A valid language populates
 `environment._dc.language`. Existing identity, typed `data`, other tenant fields,
 and conversation fields are preserved.
 
-Only pages with `theme=docs`, `type=Documentation`, and the decorated documentation
+Only pages with `theme=docs`, `type=Documentation` or `type=Tutorial`, and the decorated documentation
 column are eligible. Text comes from ExL's authored main-content DOM because these
 pages have no article render store. This is intentionally narrower than a generic
 whole-page scraper: it excludes hidden content, forms, editable regions,

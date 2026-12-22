@@ -17,7 +17,8 @@ function isPilotEnabled() {
     hostname === 'experienceleague-stage.adobe.com' ||
     /^[a-z0-9-]+--exlm-stage--adobe-experience-league\.(hlx|aem)\.(page|live)$/.test(hostname);
   const isLocal = ['localhost', '127.0.0.1', 'experienceleague-local.adobe.com'].includes(hostname);
-  return (isStage || isLocal) && new URLSearchParams(search).get('bc-page-context') === 'on';
+  const isPilotPreview = hostname === 'bc-page-context--exlm--adobe-experience-league.aem.page';
+  return (isStage || isLocal || isPilotPreview) && new URLSearchParams(search).get('bc-page-context') === 'on';
 }
 
 function isExcluded(element) {
@@ -71,12 +72,13 @@ function getLanguage() {
 }
 
 /**
- * Stage-only pilot. Re-read authored documentation on each event, without holding prior-page state.
+ * Non-production pilot. Re-read authored articles on each event, without holding prior-page state.
  * The concierge owner must map these proposed paths in controls.ambient_context.
  */
 export default function addBrandConciergePageContext(content) {
   if (!isPilotEnabled()) return;
-  if (getMetadata('theme') !== 'docs' || getMetadata('type').toLowerCase() !== 'documentation') return;
+  const contentType = getMetadata('type').toLowerCase();
+  if (getMetadata('theme') !== 'docs' || !['documentation', 'tutorial'].includes(contentType)) return;
 
   const article = document.querySelector('main > div:first-child:has(> .section)');
   if (!article || isExcluded(article)) return;
