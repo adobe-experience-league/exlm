@@ -98,14 +98,12 @@
     grid-template-columns: 1fr 1fr;
   }
 
-  .columns.block.b-alt-row {
-    display: flex;
-    flex-direction: column;
+  .columns-wrapper:has(> .columns.b-alt-row) {
+    min-width: 0;
+    overflow-x: auto;
   }
 
   .columns.block.b-alt-row > div {
-    display: flex;
-    flex-direction: row;
     margin-bottom: 0;
     border: 1px solid var(--non-spectrum-gainsboro-gray);
     border-bottom: none;
@@ -114,16 +112,9 @@
   .columns.block.b-alt-row > div > div,
   .columns.block.b-alt-row > div > div > div[data-aue-type^='richtext'] {
     display: block;
+    width: auto;
     margin-bottom: 0;
     border: none;
-  }
-
-  .columns.block.b-alt-row > div > div {
-    flex: 1;
-  }
-
-  .columns.block.b-alt-row > div:first-child {
-    display: flex;
   }
 
   .columns.block.b-alt-row .header-label {
@@ -266,28 +257,38 @@
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
 
-  /* Use table tracks to share intrinsic widths without moving authored cells. */
+  /* Share column tracks across rows without moving authored cells. */
+  .columns.block.b-alt-row,
   .columns.block.columns-style-fit {
     display: table;
     width: 100%;
-    table-layout: auto;
+    table-layout: fixed;
     border-collapse: collapse;
   }
 
+  .columns.block.columns-style-fit {
+    table-layout: auto;
+  }
+
+  .columns.block.b-alt-row > div,
   .columns.block.columns-style-fit > div {
     display: table-row;
   }
 
+  .columns.block.b-alt-row > div > div,
   .columns.block.columns-style-fit > div > div {
     display: table-cell;
     width: auto;
     vertical-align: top;
+    overflow-wrap: break-word;
   }
 
+  .columns.block.b-alt-row > div:first-child,
   .columns.block.columns-style-fit > div:first-child {
     display: table-row;
   }
 
+  .columns.block.b-alt-row.align-middle > div > div,
   .columns.block.columns-style-fit.align-middle > div > div {
     vertical-align: middle;
   }
@@ -304,6 +305,7 @@
     overflow-wrap: break-word;
   }
 
+  .columns.block.b-alt-row pre,
   .columns.block.columns-style-fit pre {
     white-space: pre-wrap;
     overflow-wrap: anywhere;
